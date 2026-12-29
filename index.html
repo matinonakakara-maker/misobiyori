@@ -1,534 +1,844 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>おみそ汁日和</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
-      background-color: #faf6f0;
-      color: #3e2723;
-      margin: 0;
-      padding: 20px;
-      line-height: 1.6;
-    }
-    .container { max-width: 600px; margin: 0 auto; }
-    .top-bar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
-    .lang-btn {
-      padding: 7px 14px; font-size: 0.85rem; background-color: #6d4c41;
-      color: #fff; border: none; border-radius: 20px; cursor: pointer;
-    }
-    h1 { text-align: center; font-size: 1.5rem; margin: 4px 0 6px; }
-    .subtitle { text-align: center; font-size: 0.85rem; color: #795548; margin-bottom: 20px; }
-    .card {
-      background: #ffffff; border-radius: 14px; padding: 20px;
-      box-shadow: 0 2px 8px rgba(62, 39, 35, 0.08); margin-bottom: 18px;
-    }
-    label { display: block; font-weight: bold; margin-top: 16px; margin-bottom: 6px; font-size: 0.92rem; }
-    label:first-child { margin-top: 0; }
-    .row { display: flex; gap: 12px; }
-    .row > div { flex: 1; }
-    input[type="text"], input[type="number"], select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid #d7ccc8;
-      border-radius: 8px; font-size: 0.95rem; background: #fff;
-    }
-    .tag-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-    .tag-btn {
-      padding: 7px 12px; font-size: 0.84rem; background-color: #efebe9;
-      color: #4e342e; border: 1px solid #d7ccc8; border-radius: 20px; cursor: pointer;
-    }
-    .tag-btn.active {
-      background-color: #ef6c00; color: #fff; border-color: #e65100; font-weight: bold;
-    }
-    .tag-btn.after-active {
-      background-color: #2e7d32; color: #fff; border-color: #1b5e20; font-weight: bold;
-    }
-    .range-wrap { display: flex; align-items: center; gap: 10px; }
-    input[type="range"] { flex: 1; }
-    .range-val { font-weight: bold; min-width: 24px; text-align: center; color: #bf360c; }
-    .main-btn {
-      width: 100%; margin-top: 18px; padding: 12px;
-      background-color: #d84315; color: #fff; border: none;
-      border-radius: 10px; font-size: 1rem; font-weight: bold; cursor: pointer;
-    }
-    .btn-sub {
-      width: 100%; background-color: #8d6e63; color: #fff; border: none;
-      border-radius: 8px; margin-top: 8px; padding: 8px; font-size: 0.85rem; cursor: pointer;
-    }
-    .result-box {
-      display: none; background-color: #fff3e0; border-left: 5px solid #ef6c00;
-      padding: 14px 16px; border-radius: 8px; margin-top: 16px; white-space: pre-wrap;
-    }
-    .result-box h3 { margin: 0 0 8px; font-size: 1rem; color: #e65100; }
-    .reply-box {
-      display: none; background-color: #e8f5e9; border-left: 5px solid #2e7d32;
-      padding: 12px 14px; border-radius: 8px; margin-bottom: 12px; white-space: pre-wrap;
-    }
-    .reply-box h4 { margin: 0 0 6px; font-size: 0.92rem; color: #1b5e20; }
-    .note { font-size: 0.78rem; color: #757575; margin-top: 10px; white-space: normal; }
-    .history-item { border-bottom: 1px solid #efebe9; padding: 10px 0; font-size: 0.88rem; }
-    .history-item:last-child { border-bottom: none; }
-    .history-date { font-size: 0.75rem; color: #8d6e63; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>おみそ汁日和</title>
+<meta name="claude:search" content="おみそ汁日和 (Miso soup days), version 6. A Japanese/English miso soup diary with a cute bowl character, みそまる, who holds the ingredients you tap, talks, grows flowers for each month, and collects bowls, scenery and accessories. It has a week strip, photo album, month calendar, ingredient picture book, hidden regional soups, daily challenge and stomach notes. Food diary, habit tracker, virtual pet, collection game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap">
 <style>
-body{background:#fbf8ef;color:#492f24;padding:0 16px;font-size:15px}main,header{max-width:820px;margin:auto}header,.flex,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:22px 0}strong{font-size:21px;letter-spacing:.05em}button,summary{cursor:pointer;color:inherit;background:none;border:0;font:inherit;font-weight:600;padding:6px}button:hover{filter:brightness(.94);background-color:#f4ebd9}button:disabled{opacity:.35;cursor:default}.hero{position:relative;background:linear-gradient(115deg,#ffefd2,#ffdeae);border-radius:28px;overflow:hidden;padding:34px 6%;isolation:isolate}.hero svg{position:absolute;right:0;top:0;height:100%;width:49%;z-index:-1}.copy{width:49%}h2{font-size:20px;margin:0}h3{margin:8px 0;font-size:25px}.pill{background:#fff9e8;padding:5px 12px;border-radius:30px;color:#964121;font-size:13px;font-weight:bold}.cta,.main-btn{background:#bd4629;color:white;border-radius:32px;padding:12px 20px;font-weight:bold}.cta:hover,.main-btn:hover{background:#b43c20}progress{width:100%;height:10px;border:0;appearance:none;background:#fff9ed;border-radius:20px;overflow:hidden;display:block;margin:10px 0}progress::-webkit-progress-bar{background:#fff9ed}progress::-webkit-progress-value{background:#819345;border-radius:20px}small,.muted{color:#806656;font-size:13px}.hero .cta{margin-top:20px;width:100%}nav{justify-content:start;gap:24px;border-bottom:1px solid #e3dacb;margin:18px 0}nav button{padding:12px 6px;border-bottom:3px solid transparent;color:#886f5e}nav .on{border-color:#bd4629;color:#ae3a21}.panel,dialog{background:#fffefa;border:1px solid #ede3d4;border-radius:22px;padding:24px;color:inherit}.week{display:grid;grid-template-columns:repeat(7,1fr);margin-top:16px;gap:4px}.week button{border-radius:18px;font-size:13px;padding:8px 0}.week b{display:block;font-size:18px}.today,.week .today:hover{background:#be492b;color:white}.stamp{width:42px;height:42px;border-radius:50%;margin:6px auto;display:grid;place-items:center;background:#f7f3e9;color:#bba786;font-size:20px;object-fit:cover}.today .stamp{background:#ffffff30;color:white}.arrows button,.close{border:1px solid #eadfcf;border-radius:50%;width:36px;height:36px;padding:0;font-size:21px}.arrows{display:flex;gap:6px}.entry{width:100%;text-align:left;border-top:1px solid #eee4d7;padding:14px 0;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid img,#preview{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}.grid button{overflow-wrap:anywhere}dialog{width:min(540px,96vw);max-height:92dvh}dialog::backdrop{background:#35251666}dialog .card{padding:0;box-shadow:none;background:none}summary{margin-top:14px}input{max-width:100%;accent-color:#829140}input[type=date]{padding:9px;border:1px solid #dbcab7;border-radius:10px;font:inherit}footer{text-align:center;padding:24px 0 46px}#preview{max-width:160px;display:block}#preview:not([src]){display:none}
-@media(max-width:600px){body{padding:0 12px;font-size:14px}.hero{padding:22px 16px}.copy{width:55%}.hero svg{width:47%;right:-2%}h3{font-size:19px}.hero .cta{padding:11px 3px;margin-top:12px}.panel,dialog{padding:16px 12px}.stamp{width:32px;height:32px}.week{gap:1px}.grid{grid-template-columns:repeat(2,1fr)}nav{gap:10px}h2,strong{font-size:17px}small{font-size:12px}}
-</style></head><body>
-<header><strong><svg width="35" height="33" viewBox="0 0 40 40" style="vertical-align:middle"><path d="M12 13q-5-4 1-10m8 10q-6-5 0-12m8 12q-5-4 0-9" fill="none" stroke="#ad7048" stroke-width="2.5" stroke-linecap="round"/><path fill="#bd4629" d="M1 17H39Q37 31 27 34v4H13v-4Q3 31 1 17"/></svg> おみそ汁日和</strong><button id="langBtn"></button></header>
-<main><section class="hero"><div class="copy" id="growth"></div>
-<svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg">
-<ellipse cx="178" cy="232" rx="116" ry="13" fill="#dd9852" opacity=".32"/>
-<g fill="#fff9e9"><path d="M80 54Q48 6 98 12Q73 28 80 54M249 55Q230 32 260 15Q245 36 249 55"/><path id="star" d="M47 66q2 17 15 18-13 2-15 18-2-16-15-18 13-1 15-18"/><use href="#star" x="231" y="98"/><use href="#star" x="253" y="-22"/></g>
-<g stroke="#602f20" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-<path fill="#913221" d="M126 194h106v31q-52 19-106 0z"/>
-<path fill="#d95737" d="M59 104C57 255 300 255 299 104Z"/>
-<path d="M84 160Q167 230 286 152Q207 279 84 160" fill="#ba4028" stroke="none"/>
-<ellipse cx="179" cy="104" rx="120" ry="43" fill="#893620"/>
-<ellipse cx="179" cy="110" rx="113" ry="35" fill="#f8bc65" stroke-width="3"/>
-<path d="M100 116q-46-16-6-31-8-33 26-16l22 40" fill="#597c40"/>
-<path d="M211 94l34-29 34 20-9 30-42 2z" fill="#fff7d6"/>
-<path d="M246 110l3-14 29-10m-29 10-30-8" fill="none" stroke-width="3"/>
-<path d="M109 115L115 66Q118 48 137 47L195 38Q214 37 218 54L232 112Q170 139 109 115" fill="#fff9db"/>
-<path d="M116 61l77 5 21-17m-21 17 5 54" fill="none" stroke="#edd8a8" stroke-width="4"/>
-<path d="M81 120q18-34 53 5M209 127q14-31 47-8" fill="#f18a38" stroke-width="4"/>
-<g fill="#9ac35b" stroke="#4c7136" stroke-width="4"><ellipse cx="154" cy="119" rx="14" ry="7"/><ellipse cx="186" cy="127" rx="12" ry="6"/><path d="M161 52Q120 49 129 20Q156 14 161 52Q164 10 202 14Q200 44 161 52Z"/></g>
-<path d="M59 104C68 159 287 164 299 104" fill="none"/>
-<path d="M71 152q-43-23-38 2 8 19 44 17M286 152q43-23 38 2-8 19-44 17" fill="#d95737"/>
-<g fill="#44271e" stroke="none"><ellipse cx="137" cy="171" rx="7" ry="10"/><ellipse cx="221" cy="171" rx="7" ry="10"/></g>
-<path d="M166 177q13 18 26 0" fill="none"/>
-<g fill="#ff9872" stroke="none"><ellipse cx="115" cy="181" rx="14" ry="7"/><ellipse cx="242" cy="181" rx="14" ry="7"/></g>
-<g id="bloom"></g></g></svg></section>
-<nav id="tabs"></nav><section id="view" class="panel"></section><footer id="foot"></footer></main>
-<dialog id="editor"><div class="flex"><h2 id="heading"></h2><button class="close" onclick="editor.close()">×</button></div>
-<div hidden><span id="t_title"></span><span id="t_subtitle"></span></div>
-<label id="dateLabel" for="day"></label><input type="date" id="day">
-<label id="photoLabel" for="photo"></label><input type="file" id="photo" accept="image/*" onchange="pick(this)"><img id="preview"><button id="removePhoto" onclick="resetPhoto()"></button>
-      <label for="ingredients" id="t_ingredients">今日飲んだおみそ汁の具材</label>
-      <input type="text" id="ingredients" placeholder="例: あさり、エビ、豆腐">
+:root{color-scheme:light;--bg:#fbf8ef;--card:#fffefa;--ink:#492f24;--sub:#7a5f4f;--soft:#f7efdd;--line:#e3d6c2;--leaf:#566a26;--tray:#bd4629;--ti:#fff;--lip:#8f3018}
+:root.big{font-size:18.5px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 "BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;padding:0 max(3.5vw,14px) 84px}
+h1,h2,h3,.disp,.btn,.go{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif}
+h1,h2,h3,.disp{font-weight:900;line-height:1.35;margin:0}
+@supports(word-break:auto-phrase){h1,h2,h3,.disp,.bubble{word-break:auto-phrase;text-wrap:balance}}
+p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:920px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{display:flex;align-items:center;gap:10px;padding-block:14px;flex-wrap:wrap}
+.bar h1{font-size:1.4rem;flex:1 1 auto;display:flex;align-items:center;gap:8px;letter-spacing:.04em}
+#lang{background:none;border:1.5px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;font-size:.875rem}
+#nav{display:flex;gap:2px}
+#nav button{background:none;border:0;min-height:44px;padding:0 12px;border-radius:999px;display:flex;align-items:center;gap:7px;font-weight:700;font-size:.9375rem}
+#nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nav [aria-current=page]{background:var(--tray);color:var(--ti)}
+@media(max-width:859px){#nav{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:6px 6px max(6px,env(safe-area-inset-bottom))}
+#nav button{flex:1;flex-direction:column;gap:1px;font-size:.8125rem;padding:5px 0;justify-content:center;border-radius:14px}}
+@media(min-width:860px){body{padding-bottom:0}}
+.hero{position:relative;border-radius:28px;overflow:hidden;color:var(--hi);background:linear-gradient(160deg,var(--h1),var(--h2));display:grid;grid-template-columns:minmax(0,1fr);isolation:isolate}
+.hcopy{padding:16px 16px 0;display:grid;gap:10px;align-content:center}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{background:rgba(255,253,243,.92);color:#8a3a1d;padding:4px 13px;border-radius:99px;font-size:.875rem;font-weight:700}
+.bubble{position:relative;background:#fffefa;color:#492f24;border-radius:20px;padding:12px 16px;font-size:1.05rem;font-weight:700;line-height:1.55;min-height:3.9em;display:grid;align-items:center}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-13px;border:7px solid transparent;border-top-color:#fffefa}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.8125rem;line-height:1.4;align-items:end}
+.meter{height:9px;background:rgba(255,253,243,.65);border-radius:9px;overflow:hidden;margin-top:5px}.meter i{display:block;height:100%;background:#819345;border-radius:9px}
+.maru{background:none;border:0;padding:0;display:block;width:min(82%,350px);margin:0 auto -30px;position:relative;z-index:1;-webkit-tap-highlight-color:transparent}
+.maru svg{display:block;width:100%;overflow:visible}
+.maru:focus-visible{outline-offset:-6px;border-radius:30px;outline-color:var(--hi)}
+.garden{height:74px;display:flex;justify-content:center;align-items:flex-end;overflow:hidden;padding:0 8px 6px;position:relative;grid-column:1/-1;border:0;width:100%;background:none;color:inherit}
+.garden::before{content:"";position:absolute;inset:26px -10% -60px;background:var(--gr);border-radius:50% 50% 0 0/44px 44px 0 0;z-index:-1}
+.garden svg{flex:none;width:28px;height:56px;margin:0 -1px}.garden small{font-size:.875rem;align-self:center;padding-top:22px;color:var(--gi)}
+@media(min-width:680px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hcopy{padding:26px 0 26px 28px}.bubble::after{left:auto;right:-13px;bottom:50%;margin-bottom:-7px;border-color:transparent;border-left-color:#fffefa}}
+@keyframes hop{30%{transform:translateY(-14px) scale(.98,1.03)}60%{transform:translateY(0) scale(1.03,.97)}}
+.hop svg{animation:hop .45s ease-out;transform-origin:50% 90%}
+@keyframes steam{0%{transform:translateY(12px);opacity:0}40%{opacity:.75}100%{transform:translateY(-20px);opacity:0}}
+.steam path{animation:steam 5s ease-in-out infinite;opacity:0}.steam path:nth-child(2){animation-delay:1.6s}.steam path:nth-child(3){animation-delay:3s}
+@keyframes drop{0%{transform:translateY(-70px);opacity:0}70%{transform:translateY(5px)}100%{transform:none}}.new{animation:drop .42s ease-out}
+@keyframes bloom{0%{transform:scale(0)}70%{transform:scale(1.15)}}.garden .fresh{animation:bloom .8s .3s ease-out backwards;transform-origin:50% 100%}
+.subhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:18px 22px;border-radius:24px;background:linear-gradient(115deg,var(--h1),var(--h2));color:var(--hi)}
+.subhead h2{font-size:1.6rem}.subhead span{font-size:.9375rem}
+</style>
+<header class="wrap bar"><h1><svg width="36" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 13q-5-4 1-10m8 10q-6-5 0-12m8 12q-5-4 0-9" fill="none" stroke="#ad7048" stroke-width="2.5" stroke-linecap="round"/><path fill="#bd4629" d="M1 17H39Q37 31 27 34v4H13v-4Q3 31 1 17"/></svg><span id="ttl">おみそ汁日和</span></h1><nav id="nav" aria-label="画面"></nav><button type="button" id="lang">English</button></header>
+<section class="wrap" id="heroIn"></section>
+<style>
+#view{padding-block:20px 40px;display:grid;gap:26px}#view>*{grid-column:1/-1}
+h2{font-size:1.3rem}h3{font-size:1.08rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.headrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.btn{min-height:44px;padding:0 17px;border-radius:999px;border:1.5px solid #c9ab91;background:var(--card);font-weight:700;font-size:.9375rem;display:inline-flex;align-items:center;justify-content:center}
+.go{background:var(--tray);color:var(--ti);width:100%;min-height:58px;border:0;border-radius:32px;font-weight:900;font-size:1.2rem;box-shadow:0 4px 0 var(--lip)}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--lip)}
+.pick{border-color:var(--line);font-weight:400;font-family:inherit}
+.pick[aria-pressed=true]{background:var(--tray);border-color:var(--tray);color:var(--ti);font-weight:700}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 4px 8px;margin-inline:-4px;scrollbar-width:thin}.tabs button{flex:none}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+.chip{background:var(--soft);border:2px solid transparent;border-radius:18px;padding:7px 3px 8px;display:grid;justify-items:center;gap:2px;font-size:.8125rem;line-height:1.3;text-align:center;min-height:88px;align-content:start}
+.chip span{text-wrap:balance}.chip svg,.got figure>svg:not(.mb){background:#ecd9bd;border-radius:50%;padding:5px}.chip svg{width:52px;height:52px}
+.chip[aria-pressed=true]{background:var(--tray);color:var(--ti);font-weight:700}
+.chip .wag{color:var(--leaf)}.chip[aria-pressed=true] .wag{color:inherit}
+input[type=text],input[type=date],textarea,select{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #dbcab7;border-radius:12px;background:var(--card);font-size:1rem}
+.free{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:430px}.scale button{min-height:48px;border-radius:14px;padding:0}
+.ends{display:flex;justify-content:space-between;max-width:430px;font-size:.8125rem;color:var(--sub);margin-top:3px}
+.lab{font-weight:700;margin:16px 0 6px;font-size:.9375rem;display:block}
+.note{font-size:.8125rem;color:var(--sub);max-width:68ch}.err{color:#a3170f;font-weight:700}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}.panel>*+*{margin-top:12px}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}details summary::-webkit-details-marker{display:none}
+details summary::before{content:"＋"}details[open]>summary::before{content:"−"}
+.two{display:grid;gap:26px}@media(min-width:720px){.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}}
+.two>.panel{height:100%}
+#pick{scroll-margin-top:12px}
+@media(min-width:600px){.slip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center}.slip>*{margin:0!important}.slip small,.slip .disp{grid-column:1}.slip .row{grid-column:2;grid-row:1/3}.slip .hanko{position:static;grid-column:2;grid-row:1/3}.slip .hanko+.row{grid-column:1/-1;grid-row:3;margin-top:8px!important}.slip .disp{padding-right:0}}
+.koyomi .sil b{color:var(--ink)}
+.slip{position:relative;background:#fff4cf;border-color:#ecd9a0}.slip .disp{font-size:1.2rem;padding-right:58px;margin-top:2px}.slip small{font-size:.8125rem;color:#75582f}
+.slip label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-right:12px}.slip input{width:22px;height:22px;accent-color:#bd4629}
+.hanko{position:absolute;right:14px;top:4px;width:56px;height:56px;border:3px solid #bd4629;color:#bd4629;border-radius:50%;display:grid;place-items:center;font:900 .8125rem/1.15 "Zen Maru Gothic",sans-serif;transform:rotate(-12deg);text-align:center}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.week button{border:0;background:none;border-radius:16px;padding:6px 0 7px;font-size:.8125rem;line-height:1.35;display:grid;justify-items:center;gap:3px}
+.week b{font-size:1.05rem;display:block}.week button:disabled{opacity:.4;cursor:default}
+.week [aria-pressed=true]{background:var(--tray);color:var(--ti)}
+.stamp{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:#8a6d52;font-size:1.1rem;object-fit:cover}svg.stamp{background:none}
+.week [aria-pressed=true] span.stamp{background:rgba(255,255,255,.22);color:#fff}
+.ic{border:1.5px solid var(--line);background:var(--card);border-radius:50%;width:44px;height:44px;font-size:1.2rem;padding:0}
+.g3{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.8125rem;line-height:1.4}.g3 span{color:var(--sub)}.g3 .y{color:var(--leaf);font-weight:700}
+.dock{position:sticky;bottom:86px;z-index:3;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--tray);border-radius:24px;padding:8px 10px;box-shadow:0 6px 18px rgba(60,30,10,.2)}
+.dock svg{width:54px;height:54px}.dock p{font-size:.875rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dock .near{font-size:.8125rem;color:var(--leaf);font-weight:700}.dock .go{width:auto;min-height:52px;padding:0 18px;font-size:1.05rem}
+@media(min-width:860px){.dock{bottom:14px}}
+.photo{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.photo img{width:92px;height:92px;object-fit:cover;border-radius:16px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.vh:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px}
+.ask{background:var(--soft);border-radius:16px;padding:12px;margin-top:10px}
+.say{margin:0}.say dt{font-weight:700;margin-top:14px}.say dt:first-child{margin-top:0}.say dd{margin:2px 0 0;max-width:66ch;white-space:pre-line}
+.got{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.got figure{margin:0;width:84px;text-align:center;font-size:.8125rem;line-height:1.35}.got svg{width:64px;height:64px}
+.sil svg{background:none!important;filter:grayscale(1) brightness(.35) opacity(.22)}.sil{color:var(--sub)}
+.recs{margin:0;padding:0;list-style:none}@media(min-width:720px){.recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px}}
+.recs li{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+.recs svg{width:64px;height:64px}.recs h3 small{font:400 .8125rem "BIZ UDPGothic",sans-serif;color:var(--sub);margin-left:8px}.recs p{font-size:.9375rem}.recs .q{color:var(--sub)}
+.wares{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.ware{background:var(--soft);border:3px solid transparent;border-radius:18px;padding:10px 6px;text-align:center;font-size:.875rem;line-height:1.5}
+.ware[aria-pressed=true]{border-color:var(--tray);background:var(--card)}.ware svg{width:112px;height:82px;display:block;margin:0 auto 4px}.ware:disabled{opacity:.5;cursor:default}
+.swatch{width:104px;height:66px;border-radius:14px;margin:8px auto;border-bottom:14px solid}
+.koyomi{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.koyomi div{background:var(--soft);border-radius:18px;padding:8px 4px;text-align:center;font-size:.8125rem;line-height:1.4}.koyomi svg{width:44px;height:80px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.cal span{font-size:.8125rem;color:var(--sub)}
+.cal button,.cal i{font-style:normal;border:2px solid transparent;background:none;border-radius:12px;padding:2px 0;min-height:54px;display:grid;justify-items:center;align-content:start;font-size:.8125rem;line-height:1.35}
+.cal i{color:var(--sub)}.cal .stamp{width:30px;height:30px}.cal [aria-pressed=true]{border-color:var(--tray)}.cal .now{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.log{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.log>div{display:grid;gap:3px}.log time{font-size:.8125rem;color:var(--sub)}.log b{font-size:1.02rem}.log p{font-size:.9375rem;overflow-wrap:anywhere}.log img{width:82px;height:82px;object-fit:cover;border-radius:16px}
+.link{background:none;border:0;padding:0 2px;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-size:.9375rem}
+.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.6em;gap:8px;align-items:center;font-size:.9375rem}.bars u{display:block;height:22px;background:#eadfcb;border-radius:11px;overflow:hidden}.bars u i{display:block;height:100%;background:var(--tray)}.bars div+div u i{background:#819345}
+.sel2{display:grid;gap:8px}@media(min-width:480px){.sel2{grid-template-columns:1fr 1fr}}
+.letter{white-space:pre-line}
+.album{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.album button{background:none;border:0;padding:0;text-align:left;overflow-wrap:anywhere;line-height:1.5;font-size:.9375rem;display:block}.album img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;display:block;margin-bottom:6px}
+.set{border-top:1px solid var(--line);padding-top:18px}
+dialog{border:0;border-radius:24px;padding:20px;max-width:min(520px,calc(100vw - 28px));width:100%;max-height:92dvh;background:var(--card);color:var(--ink)}dialog::backdrop{background:#35251688}
+dialog .pic svg{width:120px;height:120px;display:block;margin:0 auto}dialog>*+*{margin-top:12px}dialog img{width:100%;border-radius:18px;display:block}
+#toast{position:fixed;left:50%;bottom:178px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:6px 18px;border-radius:999px;display:none;align-items:center;gap:12px;z-index:9;max-width:calc(100vw - 28px);min-height:44px;font-size:.9375rem;width:max-content}
+#toast button{background:none;border:0;text-decoration:underline;min-height:44px;font-weight:700;flex:none}
+.demo{background:var(--ink);color:#fff;border-radius:18px;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:6px 10px 6px 16px;font-size:.9375rem}.demo button{background:none;border:1.5px solid currentColor;border-radius:999px;min-height:44px;padding:0 16px;flex:none}
+@media print{body{padding:0;background:#fff}header,#heroIn,#nav,#toast,.noprint,#view>:not(.pr){display:none!important}.album{display:block}.album button{width:31%;display:inline-block;vertical-align:top;margin:0 1% 14px;break-inside:avoid}}
+</style>
+<main class="wrap" id="view"></main>
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<div id="toast" role="status"></div>
+<script>
+{
+/* ===== 絵 ===== */
+const p=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`;
+const c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const s=(d,k,w=2)=>`<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const chunk=(a,b)=>p('M-14-4L-5-14L10-11L15 2L7 13L-9 12Z',b)+p('M-12-5L-4-12L9-9L12 1L5 9L-8 8Z',a);
+const greens=(a,b)=>p('M-2 17C-16 12-19-2-12-10C-8-17 2-19 8-14C17-11 18 2 11 8C8 14 4 17-2 17Z',a)+s('M-1 15C0 5 0-3 2-11M0 5L-9-2M1-1L9-6',b,2.4);
+const slice=(rim,a,seeds)=>c(0,0,16,rim)+c(0,0,13,a)+(seeds||'');
+const fish=(a,b,skin)=>p('M-17 7C-14-8 0-15 16-12C18-2 12 9 0 12C-7 14-14 12-17 7Z',a)+(b?s('M-9 8C-6 0 0-6 8-9M-1 9C2 3 6-2 13-5',b,2.2):'')+(skin?s('M-16 7C-13-7 0-14 15-11.5',skin,4):'');
+const shell=(a,b)=>p('M0 15C-13 14-19 3-15-6C-10-15 10-15 15-6C19 3 13 14 0 15Z',a)+s('M0 13L-10-7M0 13L-4-11M0 13L4-11M0 13L10-7',b,1.6);
+const cap=(x,y,r,a,st)=>p(`M${x-r*.3} ${y}h${r*.6}v${r*1.3}h${-r*.6}z`,st)+p(`M${x-r} ${y+r*.2}C${x-r} ${y-r*1.1} ${x+r} ${y-r*1.1} ${x+r} ${y+r*.2}Z`,a);
+const beans=(a,b)=>[[-8,-7],[3,-10],[10,-1],[-2,0],[-11,5],[2,9],[11,9]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="5.6" ry="4.6" fill="${a}"/>`+c(x-1.6,y-1.4,1.3,b)).join('');
+const strips=(a,n=6,w=2.6)=>Array.from({length:n},(_,i)=>s(`M${-15+i*(28/n)} ${-10+(i*7)%9}l${5-(i%3)*3} ${15-(i%2)*4}`,a,w)).join('');
+const star=(n,r,q)=>Array.from({length:n*2},(_,i)=>{const t=i*Math.PI/n-Math.PI/2,k=i%2?q:r;return(i?'L':'M')+(Math.cos(t)*k).toFixed(1)+' '+(Math.sin(t)*k).toFixed(1)}).join('')+'Z';
+const flower=(a,b)=>Array.from({length:5},(_,i)=>{const t=i*Math.PI*.4-Math.PI/2;return c((Math.cos(t)*9).toFixed(1),(Math.sin(t)*9).toFixed(1),7,a)}).join('')+c(0,0,5,b);
 
-<div id="groups"></div><details id="health"><summary id="optional"></summary><div class="row">
-        <div>
-          <label for="gender" id="t_gender">性別（任意）</label>
-          <select id="gender">
-            <option value="回答しない" id="t_g_none">回答しない</option>
-            <option value="女性" id="t_g_f">女性</option>
-            <option value="男性" id="t_g_m">男性</option>
-            <option value="その他" id="t_g_o">その他</option>
-          </select>
-        </div>
-        <div>
-          <label for="age" id="t_age">年齢（任意）</label>
-          <input type="number" id="age" min="1" max="120" placeholder="例: 8, 16, 60">
-        </div>
-      </div>
+/* ===== 具 =====  [id, 日本語, よみ, English, group, colour, months, tags, picture, other spellings, fact ja, fact en] */
+const GROUPS=[['soy','豆・大豆','Soy'],['sea','海藻','Seaweed'],['mush','きのこ','Mushrooms'],['root','根菜・いも','Roots'],['veg','野菜','Vegetables'],['fish','魚介','Seafood'],['meat','肉・卵','Meat & egg'],['etc','薬味・ほか','Toppings']];
+const RAW=[
+['tofu','豆腐','とうふ','Tofu','soy','W','','gentle prot',p('M-13-11h20l7 6v17h-20l-7-6z','#dccfb4')+p('M-13-11h20v17h-20z','#fffaf0'),'とうふ,絹ごし,木綿','味噌を溶く直前に。煮すぎると固くなる。','Add it just before the miso. Long simmering makes it firm.'],
+['aburaage','油揚げ','あぶらあげ','Fried tofu strips','soy','Y','','prot',p('M-15-10l22-4 2 7-22 4z','#d99a3a')+p('M-10 2l23-3 1 8-23 3z','#e8b458'),'油あげ,あぶらあげ,お揚げ,aburaage,fried tofu','豆腐をうすく切って揚げたもの。汁をよく吸う。','Thin tofu, fried. It soaks up the broth.'],
+['atsuage','厚揚げ','あつあげ','Thick fried tofu','soy','Y','','prot',p('M-15 12L0-14L15 12Z','#c98631')+p('M-9 8L0-7L9 8Z','#fff3dc'),'厚あげ,あつあげ,生揚げ,atsuage','外は揚げ、中は豆腐のまま。食べごたえが出る。','Fried outside, still tofu inside. Makes a filling bowl.'],
+['natto','納豆','なっとう','Natto','soy','B','','neba prot fib',beans('#b97a35','#e9bd7c')+s('M-10-6C0-2 4 4 11 8M-10 5C-2 0 6-4 10-2','#f3e3c0',1),'なっとう','汁に入れると香りが立つ。山形には「納豆汁」がある。','Warm broth brings out its aroma. Yamagata has a natto soup.'],
+['daizu','大豆','だいず','Soybeans','soy','Y','','prot fib',beans('#e6c778','#fff3cf'),'だいず,soybean,soy bean','味噌も豆腐も油揚げも、もとは大豆。','Miso, tofu and fried tofu all begin as soybeans.'],
+['tonyu','豆乳','とうにゅう','Soy milk','soy','W','','prot',c(0,0,15,'#fff7e6')+s('M-8 0C-8-9 8-9 8 0C8 7-3 7-3 1C-3-3 3-3 3 0','#e3cfa4',2.4),'とうにゅう,soymilk','煮立てると分かれやすい。弱火で温める。','It separates if boiled, so warm it gently.'],
+['wakame','わかめ','わかめ','Wakame','sea','G','2,3,4,5','fib',p('M-16 6C-18-4-10-7-6-3C-5-13 4-15 7-7C14-12 20-2 13 4C15 12 5 15 1 9C-4 16-13 14-16 6Z','#2f6b3c')+s('M-11 4C-3 0 4-2 11-2','#7fae6c',2),'ワカメ,若布,seaweed','海の中では茶色。湯に通すと緑になる。','Brown in the sea; hot water turns it green.'],
+['mozuku','もずく','もずく','Mozuku','sea','K','4,5,6','fib neba',s('M-15-6C-8-14-3 2 4-6S14-8 15-2M-15 2C-9-4-4 10 3 1S13 0 15 5M-12 10C-6 4 0 15 6 8S12 9 13 11','#4a4526',3),'モズク','ほかの海藻について育つ。名前も「藻につく」からと言われる。','It grows attached to other seaweeds.'],
+['mekabu','めかぶ','めかぶ','Mekabu','sea','G','2,3,4,5','fib neba',s('M-13-8l4 4 4-4 4 4 4-4 4 4 5-4M-14 0l4 4 4-4 4 4 4-4 4 4 5-4M-12 8l4 4 4-4 4 4 4-4 5 4','#4f8a3c',3.4),'メカブ','わかめの根元にある、ひだの部分。','The frilly part at the base of wakame.'],
+['aosa','あおさ','あおさ','Aosa','sea','G','1,2,3,4','fib',p('M-15 3C-16-9-3-15 4-10C13-14 19 0 12 7C8 16-8 15-15 3Z','#5fae3e')+p('M-7 2C-6-6 4-7 7-1C8 6-4 9-7 2Z','#8bd062'),'アオサ,あおさのり,アーサ','火を止める直前に入れると香りが残る。','Add at the very end to keep its smell of the sea.'],
+['tororo','とろろ昆布','とろろこんぶ','Shaved kombu','sea','K','','fib neba',p('M-15 4C-17-7-5-14 5-11C15-11 18 2 11 9C4 15-12 14-15 4Z','#c3c29a')+s('M-10 2C-4-6 6-6 10 0M-8 7C-2 1 5 2 9 5','#8d8d5e',1.6),'とろろこんぶ,昆布,こんぶ,コンブ,kombu,kelp','お椀に入れて汁を注ぐだけ。','Just put it in the bowl and pour the soup over.'],
+['nameko','なめこ','なめこ','Nameko','mush','B','9,10,11','fib neba',cap(-8,-3,8,'#c2752a','#f0d6a2')+cap(8,-6,8,'#d08a3a','#f0d6a2')+cap(1,6,8,'#b56a22','#f0d6a2'),'ナメコ','ぬめりで汁が冷めにくくなる。','Its slippery coat helps keep the soup hot.'],
+['shimeji','しめじ','しめじ','Shimeji','mush','B','9,10,11','fib',cap(-9,-2,7,'#8f7a66','#f4ead9')+cap(2,-9,8,'#a18a73','#f4ead9')+cap(10,2,7,'#8f7a66','#f4ead9'),'シメジ,ぶなしめじ','店に多いのは「ぶなしめじ」。','The common kind in shops is buna-shimeji.'],
+['shiitake','しいたけ','しいたけ','Shiitake','mush','B','9,10,11','fib',c(0,0,16,'#7b4e2d')+c(-2,-2,13,'#94613a')+s('M-9-2H7M-1-10V6','#f6e6cd',3),'シイタケ,椎茸','干したものを戻すと、うまみが強くなる。','Dried and soaked, it has a stronger umami.'],
+['enoki','えのき','えのき','Enoki','mush','W','9,10,11','fib',[-9,-5,-1,3,7].map((x,i)=>s(`M${x} 14C${x+2} 4 ${x+1} 0 ${x+(i-1)*1.4} -9`,'#f7ebcf',2.4)+c(x+(i-1)*1.4,-10-(i%2)*3,3.6,'#fff8e4')).join(''),'エノキ,えのき茸,えのきだけ','白くて細いのは、暗い所で育てるから。','It is white and thin because it is grown in the dark.'],
+['maitake','まいたけ','まいたけ','Maitake','mush','K','9,10,11','fib',p('M-3 15C-8 8-19 6-15-3C-17-11-6-15-1-10C5-17 17-11 14-3C19 4 9 8 5 15Z','#6b5a4a')+s('M1 13C0 5-6 2-9-3M1 9C2 3 7 1 9-4','#e6dac8',2.4),'マイタケ,舞茸','汁が黒っぽくなるのは、まいたけの色が溶けるから。','Its pigment is what darkens the soup.'],
+['daikon','大根','だいこん','Daikon','root','W','11,12,1,2','gentle',p('M-15 8A17 17 0 0 1 14-10L2 10Z','#fffdf6')+s('M-15 8A17 17 0 0 1 14-10','#d8e3c0',2.6)+s('M-8 5A9 9 0 0 1 6-5','#e9e4d2',1.6),'だいこん,ダイコン,radish','葉に近いほうが甘く、先のほうが辛い。','Sweeter near the leaves, sharper near the tip.'],
+['ninjin','にんじん','にんじん','Carrot','root','O','11,12','',flower('#ea7a1f','#f6a04d'),'人参,ニンジン','油といっしょだとカロテンを吸収しやすい。油揚げと好相性。','A little oil helps you absorb its carotene.'],
+['gobo','ごぼう','ごぼう','Burdock','root','B','11,12,1,2','fib',strips('#8a6a4c',6,3.2)+strips('#d9c3a2',5,1.1),'ゴボウ,牛蒡','香りは皮の近くにある。こすりすぎない。','The aroma is near the skin, so scrub lightly.'],
+['renkon','れんこん','れんこん','Lotus root','root','W','11,12,1,2','fib',c(0,0,16,'#e2c9a2')+c(0,0,14,'#fbf1dd')+c(0,0,2.4,'#b98d5a')+Array.from({length:7},(_,i)=>c((Math.cos(i*.8976)*8.4).toFixed(1),(Math.sin(i*.8976)*8.4).toFixed(1),2.7,'#b98d5a')).join(''),'レンコン,蓮根','穴は空気の通り道。泥の中まで空気を運ぶ。','The holes carry air down into the mud.'],
+['jaga','じゃがいも','じゃがいも','Potato','root','Y','5,6,9,10,11','',chunk('#f3dc93','#c9a45a'),'ジャガイモ,じゃが芋,馬鈴薯,新じゃが','食べているのは根ではなく、茎がふくらんだところ。','You eat a swollen stem, not a root.'],
+['satsuma','さつまいも','さつまいも','Sweet potato','root','P','9,10,11','fib',slice('#8d2d56','#f6d572',s('M-6-2C-2-6 4-5 7-1','#e3b94a',1.8)),'サツマイモ,さつま芋,薩摩芋','こちらは根がふくらんだもの。ゆっくり火を通すと甘い。','This one is a root. Slow heat makes it sweeter.'],
+['satoimo','里芋','さといも','Taro','root','W','9,10,11,12','neba',c(0,0,15,'#cbb59a')+c(-1,-1,12.5,'#f3e8d8')+s('M-6 3C-2 7 4 6 7 2','#d9c6ae',1.8),'さといも,サトイモ,小芋','親いものまわりに子いもが育つ。','Small ones grow in a cluster around a parent.'],
+['nagaimo','長いも','ながいも','Yam','root','W','11,12,1,3,4','neba gentle',p('M-14-7h26v14h-26z','#d6bf93')+p('M-14-5h26v10h-26z','#fffaf0')+c(-6,-1,1,'#d6c6a2')+c(3,2,1,'#d6c6a2'),'ながいも,長芋,山芋,やまいも,大和芋,とろろ','すりおろして入れると、とろりとした一杯に。','Grate it in for a silky soup.'],
+['kabu','かぶ','かぶ','Turnip','root','W','11,12,1,3,4,5','gentle',p('M0 15C-15 13-18-7-3-9H3C18-7 15 13 0 15Z','#fffdf6')+s('M0-8C-2-13-6-15-9-15M1-8C2-14 6-16 9-15M0-8V-16','#5e9a3a',3),'カブ,蕪','春の七草の「すずな」は、かぶのこと。','It is one of the seven herbs of spring.'],
+['negi','ねぎ','ねぎ','Green onion','veg','G','11,12,1,2','yaku',[[-8,-6],[8,-8],[0,7]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="6" fill="#f3f8dd" stroke="${i%2?'#8fbf5a':'#4c8f33'}" stroke-width="3.6"/>`).join('')+c(11,8,2.4,'#6bab45'),'ネギ,長ねぎ,葱,青ねぎ,万能ねぎ,scallion,spring onion','半分は煮て甘く、半分は最後に散らして香りを。','Simmer half for sweetness, scatter half for aroma.'],
+['tamanegi','玉ねぎ','たまねぎ','Onion','veg','W','4,5,6','',s('M-14 6C-12-8 4-14 14-9M-11 10C-8-2 4-8 13-4M-6 13C-3 4 5-1 12 2','#fdf4dc',4.6)+s('M-14 6C-12-8 4-14 14-9','#e3cf9f',1.2),'たまねぎ,タマネギ,玉葱,新玉','よく煮ると、辛みが抜けて甘く感じる。','Cook it well and the bite gives way to sweetness.'],
+['cabbage','キャベツ','きゃべつ','Cabbage','veg','G','1,2,3,4,5','fib',greens('#b9d989','#eff7d3'),'きゃべつ','芯もうすく切れば甘い具になる。','Slice the core thinly; it turns sweet.'],
+['hakusai','白菜','はくさい','Napa cabbage','veg','W','11,12,1,2','gentle',greens('#d9e8ad','#ffffff')+p('M-6 16C-6 6-2 0 0-4C3 2 5 8 5 15Z','#fbfdf0'),'はくさい,ハクサイ,chinese cabbage','霜にあたると甘くなる。','Frost makes it sweeter.'],
+['horenso','ほうれん草','ほうれんそう','Spinach','veg','G','11,12,1,2','fib',greens('#2f7a35','#8ec07a')+s('M-1 15L-3 19','#c4486a',3),'ほうれんそう,ホウレンソウ,法蓮草','別にゆでて最後に入れると、色がきれい。','Blanch it apart and add last to keep it green.'],
+['komatsuna','小松菜','こまつな','Komatsuna','veg','G','12,1,2','fib',greens('#4d9a3d','#d3eab9'),'こまつな,コマツナ','アクが少なく、そのまま煮てよい。','Mild enough to simmer without blanching.'],
+['nasu','なす','なす','Eggplant','veg','P','6,7,8,9','',slice('#4b2a68','#f2ecc8',c(-4,-3,1.3,'#c6b98a')+c(4,-2,1.3,'#c6b98a')+c(0,5,1.3,'#c6b98a')),'ナス,茄子,aubergine','先に油で焼くと、皮の紫が汁に移りにくい。','Fry it first and less purple leaks into the soup.'],
+['kabocha','かぼちゃ','かぼちゃ','Pumpkin','veg','O','7,8,9,12','fib',p('M-16-3C-12 14 12 14 16-3L12-7C8 4-8 4-12-7Z','#2f6440')+p('M-13-5C-9 8 9 8 13-5C5-9-5-9-13-5Z','#f2a531'),'カボチャ,南瓜,squash','収穫してから寝かせると甘くなる。冬至の野菜。','It sweetens in storage. Eaten at the winter solstice.'],
+['okra','オクラ','おくら','Okra','veg','G','6,7,8','fib neba',p(star(5,17,12),'#4f9a3a')+p(star(5,12,8.5),'#d8ecae')+Array.from({length:5},(_,i)=>c((Math.cos(i*1.257-1.57)*6).toFixed(1),(Math.sin(i*1.257-1.57)*6).toFixed(1),1.8,'#fffbe8')).join(''),'おくら','刻むほど、ぬめりが出る。','The finer you chop, the silkier it gets.'],
+['moyashi','もやし','もやし','Bean sprouts','veg','W','','',s('M-13 8C-8-6 0 6 6-8M-8 13C-2 2 6 10 13-3M-14-2C-8-12-3-2 1-12','#fbf6e6',3)+c(6,-9,3.4,'#ecd06a')+c(13,-4,3.4,'#ecd06a')+c(1,-13,3.4,'#ecd06a'),'モヤシ,sprouts','豆を暗い所で芽生えさせたもの。','Beans sprouted in the dark.'],
+['tomato','トマト','とまと','Tomato','veg','O','6,7,8','',slice('#c92a1d','#ee5a3e',[0,2.1,4.2].map(t=>`<ellipse cx="${(Math.cos(t)*7).toFixed(1)}" cy="${(Math.sin(t)*7).toFixed(1)}" rx="4" ry="3" fill="#f8c25c"/>`).join('')),'とまと,ミニトマト','昆布と同じうまみ、グルタミン酸が多い。','Rich in glutamate, the same umami as kombu.'],
+['takenoko','たけのこ','たけのこ','Bamboo shoot','veg','Y','3,4,5','fib',p('M-12 13L-3-15H4L13 13Z','#f4dfa0')+s('M-7 8H9M-5 2H7M-3-4H5M-2-9H3','#d2b266',2),'タケノコ,竹の子,筍,孟宗','竹の若い芽。掘りたてほど、えぐみが少ない。','A young shoot of bamboo. Fresher means milder.'],
+['kyuri','きゅうり','きゅうり','Cucumber','veg','G','6,7,8','',slice('#2f7a35','#d9eeb4',Array.from({length:6},(_,i)=>c((Math.cos(i*1.047)*6).toFixed(1),(Math.sin(i*1.047)*6).toFixed(1),1.5,'#fbffe9')).join('')),'キュウリ,胡瓜','冷たい味噌の汁「冷や汁」の定番。','The classic in hiyajiru, a chilled miso soup.'],
+['corn','とうもろこし','とうもろこし','Sweetcorn','veg','Y','6,7,8,9','fib',[[-9,-8],[0,-9],[9,-7],[-11,1],[-2,0],[7,2],[-7,9],[3,9],[12,10]].map(([x,y])=>`<rect x="${x-4}" y="${y-4}" width="8" height="8" rx="3" fill="#f7c92e"/>`+c(x-1.4,y-1.4,1.3,'#fff0a8')).join(''),'トウモロコシ,コーン,corn','ひげ1本が、粒1つにつながっている。','Each strand of silk connects to one kernel.'],
+['nira','にら','にら','Garlic chives','veg','G','3,4,5','yaku',strips('#2f8040',6,3.6),'ニラ,韮,chives','火を止める直前に。香りが残る。','Add at the end to keep the aroma.'],
+['asari','あさり','あさり','Clams','fish','B','3,4,5','prot',shell('#a98b6d','#f1e2cc')+s('M-12-3C-5 2 5 2 12-3','#5e4a3a',1.8),'アサリ,浅利,clam','砂抜きは、海水くらいの塩水で。','Purge the sand in water as salty as the sea.'],
+['shijimi','しじみ','しじみ','Shijimi clams','fish','K','1,2,7,8','prot',`<g transform="translate(-7 -4) scale(.62)">${shell('#3a2f2b','#8f7c6e')}</g><g transform="translate(8 5) scale(.62) rotate(20)">${shell('#463933','#8f7c6e')}</g>`,'シジミ,蜆','小さくても、だしがよく出る。','Small, but it makes a deep broth.'],
+['ebi','えび','えび','Shrimp','fish','O','','prot',s('M11-9C-2-17-15-7-13 4C-11 13 0 15 7 11','#ee7f55',8)+s('M3-13L1-6M-7-10L-4-4M-13 0L-6 1M-9 9L-5 4','#ffd9c6',2)+p('M7 11L16 7L15 16Z','#d85a35'),'エビ,海老,蝦,prawn','殻や頭からも、だしが出る。','The shells and heads give good broth too.'],
+['sake','鮭','さけ','Salmon','fish','O','9,10,11','prot',fish('#f08a5b','#ffd7bf','#9aa3a8'),'さけ,サケ,しゃけ,シャケ,サーモン','身が赤いのは、食べたエサの色素から。','Its colour comes from pigments in its food.'],
+['kani','かに','かに','Crab','fish','O','11,12,1,2','prot',s('M-15 9L-5 0L-7-11M-1 14L4 2L0-10M11 12L13 0L7-10','#d8402a',5)+s('M-7-11L-9-15M0-10L-1-15M7-10L6-15','#f6b9a4',3),'カニ,蟹,ずわい,毛がに,花咲がに','殻ごと煮ると、うまみが汁に出る。','Simmer it in the shell for flavour.'],
+['ika','いか','いか','Squid','fish','W','6,7,8,9','prot',`<g fill="none" stroke="#fbf3ee" stroke-width="5"><circle cx="-6" cy="-4" r="8"/><circle cx="7" cy="5" r="7.5"/></g><g fill="none" stroke="#d9a7a7" stroke-width="1.2"><circle cx="-6" cy="-4" r="10.6"/><circle cx="7" cy="5" r="10"/></g>`,'イカ,烏賊','煮すぎると固くなる。最後にさっと。','It toughens fast, so add it last.'],
+['tara','たら','たら','Cod','fish','W','12,1,2','prot gentle',fish('#fdf8f0','#e4d9cc','#8d8f92'),'タラ,鱈','漢字は、魚へんに「雪」。冬が旬。','Its kanji joins “fish” and “snow”.'],
+['saba','さば','さば','Mackerel','fish','K','10,11,12','prot',fish('#d9b9a4','#f0ddcf','#3f6176')+s('M-8 1L-6-4M0-5L3-9M7-7L10-11','#1f3a4b',1.6),'サバ,鯖,さば缶','水煮缶なら、汁ごと入れてだし代わりに。','Tinned mackerel in water doubles as broth.'],
+['tsumire','つみれ','つみれ','Fish balls','fish','K','','prot',c(-7,-4,8.5,'#a7978a')+c(8,-3,8,'#b5a598')+c(1,8,8,'#9b8b7f')+c(-9,-7,2,'#cfc3b8')+c(6,-6,2,'#cfc3b8'),'ツミレ,つみれ団子,いわし団子','名前は「つみ入れ」から。','The name comes from “pinch and drop in”.'],
+['hotate','ほたて','ほたて','Scallop','fish','W','','prot',c(0,0,15,'#efd9b6')+c(0,0,13,'#fff4df')+s('M-6-8V8M0-10V10M6-8V8','#ecd8b4',1.6),'ホタテ,帆立,貝柱','貝柱は、殻を閉じるための筋肉。','The part you eat is the muscle that shuts the shell.'],
+['buta','豚肉','ぶたにく','Pork','meat','P','','prot',p('M-17-4C-9-13 0-4 8-10C15-14 19-6 15 1C8 10 0 3-8 10C-16 13-20 3-17-4Z','#e79a93')+s('M-14-1C-7-8 1 0 9-5C13-7 15-5 15-3','#fbe9e2',3.4),'ぶた肉,豚,豚バラ,豚こま,bacon,ベーコン','うす切りなら火の通りが早い。色が変わるまで加熱を。','Thin slices cook fast. Heat until no pink is left.'],
+['tori','鶏肉','とりにく','Chicken','meat','Y','','prot',p('M-15 3C-17-8-5-15 4-11C14-12 19 0 12 8C4 15-12 14-15 3Z','#eab98f')+p('M-10 2C-11-5-3-9 3-7C10-7 12 1 8 5C2 9-8 8-10 2Z','#f8dcc0'),'とり肉,鳥肉,鶏,とりもも,ささみ','皮からもだしが出る。中まで火を通す。','The skin gives broth. Cook it right through.'],
+['tamago','卵','たまご','Egg','meat','Y','','prot gentle',p('M-16 2C-17-9-6-16 3-13C14-14 20-2 14 6C9 15-3 12-7 13C-13 13-16 8-16 2Z','#fffdf4')+c(0,-1,7.5,'#f6b52a')+c(-2,-3,2.2,'#ffdf8a'),'たまご,タマゴ,玉子,温泉卵','ふつふつした汁に細く流すと、ふんわりする。','Pour it in a thin stream into simmering broth.'],
+['goma','ごま','ごま','Sesame','etc','Y','','yaku',[[-9,-9],[2,-11],[10,-5],[-12,1],[-3,-2],[6,3],[13,6],[-7,9],[2,11],[10,13]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="2" ry="3.4" transform="rotate(${i*37} ${x} ${y})" fill="${i%4?'#ecd6a0':'#5b4636'}"/>`).join(''),'ゴマ,胡麻,すりごま','すってから入れると香りが立つ。','Grind it first to release the aroma.'],
+['shoga','しょうが','しょうが','Ginger','etc','Y','6,7,8','yaku',strips('#f2d98a',7,2.2),'ショウガ,生姜,しょうが','すりおろして最後に。香りが変わる。','Grate a little in at the end.'],
+['myoga','みょうが','みょうが','Myoga','etc','P','6,7,8,9,10','yaku',p('M0-16C10-9 11 7 0 16C-11 7-10-9 0-16Z','#c96a84')+s('M0-11C5-5 5 5 0 11M0-11C-5-5-5 5 0 11','#fbe6ea',2.4),'ミョウガ,茗荷','食べているのは、花のつぼみが集まったところ。','You are eating a cluster of flower buds.'],
+['fu','お麩','おふ','Wheat gluten','etc','P','','gentle',flower('#f6c9cf','#fffaf0')+c(0,0,2,'#8fbf5a'),'麩,おふ,ふ菓子麩','小麦のたんぱく質からできている。','It is made from the protein in wheat.'],
+['konnyaku','こんにゃく','こんにゃく','Konnyaku','etc','K','','fib',p('M-15 11L-2-13L15 9Z','#8b8178')+[[-5,4],[1,-3],[6,5],[-1,8]].map(([x,y])=>c(x,y,1.2,'#4b443f')).join(''),'コンニャク,蒟蒻,しらたき','「こんにゃくいも」というイモからできている。','It is made from a kind of taro root.'],
+['mochi','もち','もち','Rice cake','etc','W','12,1','',p('M-15 3C-15-10-6-12 1-12C11-12 16-6 15 3C14 12 6 13-1 13C-10 13-15 11-15 3Z','#fffef8')+s('M-8-3C-4-8 4-8 8-5','#e8e0d0',2),'お餅,餅,モチ,mochi','小さく切って、よくかんで。','Cut it small and chew well.'],
+['kama','かまぼこ','かまぼこ','Fish cake','etc','P','','prot',p('M-16 9C-16-14 16-14 16 9Z','#ef8da0')+p('M-12 9C-12-9 12-9 12 9Z','#fffaf4'),'カマボコ,蒲鉾,なると,ちくわ','魚のすり身を蒸したもの。','Steamed fish paste.'],
+['udon','うどん','うどん','Udon','etc','W','','gentle',s('M-15-7C-7-15 0 1 8-7S15-5 15-5M-15 1C-7-7 0 9 8 1S15 3 15 3M-13 10C-6 2 1 16 8 9S13 10 13 10','#fff6e2',4.6),'ウドン,ほうとう,そうめん,麺,noodles','味噌で煮こめば、それだけで一食になる。','Simmered in miso, it is a meal by itself.'],
+['kimchi','キムチ','きむち','Kimchi','etc','O','','',greens('#d8432a','#f7b98f'),'きむち','塩分が重なるので、味噌は少なめに。','It is salty too, so use less miso.'],
+['cheese','チーズ','ちーず','Cheese','etc','Y','','',p('M-15 9L13-10L15 10Z','#f6c445')+c(5,4,3,'#dba228')+c(-4,6,2,'#dba228')+c(10,-2,1.8,'#dba228'),'ちーず','塩分があるので、味噌は少なめに。','It is salty too, so use less miso.'],
+['butter','バター','ばたー','Butter','etc','Y','','',p('M-17 6C-15-2 14-4 17 5C14 14-13 14-17 6Z','#f8dc77')+p('M-9-10h15l4 4v10h-15l-4-4z','#eebb3a')+p('M-9-10h15v10h-15z','#fbe08a'),'ばたー','ひとかけで香りが変わる。じゃがいもやとうもろこしと。','One small piece changes everything. Try with potato or corn.']
+];
+const ING={},ORDER=[];
+RAW.forEach(r=>{const[id,ja,kana,en,g,col,mon,tags,art,syn,fj,fe]=r;ING[id]={id,ja,kana,en,g,col,mon:mon?mon.split(',').map(Number):[],tags:tags?tags.split(' '):[],art,fact:[fj,fe]};ORDER.push(id);ING[id].syn=[ja,kana,en.toLowerCase(),...syn.toLowerCase().split(',')]});
+const SYN=ORDER.flatMap(id=>[...new Set(ING[id].syn)].filter(Boolean).map(w=>[w,id])).sort((a,b)=>b[0].length-a[0].length);
+const BASIC=['tofu','wakame','negi','aburaage','daikon','nameko','tamago','buta','jaga','tamanegi','asari','horenso'];
+const MISO=[['awase','合わせ','Blended','#b87b38'],['shiro','白','White','#e3c78f'],['aka','赤','Red','#8e4523'],['mugi','麦','Barley','#c4974e'],['mame','豆','Soybean','#5a2c1b']];
 
-      <label id="t_before_tags">1. 飲む前のお腹の調子（タップで選択）</label>
-      <div class="tag-group" id="beforeTags"></div>
+const PRE=[['constip','便秘気味・張っている','Constipated / Bloated'],['cold','冷えてゴロゴロする','Cold / Rumbling'],['noapp','食欲がない','Low appetite'],['pain','少し腹痛がある','Slight stomachache'],['ok','特に問題なし','Feeling fine']];
+const POST=[['warm','お腹が温まった','Tummy feels warm'],['clear','少しすっきりした','Feels refreshed'],['same','あまり変化がない','Not much change'],['uneasy','違和感が残る','Still uncomfortable']];
 
-      <label id="t_after_tags">2. 飲んだ後のお腹の調子（食後の変化）</label>
-      <div class="tag-group" id="afterTags"></div>
+/* ===== 名前つきの一杯 ===== need: 配列の中の配列は「どれかひとつ」 */
+const ROOTS=['daikon','ninjin','gobo','satoimo','jaga','renkon'];
+const REC=[
+['kihon','きほんの一杯','The classic','','',['wakame','tofu'],'','いちばん見なれた組み合わせ。海のものと、大豆の白。','The most familiar pair: something from the sea and a white cube.','わかめと豆腐。迷ったらここに戻ってくる。','Wakame and tofu. The one you come back to.'],
+['fuyu','冬の朝','Winter morning','','',['daikon','aburaage'],'','白くて太い根と、きつね色の大豆。','A thick white root and golden fried soy.','大根と油揚げ。大根が汁を、油揚げがこくを受け持つ。','Daikon and fried tofu: one brings juice, one brings richness.'],
+['tsurun','つるんと一杯','The slippery one','','',['nameko','tofu'],'','ぬめる秋のきのこと、なめらかな四角。','A slick autumn mushroom and a smooth cube.','なめこと豆腐。冷めにくいので、急がない朝に。','Nameko and tofu. Stays hot, so take your time.'],
+['hata','ほっこり畑','From the field','','',['jaga','tamanegi'],'','ほくほくと、涙。','Something floury and something that makes you cry.','じゃがいもと玉ねぎ。味噌を控えめにしても甘い。','Potato and onion. Sweet even with less miso.'],
+['amai','甘い朝','Sweet morning','','',['tamanegi','tamago'],'','涙のもとを、黄色でとじる。','The one that makes you cry, wrapped in yellow.','玉ねぎと卵。はじめての人にも作りやすい。','Onion and egg. An easy first bowl.'],
+['natsu','夏の夕ぐれ','Summer dusk','','',['nasu','myoga'],'','むらさき色の野菜に、つぼみの香り。','A purple vegetable with the scent of buds.','なすとみょうが。香りで食べる夏の一杯。','Eggplant and myoga. Summer by scent.'],
+['shio','潮干狩りの日','Low tide','','',['asari','negi'],'','春の砂浜で掘ったもの。青い輪を散らして。','Dug from a spring beach, with green rings on top.','あさりとねぎ。貝からだしが出る。','Clams and green onion. The shells make the broth.'],
+['ton','豚汁','Tonjiru','','',['buta','gobo',['ninjin','daikon']],'','肉と、土の香りの細い根と、もうひとつの根。','Meat, a thin earthy root, and one more root.','具だくさんで、おかずにもなる一杯。','So full it doubles as a main dish.'],
+['ishi','石狩鍋ふう','Ishikari style','北海道','Hokkaido',['sake',['cabbage','hakusai','tamanegi'],'tofu'],'','川へ帰る魚と、葉もの、白い四角。','A fish that returns to its river, a leafy vegetable, a white cube.','鮭と野菜、豆腐を味噌で煮こむ鍋から。','From the salmon, vegetable and tofu hotpot.'],
+['teppo','鉄砲汁','Teppo-jiru','北海道','Hokkaido',['kani','negi'],'','甲羅のあるものを、殻ごと。','Something with a shell, shell and all.','かにを殻ごと煮る味噌汁。身を箸でつつく姿から、この名がついたと言われる。','Crab simmered in its shell with miso.'],
+['nattoj','納豆汁','Natto-jiru','山形県','Yamagata',['natto','tofu','aburaage'],'','雪国の、大豆ばかりの一杯。糸を引く。','A snow-country bowl, all soy, with strings.','納豆に豆腐と油揚げ。いもがらやこんにゃく、きのこも入る。','Natto with tofu and fried tofu; mushrooms and konnyaku join in.'],
+['moso','孟宗汁','Moso-jiru','山形県','Yamagata',['takenoko','atsuage'],'','春の竹の子ども。あつい大豆と。','A child of bamboo in spring, with thick fried soy.','孟宗竹のたけのこを使う春の汁。','A spring soup made with moso bamboo shoots.'],
+['imoni','いも煮（味噌味）','Imoni, miso style','宮城県','Miyagi',['satoimo','buta',['negi','konnyaku','gobo','hakusai']],'','河原で囲む秋。ぬめるいもと、肉。','Autumn by the river: a silky taro and meat.','里芋と豚肉を味噌で。河原で作って食べる「いも煮会」が知られる。','Taro and pork in miso, cooked outdoors by the river.'],
+['gojiru','呉汁','Go-jiru','群馬県ほか','Gunma and beyond',['daizu',ROOTS],'','味噌のもとを、すりつぶして。根っこもひとつ。','Miso’s own raw material, ground up, plus one root.','すりつぶした大豆を「呉」と呼ぶことから。','Ground soybeans are called “go”.'],
+['metta','めった汁','Metta-jiru','石川県','Ishikawa',['satsuma','buta',['daikon','ninjin','gobo']],'','豚汁に似ている。でも、いもが甘い。','Like tonjiru, but the potato is sweet.','じゃがいもではなく、さつまいもを使う豚汁。','A pork soup that uses sweet potato.'],
+['hoto','ほうとうふう','Hoto style','山梨県','Yamanashi',['udon','kabocha'],'','太い麺と、冬至の野菜。','Thick noodles and the solstice vegetable.','平たい麺とかぼちゃを味噌で煮こむ。','Flat noodles and pumpkin simmered in miso.'],
+['akadashi','赤だし','Akadashi','愛知県ほか','Aichi and beyond',[['nameko','shijimi','tofu']],'mame','味噌を、いちばん濃い色に。','Choose the darkest miso.','豆味噌を使った、色の濃い汁。','A dark soup made with soybean miso.'],
+['dorogame','泥亀汁','Dorogame-jiru','滋賀県','Shiga',['nasu','goma'],'','お椀に浮かぶ、亀の甲羅。小さな粒をたっぷり。','A turtle shell floating in the bowl, with many tiny seeds.','浮かんだなすが亀の甲のように見えることから。すりごまをたっぷり。','The eggplant looks like a turtle’s shell. Plenty of ground sesame.'],
+['zoni','白味噌の雑煮','White miso zoni','京都府','Kyoto',['mochi','satoimo','daikon'],'shiro','正月。角のない白いもの、子だくさんのいも、白い根。いちばん淡い味噌で。','New Year: a round white cake, a taro, a white root, and the palest miso.','丸いもちに、円満の願いをこめる。','The round rice cake carries a wish for harmony.'],
+['shijimij','しじみ汁','Shijimi-jiru','島根県','Shimane',['shijimi'],'','湖の、小さな黒い貝。','A small black shell from a lake.','宍道湖のしじみを使う、出雲地方の日常の汁。','An everyday soup made with clams from Lake Shinji.'],
+['hiya','冷や汁','Hiyajiru','宮崎県','Miyazaki',['kyuri','tofu','goma'],'','暑い日に、冷たくして。緑の輪と白い四角と小さな粒。','For a hot day, served cold: green rounds, white cubes, tiny seeds.','焼いた味噌を冷たいだしでのばし、ごはんにかける。','Toasted miso thinned with cold broth, over rice.'],
+['satsumaj','さつま汁','Satsuma-jiru','鹿児島県','Kagoshima',['tori',['gobo','daikon','ninjin'],['satsuma','satoimo','negi','konnyaku']],'','豚ではなく、羽のある肉で。野菜をふたつ。','Not pork but something with wings, and two vegetables.','鶏肉と野菜の、具だくさんの味噌汁。','A chunky miso soup of chicken and vegetables.'],
+['inamu','イナムドゥチ','Inamuduchi','沖縄県','Okinawa',['buta','konnyaku','shiitake'],'shiro','「猪もどき」という名の、甘い白い汁。三角の黒、かさ、肉。','“Mock wild boar”: a sweet pale soup with meat, a grey triangle and a cap.','祝いの席の汁。具はすべて短冊切りにする。','Served at celebrations, with everything cut into strips.'],
+['jjigae','チゲふう','Jjigae style','','',['kimchi','buta','tofu'],'','赤くて辛い発酵どうし。','Two ferments, one of them red and hot.','味噌は少なめに。キムチの塩分がある。','Go easy on the miso; kimchi is salty.'],
+['itaria','イタリアの朝','Italian morning','','',['tomato','cheese'],'','赤い実と、溶ける黄色。','A red fruit and a melting yellow.','うまみの強いものどうし。','Two foods packed with umami.'],
+['sapporo','ラーメン屋の夢','Ramen dream','','',['corn','butter'],'','黄色い粒に、溶ける黄色。','Yellow grains and a melting yellow.','味噌ラーメンの具を、お椀に。','Miso ramen toppings, in a soup bowl.'],
+['neba','ねばねば三人衆','The slimy trio','','',b=>b.filter(x=>tag(x,'neba')).length>=3,'','ねばるものを三つ。','Three things that stretch.','混ぜるほど、とろりとする。','The more you stir, the silkier.'],
+['mori','森の一杯','From the forest','','',b=>b.filter(x=>ING[x]?.g==='mush').length>=3,'','かさのあるものを三つ。','Three things with caps.','きのこは種類を混ぜると、うまみが重なる。','Mixing mushrooms layers their umami.'],
+['mame','大豆づくし','All soy','','',b=>b.filter(x=>ING[x]?.g==='soy').length>=3,'','味噌のきょうだいを三つ。','Three of miso’s siblings.','味噌も入れれば、大豆が四つ。','Count the miso and that makes four.'],
+['umi','海の一杯','From the sea','','',b=>b.filter(x=>['fish','sea'].includes(ING[x]?.g)).length>=3&&b.some(x=>ING[x]?.g==='sea')&&b.some(x=>ING[x]?.g==='fish'),'','海で泳ぐものと、海で揺れるもの。合わせて三つ。','What swims and what sways, three in all.','磯の香りの一杯。','A bowl that smells of the shore.'],
+['taisho','具だくさん大将','The full house','','',b=>b.length>=8,'','お椀があふれるほど。八つ以上。','Until the bowl overflows: eight or more.','汁が減るぶん、塩分も抑えやすい。','Less broth, so less salt too.'],
+['kiyoi','ひとつだけ','Just one','','',b=>b.length===1,'','引き算をきわめると。','What is left when you subtract.','具がひとつだと、味がよくわかる。','With only one thing, you really taste it.']
+].map(r=>({id:r[0],ja:r[1],en:r[2],pj:r[3],pe:r[4],need:r[5],miso:r[6],hint:[r[7],r[8]],desc:[r[9],r[10]]}));
+function tag(x,t){return !!ING[x]&&ING[x].tags.includes(t)}
+const isRec=(r,items,miso)=>(!r.miso||r.miso===miso)&&(typeof r.need==='function'?r.need(items):r.need.every(n=>Array.isArray(n)?n.some(x=>items.includes(x)):items.includes(n)));
 
-      <label for="before" id="t_before">全体の調子：飲む前（1 〜 5）</label>
-      <div class="range-wrap">
-        <input type="range" id="before" min="1" max="5" value="3">
-        <span class="range-val" id="beforeVal">3</span>
-      </div>
+/* ===== お題 ===== t:自分でチェックするお題 */
+const cnt=(b,f)=>b.filter(x=>ING[x]&&f(ING[x])).length;
+const THEMES=[
+['new','まだ入れたことのない具を、ひとつ','One ingredient you have never logged',(b,x)=>b.some(i=>!x.found.has(i))],
+['sea','海藻を、ひとつ','One seaweed',b=>cnt(b,i=>i.g==='sea')>0],
+['mush','きのこを、ひとつ','One mushroom',b=>cnt(b,i=>i.g==='mush')>0],
+['under','土の中で育った具を、ふたつ','Two things that grew underground',b=>cnt(b,i=>i.g==='root')>1],
+['col3','3つの色をそろえる','Three different colours',b=>new Set(b.map(i=>ING[i]?.col).filter(Boolean)).size>2],
+['swap','前の一杯とちがう味噌で','A different miso from last time',(b,x)=>x.last&&x.last.miso!==x.miso,x=>!!x.last],
+['soy2','大豆から生まれた具を、ふたつ','Two things made from soybeans',b=>cnt(b,i=>i.g==='soy')>1],
+['shun','いま旬の具を、ひとつ','Something in season now',(b,x)=>cnt(b,i=>i.mon.includes(x.month))>0],
+['one','具はひとつだけ。潔い一杯','Only one ingredient',b=>b.length===1],
+['five','5種類以上の具だくさん','Five or more ingredients',b=>b.length>4],
+['yaku','香りの具を仕上げに（ねぎ・しょうが・ごま など）','Finish with something aromatic',b=>cnt(b,i=>i.tags.includes('yaku'))>0],
+['neba','ねばねばを、ひとつ','Something slippery',b=>cnt(b,i=>i.tags.includes('neba'))>0],
+['fish','魚か貝を、ひとつ','One fish or shellfish',b=>cnt(b,i=>i.g==='fish')>0],
+['white','白い具だけで','White ingredients only',b=>b.length>0&&b.every(i=>ING[i]?.col==='W')],
+['green2','緑の具を、ふたつ','Two green ingredients',b=>cnt(b,i=>i.col==='G')>1],
+['egg','卵を落とす','Drop in an egg',b=>b.includes('tamago')],
+['yofu','洋風にしてみる（トマト・チーズ・バター）','Go Western: tomato, cheese or butter',b=>b.some(i=>['tomato','cheese','butter'].includes(i))],
+['n','名前に「ん」がつく具を、ひとつ','An ingredient whose name starts with S',(b,x)=>cnt(b,i=>x.ja?i.kana.includes('ん'):i.en[0]==='S')>0],
+['two','ひらがな2文字の具を、ひとつ','A name of five letters or fewer',(b,x)=>cnt(b,i=>x.ja?i.kana.length===2:i.en.length<6)>0],
+['long','2週間以上ごぶさたの具を、ひとつ','Something you have not used for two weeks',(b,x)=>b.some(i=>x.lastUse[i]&&x.now-x.lastUse[i]>12096e5),x=>Object.values(x.lastUse).some(t=>x.now-t>12096e5)],
+['ask','だれかに「好きな具」を聞いて入れる','Ask someone their favourite and add it',null],
+['less','汁は少なめ、具は多めに','Less broth, more in it',null],
+['smell','飲む前に、香りを3秒かぐ','Smell it for three seconds first',null],
+['fire','火を止めてから味噌を溶く','Turn off the heat before adding miso',null],
+['fridge','冷蔵庫でいちばん古い野菜を救う','Rescue the oldest vegetable in the fridge',null],
+['cut','いつもとちがう切り方をする','Cut something a different way',null],
+['mystery','','',(b,x)=>x.mys&&x.mys.need.flat().some(i=>b.includes(i)),x=>!!x.mys],
+['photo','お椀の中を10秒ながめてから飲む','Look into the bowl for ten seconds first',null]
+].map(t=>({id:t[0],ja:t[1],en:t[2],test:t[3],when:t[4]}));
 
-      <label for="after" id="t_after">全体の調子：飲んだ後（1 〜 5）</label>
-      <div class="range-wrap">
-        <input type="range" id="after" min="1" max="5" value="3">
-        <span class="range-val" id="afterVal">3</span>
-      </div>
+/* ===== 器（通算日数でふえる） ===== [id, 日数, ja, en, 胴, 明るい面, 見込み, 模様, 影, 高台, 目] */
+const BOWLS=[['shu',0,'朱塗り','Vermilion','#d95737','#f0805f','#893620','','#ba4028','#913221','#44271e'],['ki',5,'木目','Wood','#c58a52','#dba974','#7d4d28','ki','#a56d3a','#7d4d28','#44271e'],['kuro',10,'黒塗り','Black lacquer','#3a2b29','#6b5550','#8f2318','','#271c1b','#1d1413','#fff3df'],['some',20,'染付','Blue and white','#eef3f7','#ffffff','#b9cddd','some','#cfdde8','#a9bfd1','#2c4a78'],['nuri',45,'まだら塗り','Speckled','#7d2a21','#a34436','#4a1712','nuri','#5b1d17','#43140f','#fff3df'],['kin',100,'金継ぎ','Gold-mended','#5d8a84','#83aea8','#33524e','kin','#47706a','#33524e','#fff3df']];
+/* ===== けしき（通算日数でふえる） ===== [id, 日数, ja, en, 上, 下, 文字, 地面] */
+const SCENES=[['asa',0,'朝の台所','Morning kitchen','#ffefd2','#ffdeae','#492f24','#a9bd62'],['umi',3,'海辺','Seaside','#dff3f1','#a5dbe0','#23424a','#f0d79c'],['waka',14,'若葉','Young leaves','#f2f7d3','#cfe39a','#36451b','#86a94a'],['yuu',30,'夕焼け','Sunset','#ffdcb8','#f6a081','#55241a','#8d8a48'],['hoshi',60,'星空','Starry night','#26345f','#52639c','#ffffff','#3d5c4c'],['yuki',80,'雪の日','Snow day','#e6eef5','#c3d5e5','#2f3f50','#ffffff']];
+/* ===== 身につけるもの（レベルでふえる） ===== */
+const ACC=[['hachi',2,'はちまき','Headband'],['megane',3,'まるめがね','Round glasses'],['tie',4,'ちょうネクタイ','Bow tie'],['muff',6,'マフラー','Scarf'],['hige',8,'口ひげ','Moustache'],['otama',10,'金のおたま','Golden ladle']];
+/* ===== 月の花 ===== */
+const pet=(n,rx,ry,k,mid,f,r=0)=>Array.from({length:n},(_,i)=>`<ellipse cy="${-mid}" rx="${rx}" ry="${ry}" fill="${k}" transform="rotate(${(i*360/n+r).toFixed(1)})"/>`).join('')+f;
+const bunch=(k,q)=>[[-6,-5],[5,-7],[0,1],[-8,4],[8,3],[0,9]].map(([x,y])=>`<g transform="translate(${x} ${y})">${pet(4,2.6,3.2,k,2.6,c(0,0,1.3,q),45)}</g>`).join('');
+const FL=[['すいせん','Narcissus',pet(6,3.6,6.4,'#fffdf0',7,c(0,0,4.6,'#f6b52a')+c(0,0,2.2,'#e08a12'))],['梅','Plum',pet(5,5.4,5.6,'#f28ea6',7,c(0,0,3.6,'#ffe08a'))],['菜の花','Rapeseed',bunch('#f7cf2f','#a9841a')],['桜','Cherry',pet(5,5.2,6.6,'#ffd3df',7,c(0,0,3,'#e86f92'))],['すずらん','Lily of the valley',s('M-10-12C2-14 10-6 11 8','#5e9a3a',2)+[[-7,-6],[1,-4],[8,3]].map(([x,y])=>p(`M${x-5} ${y+5}C${x-5} ${y-5} ${x+5} ${y-5} ${x+5} ${y+5}L${x+2.500} ${y+3}L${x} ${y+6}L${x-2.500} ${y+3}Z`,'#fffef8','stroke="#c9d8b8" stroke-width=".8"')).join('')],['あじさい','Hydrangea',bunch('#8f9be8','#fff')],['朝顔','Morning glory',c(0,0,12,'#4d6fd0')+p(star(5,10,4.5),'#dfe8ff')+c(0,0,3,'#fffbe0')],['ひまわり','Sunflower',pet(12,3,6.4,'#f7b81f',8.500,c(0,0,6,'#7a4a1f'))],['コスモス','Cosmos',pet(8,3.6,6.6,'#e77fb3',7,c(0,0,3.2,'#f7cf2f'))],['金木犀','Osmanthus',bunch('#f39a2b','#fff1c9')],['菊','Chrysanthemum',pet(16,2,6.8,'#f4d14a',7.500,pet(9,2,4,'#fbe48c',3.500,c(0,0,2,'#d9a21f')))],['つばき','Camellia',pet(5,6.4,6.4,'#d63a3a',6,c(0,0,4.200,'#ffe08a')+c(0,0,2,'#e0a52a'))]];
 
-</details><label for="memo" id="t_memo">自由メモ（質問を書くと、まずその質問に答えます）</label>
-      <textarea id="memo" rows="2" placeholder="例: 二日酔いですどうすればいいですか / 塩分が気になります"></textarea>
-
-      <button type="button" class="main-btn" id="submitBtn">AIに相談・記録する</button>
-
-      <div class="result-box" id="resultBox">
-        <div class="reply-box" id="memoReplyBox">
-          <h4 id="t_reply_title">💬 メモへの回答</h4>
-          <div id="memoReplyText"></div>
-        </div>
-        <h3 id="t_res_title">AIの分析とアドバイス</h3>
-        <div id="resultText"></div>
-        <div class="note" id="t_note">※この結果は一般的な食生活の目安であり、医療的な診断ではありません。症状がつらいときや続くときは、保護者の方やお医者さんに相談してください。</div>
-      </div>
-    </div>
-
-</dialog><div hidden>
-      <h2 style="font-size: 1.05rem; margin-top: 0;" id="t_hist_title">📝 これまでの記録</h2>
-      <div id="historyList">まだ記録がありません。</div>
-      <button type="button" class="btn-sub" id="clearBtn">履歴をすべて削除</button>
-    </div>
-  </div>
-
-  <script>
-    const STORAGE_KEY = "misoshiru_logs_v4";
-    let currentLang = "ja";
-    let selectedBefore = [];
-    let selectedAfter = [];
-
-    const beforeTagsData = [
-      { id: "constip", ja: "便秘気味・張っている", en: "Constipated / Bloated" },
-      { id: "cold", ja: "冷えてゴロゴロする", en: "Cold / Rumbling" },
-      { id: "noapp", ja: "食欲がない", en: "Low appetite" },
-      { id: "pain", ja: "少し腹痛がある", en: "Slight stomachache" },
-      { id: "ok", ja: "特に問題なし", en: "Feeling fine" }
-    ];
-
-    const afterTagsData = [
-      { id: "warm", ja: "お腹が温まった", en: "Tummy feels warm" },
-      { id: "clear", ja: "少しすっきりした", en: "Feels refreshed" },
-      { id: "same", ja: "あまり変化がない", en: "Not much change" },
-      { id: "uneasy", ja: "違和感が残る", en: "Still uncomfortable" }
-    ];
-
-    const i18n = {
-      ja: {
-        langBtn: "🌐 English",
-        title: "🥣 おみそ汁チェック",
-        subtitle: "具材とお腹の調子を記録して、AIの分析とアドバイスを確認",
-        gender: "性別（任意）", g_none: "回答しない", g_f: "女性", g_m: "男性", g_o: "その他",
-        age: "年齢（任意）",
-        beforeTags: "1. 飲む前のお腹の調子（タップで選択）",
-        ingredients: "今日飲んだおみそ汁の具材",
-        ingPlaceholder: "例: あさり、エビ、豆腐",
-        afterTags: "2. 飲んだ後のお腹の調子（食後の変化）",
-        before: "全体の調子：飲む前（1 〜 5）",
-        after: "全体の調子：飲んだ後（1 〜 5）",
-        memo: "自由メモ（質問を書くと、まずその質問に答えます）",
-        memoPlaceholder: "例: 二日酔いですどうすればいいですか / 塩分が気になります",
-        submit: "AIに相談・記録する",
-        resTitle: "AIの分析とアドバイス",
-        replyTitle: "💬 メモへの回答",
-        note: "※この結果は一般的な食生活の目安であり、医療的な診断ではありません。症状がつらいときや続くときは、保護者の方やお医者さんに相談してください。",
-        histTitle: "📝 これまでの記録",
-        clear: "履歴をすべて削除",
-        noHist: "まだ記録がありません。",
-        alertIng: "おみそ汁の具材を入力してください。",
-        confirmClear: "記録をすべて削除しますか？"
-      },
-      en: {
-        langBtn: "🌐 日本語",
-        title: "🥣 Miso Soup Check",
-        subtitle: "Log ingredients and stomach condition for AI analysis & tips",
-        gender: "Gender (optional)", g_none: "Prefer not to say", g_f: "Female", g_m: "Male", g_o: "Other",
-        age: "Age (optional)",
-        beforeTags: "1. Condition before drinking (tap to select)",
-        ingredients: "Miso soup ingredients",
-        ingPlaceholder: "e.g., clams, shrimp, tofu",
-        afterTags: "2. Condition after drinking",
-        before: "Overall before (1 - 5)",
-        after: "Overall after (1 - 5)",
-        memo: "Memo (ask a question and AI will answer it first)",
-        memoPlaceholder: "e.g., I have a hangover, what should I do?",
-        submit: "Analyze & Save",
-        resTitle: "AI Analysis & Advice",
-        replyTitle: "💬 Reply to your memo",
-        note: "*These tips are general dietary guidance, not medical advice. Consult a doctor or guardian if symptoms continue.",
-        histTitle: "📝 History",
-        clear: "Clear all history",
-        noHist: "No records yet.",
-        alertIng: "Please enter the miso soup ingredients.",
-        confirmClear: "Delete all records?"
-      }
-    };
-
-    function safeGetLogs() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
-      catch (e) { return []; }
-    }
-    function safeSaveLogs(logs) {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(logs)); }
-      catch (e) {}
-    }
-
-    function applyLang() {
-      const t = i18n[currentLang];
-      document.getElementById("langBtn").textContent = t.langBtn;
-      document.getElementById("t_title").textContent = t.title;
-      document.getElementById("t_subtitle").textContent = t.subtitle;
-      document.getElementById("t_gender").textContent = t.gender;
-      document.getElementById("t_g_none").textContent = t.g_none;
-      document.getElementById("t_g_f").textContent = t.g_f;
-      document.getElementById("t_g_m").textContent = t.g_m;
-      document.getElementById("t_g_o").textContent = t.g_o;
-      document.getElementById("t_age").textContent = t.age;
-      document.getElementById("t_before_tags").textContent = t.beforeTags;
-      document.getElementById("t_ingredients").textContent = t.ingredients;
-      document.getElementById("ingredients").placeholder = t.ingPlaceholder;
-      document.getElementById("t_after_tags").textContent = t.afterTags;
-      document.getElementById("t_before").textContent = t.before;
-      document.getElementById("t_after").textContent = t.after;
-      document.getElementById("t_memo").textContent = t.memo;
-      document.getElementById("memo").placeholder = t.memoPlaceholder;
-      document.getElementById("submitBtn").textContent = t.submit;
-      document.getElementById("t_res_title").textContent = t.resTitle;
-      document.getElementById("t_reply_title").textContent = t.replyTitle;
-      document.getElementById("t_note").textContent = t.note;
-      document.getElementById("t_hist_title").textContent = t.histTitle;
-      document.getElementById("clearBtn").textContent = t.clear;
-      renderTags();
-      renderHistory();
-    }
-
-    function renderTags() {
-      const bWrap = document.getElementById("beforeTags");
-      bWrap.innerHTML = "";
-      beforeTagsData.forEach(s => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tag-btn" + (selectedBefore.includes(s.id) ? " active" : "");
-        btn.textContent = s[currentLang];
-        btn.addEventListener("click", () => {
-          if (s.id === "ok") {
-            selectedBefore = selectedBefore.includes("ok") ? [] : ["ok"];
-          } else {
-            selectedBefore = selectedBefore.filter(x => x !== "ok");
-            selectedBefore = selectedBefore.includes(s.id)
-              ? selectedBefore.filter(x => x !== s.id)
-              : [...selectedBefore, s.id];
-          }
-          renderTags();
-        });
-        bWrap.appendChild(btn);
-      });
-
-      const aWrap = document.getElementById("afterTags");
-      aWrap.innerHTML = "";
-      afterTagsData.forEach(s => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tag-btn" + (selectedAfter.includes(s.id) ? " after-active" : "");
-        btn.textContent = s[currentLang];
-        btn.addEventListener("click", () => {
-          selectedAfter = selectedAfter.includes(s.id)
-            ? selectedAfter.filter(x => x !== s.id)
-            : [...selectedAfter, s.id];
-          renderTags();
-        });
-        aWrap.appendChild(btn);
-      });
-    }
-
-    // 改善1：自由メモの質問に対して、まずダイレクトに答える関数
-    function replyToMemo(memo, ingredients) {
-      if (!memo) return "";
-
-      if (currentLang === "en") {
-        if (/hangover/i.test(memo)) {
-          return "For a hangover, first rehydrate slowly with water or an oral rehydration drink and rest. Miso soup (especially with clams or tofu) helps replace lost fluids and minerals, so drink it warm in small sips.";
-        }
-        if (/when|morning|night/i.test(memo)) return "Morning is great to gently warm up your stomach, and a light cup at dinner helps you relax.";
-        if (/salt|sodium/i.test(memo)) return "Use rich dashi and aromatic toppings (green onion, sesame) so you can use less miso while keeping great flavor.";
-        if (/[?]|how|what|why/i.test(memo)) return "Thanks for your question! Check the ingredient balance below, and ask a trusted adult or doctor if you feel unwell.";
-        return "Thanks for your note! Keep recording to spot what works best for your stomach.";
-      }
-
-      if (/二日酔い|ふつかよい/.test(memo)) {
-        const hasShell = /あさり|しじみ|貝|エビ|えび|海老/.test(ingredients);
-        return "二日酔いのときは、まず**常温の水や経口補水液でゆっくり水分補給**をして、無理をせず休むのが一番です。"
-          + (hasShell ? "\n今回の「あさり・エビ」などの魚介類のお味噌汁は、失われやすい水分やミネラル・アミノ酸を補うのにぴったりなので、温かいうちに少しずつ飲むのがおすすめです。" : "\nしじみやあさり、豆腐など消化に優しい温かいお味噌汁を少しずつ飲むと、水分や塩分の補給に役立ちます。")
-          + "\n※強い吐き気や頭痛が続く場合は、無理せずお医者さんに相談してください。";
-      }
-      if (/胃もたれ|吐き気|ムカムカ|食べ過ぎ/.test(memo)) {
-        return "胃腸が疲れているときは、無理に具を全部食べず、薄味で温かい汁や豆腐など消化に優しいものから少しずつ摂ってください。症状が強いときは休んで、つらければお医者さんに相談しましょう。";
-      }
-      if (/風邪|かぜ|熱|のど|喉/.test(memo)) {
-        return "体調が優れないときは、まず水分補給と睡眠を優先してください。お味噌汁なら生姜やねぎを少し加えた温かいものが食べやすいです。";
-      }
-      if (/疲れ|つかれ|だるい|眠い/.test(memo)) {
-        return "お疲れのようですね。魚介類（あさり・エビ等）や豆腐・豚肉などたんぱく質・ミネラルを含む具材の温かいお味噌汁は、ほっと一息つくのに向いています。";
-      }
-      if (/いつ|朝|夜|タイミング/.test(memo)) {
-        return "朝に飲むと体が温まって目覚めやすく、夜に飲むなら少し薄味にすると胃腸にやさしくておすすめです。";
-      }
-      if (/塩分|しょっぱい|濃い|うす味|薄味/.test(memo)) {
-        return "だしをしっかり取るか、ごま・ねぎ・生姜などの香りを足すと、味噌が少なめでも満足感のある味になります。";
-      }
-      if (/毎日/.test(memo)) {
-        return "毎日1杯でもOKです。塩分が気になるときは、具だくさんにして汁の量を少し控えめにするのがコツです。";
-      }
-      if (/[?？]|なぜ|どう|おすすめ|いいですか|よいですか|教えて|おしえて/.test(memo)) {
-        return "ご質問ありがとうございます！今回の入力内容にあわせた詳しいアドバイスを下に記載していますので、ぜひ参考にしてみてください。";
-      }
-      return "メモを記録しました！続けて記録すると、自分の体調に合う具材やパターンが見えやすくなります。";
-    }
-
-    // 改善2：「魚介類」「豆類」カテゴリーを追加し、具材にぴったり合った分析を行う
-    function createAdvice(data) {
-      const ageNum = data.age ? Number(data.age) : null;
-      const isKid = ageNum !== null && ageNum <= 12;
-      const isSenior = ageNum !== null && ageNum >= 60;
-      const text = data.ingredients;
-
-      const hasSeafood = /あさり|しじみ|エビ|えび|海老|イカ|いか|タコ|たこ|鮭|さけ|サバ|さば|ツナ|魚|ほたて|ホタテ|わかめ|こんぶ|昆布|clams?|shrimp|fish|salmon|tuna/i.test(text);
-      const hasBeans = /豆腐|とうふ|油揚げ|厚揚げ|高野豆腐|納豆|ひきわり納豆|豆乳|大豆|枝豆|tofu|natto|soy/i.test(text);
-      const hasSolubleFiber = /なめこ|オクラ|とろろ|長芋|長いも|やまいも|山芋|わかめ|めかぶ|もずく|こんぶ|昆布|海藻|ごぼう|大麦|もち麦|okra|nameko|wakame|seaweed|yam|tororo/i.test(text);
-      const hasFermented2 = /納豆|ひきわり納豆|キムチ|ヨーグルト|チーズ|酒粕|甘酒|塩麹|natto|kimchi|cheese/i.test(text);
-      const hasSesame = /ごま|ゴマ|胡麻|sesame/i.test(text);
-
-      const isConstip = data.beforeTags.includes("constip");
-      const isColdOrPain = data.beforeTags.includes("cold") || data.beforeTags.includes("pain");
-      const isGoodAfter = data.afterTags.includes("warm") || data.afterTags.includes("clear") || data.after >= 4;
-
-      if (currentLang === "en") {
-        let out = [];
-        if (hasSeafood && hasBeans) {
-          out.push("AI Analysis: Great combo of seafood (minerals, amino acids, umami) and soy/tofu (gentle protein)!");
-        } else if (hasSeafood) {
-          out.push("AI Analysis: Seafood adds rich minerals and umami flavor.");
-        } else if (hasBeans) {
-          out.push("AI Analysis: Soy/bean ingredients provide gentle, easy-to-digest protein.");
-        }
-
-        if (isConstip && !hasSolubleFiber) {
-          out.push("AI Advice: Since you feel constipated, try adding soluble fiber like nameko mushrooms, okra, or grated yam tomorrow.");
-        } else if (isColdOrPain) {
-          out.push("AI Advice: Warm dashi with tofu and grated yam (tororo) is gentle on a sensitive stomach.");
-        } else if (hasFermented2 && isGoodAfter) {
-          out.push("AI Advice: Your double-fermented combo works great! Add sesame seeds for extra minerals.");
-        } else if (!hasSolubleFiber) {
-          out.push("AI Advice: Next time, adding a bit of seaweed (wakame) or green onion can make the balance even better.");
-        } else {
-          out.push("AI Advice: Well balanced! Turn off the heat before dissolving miso to keep its aroma.");
-        }
-        return out.join("\n");
-      }
-
-      // 日本語
-      let analysis = [];
-      let advice = [];
-
-      // 1. まず入力された具材のカテゴリーを正しくほめる・評価する
-      if (hasSeafood && hasBeans) {
-        analysis.push(isKid
-          ? "さかなや かい の 仲間と、おとうふ（まめ）の 組み合わせで、えいよう が たっぷり とれる いい おみそしる だよ！"
-          : "「魚介類（ミネラル・アミノ酸・旨味）」と「豆類（消化に優しい植物性たんぱく質）」が合わさった、とても優れた組み合わせです！");
-      } else if (hasSeafood) {
-        analysis.push("魚介類が入っていて、ミネラルやアミノ酸・旨味がしっかり摂れる良いお味噌汁です！");
-      } else if (hasBeans) {
-        analysis.push("豆類（豆腐・納豆など）が入っていて、消化に優しいたんぱく質が摂れる良い組み合わせです！");
-      }
-
-      // 2. 体調や不足要素に応じたアドバイス
-      if (isConstip && !hasSolubleFiber) {
-        analysis.push("ただ、便秘気味のときに役立つ「水溶性食物繊維」は少し不足気味です。");
-        advice.push(isKid
-          ? "あしたは なめこ や オクラ、とろろを いれた レシピ③を ためしてみよう！"
-          : "明日はなめこやオクラ、とろろを加えた③のレシピなどを試してみましょう！");
-      } else if (isColdOrPain) {
-        analysis.push("冷えや腹痛があるときは、胃腸の粘膜を優しく守る具材が効果的です。");
-        advice.push("温かいお出汁に豆腐と長芋のとろろを合わせた、消化に優しい味噌汁がおすすめです。");
-      } else if (hasFermented2 && isGoodAfter) {
-        analysis.push("味噌と納豆などのW発酵パワーがバッチリ機能しています！");
-        advice.push(hasSesame ? "このまま良いバランスを続けましょう！" : "この調子を維持するために、ごま（④のレシピ）などのミネラルも合わせて摂りましょう。");
-      } else if (hasSeafood && hasBeans) {
-        advice.push(hasSolubleFiber
-          ? "仕上げにごまやねぎを添えると、風味とミネラルがさらにアップします。"
-          : "もしお好みで足すなら、わかめやねぎを少し添えると、野菜の彩りと食物繊維もプラスできて完璧です！");
-      } else {
-        if (analysis.length === 0) analysis.push("今日の具材は「" + text + "」ですね。");
-        advice.push("味噌は火を止めてから溶かすと、風味や栄養が飛びにくく美味しく仕上がります。");
-      }
-
-      if (isSenior) {
-        return "【AIの分析】" + analysis[0] + "\n【AIのアドバイス】" + advice[0];
-      }
-      return "【AIの分析】" + analysis.join("") + "\n【AIのアドバイス】" + advice.join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
-    document.getElementById("langBtn").addEventListener("click", () => {
-      currentLang = currentLang === "ja" ? "en" : "ja";
-      applyLang();
-    });
-    document.getElementById("before").addEventListener("input", e => {
-      document.getElementById("beforeVal").textContent = e.target.value;
-    });
-    document.getElementById("after").addEventListener("input", e => {
-      document.getElementById("afterVal").textContent = e.target.value;
-    });
-const $=id=>document.getElementById(id), T=(a,b)=>currentLang==='ja'?a:b, esc=escapeHtml
-const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'), today=()=>key(new Date()), dateOf=k=>new Date(k+'T12:00:00'), shift=(k,n)=>{let d=dateOf(k);d.setDate(d.getDate()+n);return key(d)}, monday=k=>shift(k,-((dateOf(k).getDay()+6)%7)), md=k=>+k.slice(5,7)+'/'+ +k.slice(8)
-let logs=[],db,week=monday(today()),tab=0,editing=null,picture='',busy=false,revision=0
-const tests=[/豆腐|とうふ|豆ふ|揚げ|あげ|納豆|たまご|卵|玉子|肉|豚|鶏|鮭|さけ|魚|あさり|しじみ|えび|エビ|大豆|tofu|egg|pork|salmon|chicken|clam|shrimp|beef/i,/ねぎ|ネギ|葱|菜|大根|だいこん|にんじん|人参|ごぼう|なす|茄子|かぼちゃ|キャベツ|もやし|白菜|玉ねぎ|トマト|にら|ニラ|れんこん|onion|carrot|radish|spinach|cabbage|leek|daikon|pumpkin/i,/わかめ|ワカメ|若布|海苔|のり|昆布|もずく|あおさ|ひじき|茸|きのこ|キノコ|しめじ|えのき|しいたけ|なめこ|まいたけ|舞茸|エリンギ|wakame|seaweed|kelp|mushroom|shiitake|enoki/i]
-const detect=s=>tests.map(r=>r.test(s)),score=l=>(l.groups||detect(l.ingredients)).filter(Boolean).length, names=()=>T(['たんぱく源','野菜','海藻・きのこ'],['Protein','Vegetables','Seaweed / fungi'])
-function choices(values){$('groups').innerHTML='<small>'+T('具材から自動選択します。違う場合は修正できます。','Check the suggested groups and adjust as needed.')+'</small><div class="flex">'+names().map((n,i)=>'<label><input type="checkbox" '+(values[i]?'checked':'')+'>'+n+'</label>').join('')+'</div>'}
-$('ingredients').oninput=e=>choices(detect(e.target.value))
-function resetPhoto(){revision++;picture='';('preview').removeAttribute('src');('photo').value='';('removePhoto').hidden=true;('submitBtn').disabled=false}
-async function pick(el){let file=el.files[0];if(!file)return;let rev=++revision;$('submitBtn').disabled=true
-try{let im=await createImageBitmap(file);if(rev!==revision)return;let c=document.createElement('canvas'),f=Math.min(1,1200/Math.max(im.width,im.height));c.width=im.width*f;c.height=im.height*f;c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close();('preview').src=picture=c.toDataURL('image/jpeg',.83);('removePhoto').hidden=false}catch{alert(T('写真を読み込めません。JPEGかPNGをお試しください。','Try a JPEG or PNG.'))}finally{if(rev===revision)$('submitBtn').disabled=false}}
-function openLog(k=today(),i=-1){
-editing=logs[i]||null;let l=editing||{};resetPhoto()
-$('heading').textContent=editing?T('記録を編集','Edit entry'):T('一杯を記録','New entry')
-('day').max=today();('day').value=k
-for(let id of ['ingredients','memo','gender','age','before','after'])$(id).value=l[id]??({gender:'回答しない',before:3,after:3}[id]??'')
-for(let id of ['before','after'])(id+'Val').textContent=(id).value
-selectedBefore=[...l.beforeTags||[]];selectedAfter=[...l.afterTags||[]];renderTags();choices(l.groups||detect(l.ingredients||''));$('health').open=false
-if(l.photo){('preview').src=picture=l.photo;('removePhoto').hidden=false}
-('resultBox').style.display='none';('del').hidden=!editing;('editor').showModal();('editor').scrollTop=0
+/* ===== 状態 ===== */
+const KEY='misobiyori_v6',V5='misoshiru_v5',V4='misoshiru_logs_v4';
+const $=i=>document.getElementById(i);
+const esc=t=>String(t??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const emptyDraft=()=>({items:[],miso:'awase',b:[],bs:null,a:[],as:null,memo:'',day:'',did:false,edit:''});
+const fresh=()=>({logs:[],draft:emptyDraft(),opt:{lang:'ja',age:'',big:false,ng:[],bowl:'shu',scene:'asa',wear:[]},cust:{},swap:{d:'',n:0},skip:[],imp:false});
+let S=fresh(),demo=null,view='today',done=null,tab='',seg='ing',cal=null,calDay='',more=10,cmp={i:'',o:'warm',g:''},msg='',justIn='',say='',poked=0,wk='',held=null,dph=null,dphDel=false,ask=[],hop=false;
+const TH=new Map();
+const A=()=>demo||S;
+const L=(j,e)=>S.opt.lang==='ja'?j:e;
+const kid=()=>S.opt.age==='kid',young=()=>['kid','teen'].includes(S.opt.age);
+const K=(j,k,e)=>L(kid()?k:j,e);
+const nm=x=>ING[x]?L(ING[x].ja,ING[x].en):String(x).slice(2);
+const names=a=>a.map(nm).join(L('・',', '));
+const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const kd=k=>new Date(k+'T12:00:00'),sh=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return dk(d)},mon1=k=>sh(k,-((kd(k).getDay()+6)%7));
+const isDay=k=>/^\d{4}-\d\d-\d\d$/.test(k)&&!isNaN(kd(k));
+const fmtD=(t,o)=>new Date(t).toLocaleDateString(L('ja-JP','en-US'),o||{month:'long',day:'numeric',weekday:'short'});
+const okItem=x=>typeof x==='string'&&(!!ING[x]||/^c:.{1,20}$/u.test(x));
+const pickN=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b?v:null;
+const arr=v=>Array.isArray(v)?v:[];
+const okImg=v=>typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
+function cleanLog(l){
+  if(!l||typeof l!=='object'||!Number.isFinite(l.t))return null;
+  const items=[...new Set(arr(l.items).filter(okItem))];if(!items.length)return null;
+  const g=arr(l.grp);
+  return{id:String(l.id||l.t+'-'+Math.random()).replace(/[|"'<>&]/g,'').slice(0,40),t:l.t,items,miso:MISO.some(m=>m[0]===l.miso)?l.miso:'awase',
+    b:arr(l.b).filter(x=>PRE.some(q=>q[0]===x)),a:arr(l.a).filter(x=>POST.some(q=>q[0]===x)),bs:pickN(l.bs,1,5),as:pickN(l.as,1,5),
+    memo:String(l.memo||'').slice(0,500),th:THEMES.some(t=>t.id===l.th)?l.th:null,ph:!!l.ph,...(g.length===3?{grp:g.map(Boolean)}:{})}
 }
-function write(data,remove=false){return new Promise((ok,no)=>{let tx=db.transaction('entries','readwrite'),s=tx.objectStore('entries');for(let l of data)remove?s.delete(l.id):s.put(l);tx.oncomplete=ok;tx.onabort=no})}
-async function save(remove=false){
-if(busy)return
-let k=('day').value,ingredients=('ingredients').value.trim()
-if(!remove&&(!k||k>today()||!ingredients))return alert(T('今日までの日付と具材を入力してください。','Enter ingredients and a date up to today.'))
-if(remove&&!confirm(T('この一杯を削除しますか？','Delete this entry?')))return
-busy=true
-try{
-let l={id:editing?.id||Date.now(),day:k,ingredients,groups:[...document.querySelectorAll('#groups input')].map(e=>e.checked),photo:picture,beforeTags:[...selectedBefore],afterTags:[...selectedAfter]}
-for(let id of ['gender','age','memo','before','after'])l[id]=$(id).value
-l.before=+l.before;l.after=+l.after
-await write([l],remove);logs=logs.filter(x=>x!==editing)
-if(!remove){logs.unshift(l);week=monday(k);tab=0}
-$('editor').close();renderHistory()
-if(!remove){('feedback').textContent=T('記録しました。','Saved.')+(score(l)===3?T('３グループそろって、みそまるに花が１つ！','Allthreegroups!Oneflowerearned.'):T('次は「'+names().filter((,i)=>!l.groups[i]).join('・')+'」も試してみよう。','Tryadding'+names().filter((,i)=>!l.groups[i]).join(',')));('feedback').scrollIntoView({block:'nearest'})}
-}catch{alert(T('保存できません。空き容量とブラウザ設定をご確認ください。','Storage unavailable. Check browser settings or space.'))}finally{busy=false}}
-$('submitBtn').onclick=()=>save()
-$('submitBtn').insertAdjacentHTML('afterend','<button id="del" onclick="save(true)"></button>')
-function switchTab(t){tab=t;renderHistory()}
-function move(n){week=n?shift(week,n):monday(today());renderHistory()}
-function entry(l){let i=logs.indexOf(l);return '<div class="entry"><div class="flex"><div><small>'+l.day+'　'+score(l)+'/3</small><br><b>'+esc(l.ingredients)+'</b><br>'+esc(l.memo||'')+'</div><button style="flex:none" onclick="openLog(\''+l.day+'\','+i+')">'+T('編集','Edit')+' ›</button></div><details><summary>'+T('体調とアドバイス','Condition & tips')+'</summary>'+l.before+' → '+l.after+'<p>'+esc(l.memo?replyToMemo(l.memo,l.ingredients).replaceAll('**',''):'')+'</p>'+esc(createAdvice(l).replaceAll('AIの',''))+'<p class="muted">'+esc(i18n[currentLang].note)+'</p></details></div>'}
-function renderHistory(){
-logs.sort((a,b)=>b.day.localeCompare(a.day)||b.id-a.id)
-let flowers=logs.filter(l=>score(l)===3).length,level=1+Math.floor(flowers/3)
-$('growth').innerHTML='<span class="pill">Lv. '+level+'　'+T('みそまる','Misomaru')+'</span><h3>'+T(flowers?'今日も、いいおだし！':'今日の具はなあに？',flowers?'Smells delicious!':'What’s in your bowl?')+'</h3><progress max="3" value="'+flowers%3+'"></progress><small>'+T('次のレベルまで あと'+(3-flowers%3)+'杯','Next level in '+(3-flowers%3)+' balanced bowls')+'</small><button class="cta" onclick="openLog()">＋　'+T('一杯を記録する','Log a bowl')+'</button>'
-$('bloom').innerHTML=Array.from({length:Math.min(5,flowers)},(_,i)=>'<g transform="translate('+[164,122,207,94,235][i]+' '+[24,32,26,47,45][i]+')" stroke="none" fill="'+(level>2?'#eb784b':'#ff9291')+'">'+[0,72,144,216,288].map(a=>'<circle transform="rotate('+a+')" cy="-9" r="7"/>').join('')+'<circle r="6" fill="#ffe995"/></g>').join('')
-$('tabs').innerHTML=T(['週間ログ','写真集','すべての記録'],['Week','Album','History']).map((n,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="switchTab('+i+')">'+n+'</button>').join('')
-let days=Array.from({length:7},(_,i)=>shift(week,i)),ls=logs.filter(l=>days.includes(l.day)),pics=logs.filter(l=>l.photo)
-let html='<div id="feedback" style="color:#627232;font-weight:bold"></div>'
-if(tab===0){
-html+='<div class="flex"><h2>'+week.slice(0,4)+T('年 ',' · ')+md(week)+' 〜 '+md(days[6])+'</h2><div class="arrows"><button aria-label="前週" onclick="move(-7)">‹</button><button '+(week===monday(today())?'disabled':'')+' aria-label="翌週" onclick="move(7)">›</button></div></div><div class="week">'+days.map((k,i)=>{let list=ls.filter(l=>l.day===k),p=list.find(l=>l.photo);return '<button '+(k>today()?'disabled':'')+' class="'+(k===today()?'today':'')+'" onclick="openLog(\''+k+'\')">'+T('月火水木金土日',['Mo','Tu','We','Th','Fr','Sa','Su'])[i]+'<b>'+ +k.slice(8)+'</b>'+(p?'<img class="stamp" src="'+p.photo+'">':'<span class="stamp">'+(list.length?'✓':k>today()?'·':'+')+'</span>')+'</button>'}).join('')+'</div><p class="flex"><b>'+T('この週は '+ls.length+'杯　花 '+ls.filter(l=>score(l)===3).length+'個',ls.length+' bowls · '+ls.filter(l=>score(l)===3).length+' flowers')+'</b><button onclick="move(0)">'+T('今週へ','This week')+'</button></p>'
-if(ls.length)html+='<p class="muted">'+names().map((n,i)=>n+' '+ls.filter(l=>(l.groups||detect(l.ingredients))[i]).length+T('杯','')).join('　')+'</p>'
-html+=ls.map(entry).join('')||T('日付を選んで、最初の一杯を記録しましょう。','Pick a date to log a bowl.')
-}else if(tab===1){
-html+='<div class="flex"><h2>'+T('わたしのおみそ汁写真集','My miso album')+'</h2><button onclick="print()" '+(!pics.length?'disabled':'')+'>'+T('印刷・PDF保存','Print / PDF')+'</button></div><p>'+(!pics.length?T('記録に写真を添えると、ここに日付順で並びます。','Add photos to entries to fill your album.'):'')+'</p><div class="grid">'+pics.map(l=>'<button onclick="openLog(\''+l.day+'\','+logs.indexOf(l)+')"><img src="'+l.photo+'"><br><small>'+l.day+'</small><br>'+esc(l.ingredients)+'</button>').join('')+'</div>'
-}else html+=logs.map(entry).join('')||i18n[currentLang].noHist
-$('view').innerHTML=html
-$('foot').innerHTML='<small>'+T('たんぱく源・野菜・海藻やきのこの３組で花１つ。花３つでレベルアップ！<br>具材の種類を楽しむ目安です。栄養量は判定しません。','Include protein, vegetables and seaweed or fungi for a flower. Three flowers per level. This measures variety only.')+'<br>'+T('記録と写真はこのブラウザ内に保存されます。','Data stays in this browser.')+'</small>'
-for(let [id,a,b] of [['dateLabel','日付','Date'],['photoLabel','写真（任意）','Photo (optional)'],['removePhoto','写真を外す','Remove photo'],['optional','体調・プロフィール（任意）','Condition & profile (optional)'],['del','この記録を削除','Delete entry'],['submitBtn','保存する','Save'],['t_ingredients','おみそ汁の具材','Ingredients']])$(id).textContent=T(a,b)
+const OLDB={ki:'ki',shu:'shu',kuro:'kuro',some:'some',nuri:'nuri',kin:'kin'},OLDT={shu:'asa',ai:'umi',take:'waka',yama:'yuu',sumi:'hoshi'};
+function cleanState(o){
+  const n=fresh();if(!o||typeof o!=='object')return n;
+  n.logs=arr(o.logs).map(cleanLog).filter(Boolean).sort((a,b)=>a.t-b.t);
+  const q=o.opt||{},sc=q.scene||OLDT[q.tray];
+  n.opt={lang:q.lang==='en'?'en':'ja',age:['kid','teen','adult','senior'].includes(q.age)?q.age:'',big:!!q.big,ng:arr(q.ng).filter(x=>ING[x]),bowl:OLDB[q.bowl]||'shu',scene:SCENES.some(b=>b[0]===sc)?sc:'asa',wear:arr(q.wear).filter(w=>ACC.some(z=>z[0]===w))};
+  if(o.cust&&typeof o.cust==='object')for(const[k,v]of Object.entries(o.cust))if(okItem('c:'+k)&&[-1,0,1,2].includes(v))n.cust[k]=v;
+  if(o.draft){const d=o.draft;n.draft={...emptyDraft(),items:arr(d.items).filter(okItem),miso:MISO.some(m=>m[0]===d.miso)?d.miso:'awase',b:arr(d.b).filter(x=>PRE.some(z=>z[0]===x)),bs:pickN(d.bs,1,5),memo:String(d.memo||'').slice(0,500),day:isDay(d.day)?d.day:'',did:!!d.did}}
+  if(o.swap&&Number.isInteger(o.swap.n))n.swap={d:String(o.swap.d),n:o.swap.n,id:String(o.swap.id||''),mid:String(o.swap.mid||'')};
+  n.skip=arr(o.skip).map(String).slice(-50);n.imp=!!o.imp;return n
 }
-async function start(){
-applyLang()
-try{
-let req=indexedDB.open('misobiyori',1)
-req.onupgradeneeded=()=>req.result.createObjectStore('entries',{keyPath:'id'})
-const read=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=no})
-db=await read(req)
-if(!localStorage.misoImported){
-let old=safeGetLogs().map((l,i)=>({...l,id:-i-1,day:key(new Date(l.date))})).filter(l=>/^\d{4}-\d\d-\d\d$/.test(l.day))
-await write(old);localStorage.misoImported='1'}
-logs=await read(db.transaction('entries').objectStore('entries').getAll());renderHistory()
-}catch{alert(T('保存領域を開けません。通常のブラウザで開いてください。','Storage unavailable.'))}}
-start()
-</script><style>@media print{header,.hero,nav,footer,#view>.flex button{display:none}.grid{display:block}.grid button{width:32%;display:inline-block;break-inside:avoid;vertical-align:top}.panel{border:none}}</style></body></html>
+function parse(text){
+  const out=[];
+  String(text).split(/[、,，・/／\n]+|\s+and\s+|　+/).forEach(tok=>{
+    let w=tok.trim();if(!w)return;let low=w.toLowerCase(),hit=false;
+    if(low==='ふ'){out.push('fu');return}
+    for(const[k,id]of SYN)if(low.includes(k)){out.push(id);low=low.split(k).join(' ');hit=true}
+    if(!hit)out.push('c:'+[...w].slice(0,12).join(''))
+  });
+  return[...new Set(out)]
+}
+/* ===== 写真（この端末の中だけ） ===== */
+let PDB=null;
+const openP=()=>new Promise(ok=>{try{const r=indexedDB.open('misobiyori_photos',1);r.onupgradeneeded=()=>{r.result.createObjectStore('full',{keyPath:'id'});r.result.createObjectStore('th',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null);r.onblocked=()=>ok(null)}catch(e){ok(null)}});
+const ptx=(mode,f)=>new Promise((ok,no)=>{if(!PDB)return no(Error('no db'));const t=PDB.transaction(['full','th'],mode);let r;t.oncomplete=()=>ok(r?.result);t.onabort=t.onerror=()=>no(t.error||Error('photo'));r=f(t)});
+const putP=(id,q)=>ptx('readwrite',t=>{t.objectStore('full').put({id,d:q.full});t.objectStore('th').put({id,d:q.th})}).then(()=>TH.set(id,q.th));
+const delP=id=>{TH.delete(id);return ptx('readwrite',t=>{t.objectStore('full').delete(id);t.objectStore('th').delete(id)}).catch(()=>{})};
+const getP=id=>ptx('readonly',t=>t.objectStore('full').get(id)).then(r=>r?.d||'').catch(()=>'');
+function shrink(im,max,q){const c2=document.createElement('canvas'),w=im.width||im.naturalWidth,h=im.height||im.naturalHeight,f=Math.min(1,max/Math.max(w,h));c2.width=Math.max(1,Math.round(w*f));c2.height=Math.max(1,Math.round(h*f));c2.getContext('2d').drawImage(im,0,0,c2.width,c2.height);return c2.toDataURL('image/jpeg',q)}
+const both=im=>({full:shrink(im,1200,.83),th:shrink(im,360,.8)});
+const fromUrl=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(both(i));i.onerror=no;i.src=u});
 
+/* ===== これまでの版の記録を引きつぐ ===== */
+const same=l=>dk(l.t)+'|'+[...l.items].sort().join();
+function addLogs(list){const have=new Set(S.logs.map(same)),ids=new Set(S.logs.map(l=>l.id));let n=0;for(const l of list)if(l&&!ids.has(l.id)&&!have.has(same(l))){S.logs.push(l);ids.add(l.id);have.add(same(l));n++}S.logs.sort((a,b)=>a.t-b.t);return n}
+const conv=(l,id,t)=>cleanLog({id,t,items:parse(l.ingredients||''),miso:'awase',b:l.beforeTags,a:l.afterTags,bs:l.before,as:l.after,memo:l.memo,grp:l.groups});
+/* 古い「おみそ汁日和」の保存場所は、読むだけで書きかえない */
+const oldDb=()=>new Promise(ok=>{let r;try{r=indexedDB.open('misobiyori',1)}catch(e){return ok([])}
+  r.onupgradeneeded=()=>r.transaction.abort();r.onerror=e=>{e.preventDefault();ok([])};r.onblocked=()=>ok([]);
+  r.onsuccess=()=>{const d=r.result;if(!d.objectStoreNames.contains('entries')){d.close();return ok([])}const q=d.transaction('entries').objectStore('entries').getAll();q.onsuccess=()=>{ok(q.result);d.close()};q.onerror=()=>{ok([]);d.close()}}});
+async function importOld(){
+  if(S.imp||demo)return;
+  const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+  let n=0;const v5=get(V5);
+  const ent=await oldDb();
+  for(const e of ent){if(!isDay(e.day))continue;const l=conv(e,'mb'+e.id,+kd(e.day)+Math.abs(e.id%1000));if(!l)continue;
+    const k=addLogs([l]);n+=k;if(k&&okImg(e.photo)){try{await putP(l.id,await fromUrl(e.photo));l.ph=true}catch(x){}}}
+  if(v5){const c5=cleanState(v5);n+=addLogs(c5.logs);if(!S.logs.length||!S.opt.age)S.opt={...S.opt,age:c5.opt.age,ng:c5.opt.ng,big:c5.opt.big}}
+  if(!ent.length)n+=addLogs(arr(get(V4)).map((l,i)=>{const t=Date.parse(l.date);return conv(l,'v4-'+i+'-'+(t||0),Number.isFinite(t)?t:Date.now()-(i+1)*864e5)}));
+  const ag=ent.map(e=>+e.age).filter(v=>v>0).pop();if(ag&&!S.opt.age)S.opt.age=ag<=12?'kid':ag<20?'teen':ag<60?'adult':'senior';
+  S.imp=true;save();if(n){draw();toast(L(`これまでの記録を${n}件引きつぎました`,`Brought over ${n} earlier records`))}
+}
+let canSave=true,loaded=false;
+function load(hot){let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
+  if(raw){try{S=cleanState(JSON.parse(raw));loaded=true}catch(e){}}else if(hot&&hot.S)S=cleanState(hot.S)}
+function save(){if(demo)return;try{localStorage.setItem(KEY,JSON.stringify({...S,draft:S.draft.edit?(held||emptyDraft()):S.draft}));canSave=true}catch(e){canSave=false}}
 
+/* ===== 3つのグループ・花・集計 ===== */
+const GN=()=>L(['たんぱく源','野菜','海藻・きのこ'],['Protein','Vegetables','Seaweed & mushrooms']);
+const guessG=w=>/貝|魚|まぐろ|マグロ|ツナ|ぶり|ブリ|いわし|イワシ|ほっけ|たこ|タコ|かき|カキ|牡蠣|にしん|数の子|いくら|肉|牛|ハム|ソーセージ|ウインナー|おから|湯葉|ゆば|beef|fish|tuna|ham|sausage/i.test(w)?0:/海苔|のり|ひじき|エリンギ|きくらげ|キクラゲ|茸|きのこ|キノコ|mushroom|nori|hijiki/i.test(w)?2:/菜|ブロッコリー|セロリ|アスパラ|ピーマン|パプリカ|レタス|水菜|みつば|三つ葉|セリ|せり|大葉|しそ|ふき|わらび|ゴーヤ|ズッキーニ|カリフラワー|冬瓜|いんげん|さやえんどう|枝豆|broccoli|celery|asparagus|pepper|zucchini|lettuce/i.test(w)?1:-1;
+const GI=x=>{if(ING[x]){const i=ING[x];return i.tags.includes('prot')?0:i.g==='veg'||i.g==='root'||x==='kimchi'?1:i.g==='sea'||i.g==='mush'?2:-1}const w=x.slice(2);return Object.hasOwn(S.cust,w)?S.cust[w]:guessG(w)};
+const G3=l=>l.grp||[0,1,2].map(i=>l.items.some(x=>GI(x)===i));
+const full3=l=>G3(l).every(Boolean);
+const gc=(a,i)=>a.filter(l=>G3(l)[i]).length;
+function stats(logs=A().logs){
+  const found=new Map(),lastUse={},days=new Set(),recs=new Map(),fl=new Map();let stamps=0;
+  for(const l of logs){const k=dk(l.t);days.add(k);if(l.th)stamps++;if(!fl.has(k)&&full3(l))fl.set(k,+k.slice(5,7)-1);
+    for(const i of l.items){const f=found.get(i)||{n:0,t:l.t};f.n++;found.set(i,f);lastUse[i]=l.t}
+    for(const r of REC)if(isRec(r,l.items,l.miso)){const f=recs.get(r.id)||{n:0,t:l.t};f.n++;recs.set(r.id,f)}}
+  const F=[...fl].sort((a,b)=>a[0]<b[0]?-1:1).map(q=>({k:q[0],m:q[1]}));
+  return{found,lastUse,days:days.size,recs,stamps,fl:F,lv:1+Math.floor(F.length/3),last:logs[logs.length-1]||null}
+}
+const rewards=[...BOWLS.map(b=>['bowl',...b]),...SCENES.map(b=>['scene',...b])].filter(r=>r[2]>0).sort((a,b)=>a[2]-b[2]);
+const rname=r=>r[0]==='bowl'?L('お椀「'+r[3]+'」','bowl: '+r[4]):L('けしき「'+r[3]+'」','scene: '+r[4]);
+const allowed=()=>ORDER.filter(x=>!S.opt.ng.includes(x));
+const recOK=r=>!Array.isArray(r.need)||r.need.every(n=>[].concat(n).some(x=>!S.opt.ng.includes(x)));
+function mystery(st,seedN){
+  const c=REC.filter(r=>Array.isArray(r.need)&&!st.recs.has(r.id)&&r.need.every(n=>[].concat(n).some(x=>!S.opt.ng.includes(x))));
+  return c.length?c[seedN%c.length]:null
+}
+const rnd=seed=>()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+const shuffle=(a,seed)=>{const r=rnd(seed),b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+function ctx(){const st=stats(),now=Date.now(),day=Math.floor((now-new Date().getTimezoneOffset()*6e4)/864e5);
+  return{...st,now,day,month:new Date().getMonth()+1,ja:S.opt.lang==='ja',miso:A().draft.miso,mys:mystery(st,day)}}
+function pickTheme(x,n){
+  const cyc=Math.floor(x.day/200),ok=allowed();
+  const can=t=>(!t.when||t.when(x))&&(!t.test||['swap','mystery','long'].includes(t.id)||(t.id==='new'?ok.some(i=>!x.found.has(i)):t.id==='five'||t.test(ok,x)||t.test(ok.filter(i=>ING[i].col==='W'),x)||t.test(ok.slice(0,1),x)));
+  const av=shuffle(THEMES,cyc*97+13).filter(can);return av[(x.day+n*5)%av.length]
+}
+/* その日のお題は、いちど決めたら日付が変わるまで動かさない */
+let dTheme=null;
+function themeToday(x=ctx()){
+  const d=dk(x.now),h=demo?dTheme:S.swap;let t=h&&h.d===d&&THEMES.find(q=>q.id===h.id);
+  if(t&&t.id==='mystery'){const r=REC.find(q=>q.id===h.mid);if(r)x.mys=r;else t=null}
+  if(!t){const n=h&&h.d===d?h.n:0;t=pickTheme(x,n);const v={d,n,id:t.id,mid:x.mys?.id||''};if(demo)dTheme=v;else{S.swap=v;save()}}
+  return t
+}
+const themeText=(t,x)=>t.id==='mystery'?L('なぞの一杯に近づく：','Closer to a mystery bowl: ')+L(x.mys.hint[0],x.mys.hint[1]):L(t.ja,t.en);
+/* ===== 絵 ===== */
+const hue=t=>[...t].reduce((a,ch)=>(a*31+ch.codePointAt(0))%360,7);
+const art=x=>ING[x]?ING[x].art:`<circle r="15" fill="hsl(${hue(x)} 45% 66%)"/><text y="6" text-anchor="middle" font-size="16" font-weight="700" fill="#2a1912">${esc([...String(x).slice(2)][0]||'?')}</text>`;
+const icon=x=>`<svg viewBox="-21 -21 42 42" aria-hidden="true">${art(x)}</svg>`;
+const fhead=m=>`<svg viewBox="-16 -16 32 32" aria-hidden="true">${FL[m][2]}</svg>`;
+const flower1=(m,i=0,cl='')=>{const h=[30,22,36,26,33][i%5];return`<svg class="${cl}" viewBox="-15 -15 30 60" aria-hidden="true"><path d="M0 45V${43-h}" stroke="#4f7a2c" stroke-width="2.6" stroke-linecap="round"/><path d="M0 40C-9 38-10 32-9 30C-3 31 0 35 0 40M0 36C8 34 10 29 9 26C3 27 0 31 0 36" fill="#6c9a3e"/><g transform="translate(0 ${42-h})">${FL[m][2]}</g></svg>`};
+const SL=(()=>{const o=[1,8,5,14,3,10,12,7,0,15,6,13,2,9,4,11];return o.map(k=>{const r=100*Math.sqrt((k+.55)/16),t=k*2.39996+.5;return[r*Math.cos(t),r*Math.sin(t),(k*47)%70-35]})})();
+/* 上から見たお椀（カレンダーや図鑑の小さい絵） */
+function mini(items,miso,bowl,cl='mb'){
+  const b=BOWLS.find(q=>q[0]===bowl)||BOWLS[0],m=MISO.find(q=>q[0]===miso)||MISO[0];let put='';const n=Math.min(items.length,16);
+  for(let k=0;k<16;k++){const i=k<n?k:(n<=8&&k>=8&&k-8<n?k-8:-1);if(i<0)continue;const[x,y,r]=SL[k];put+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r}) scale(1.5)">${art(items[i])}</g>`}
+  return`<svg class="${cl}" viewBox="-166 -166 332 332" aria-hidden="true"><circle r="160" fill="${b[4]}"/><circle r="138" fill="${b[6]}"/><circle r="131" fill="${m[3]}"/><path d="M-60 26C-66-10-20-14-16-40S36-60 50-32S56 10 40 34S-54 60-60 26Z" fill="#fff" opacity=".15"/>${put}</svg>`
+}
+/* みそまる */
+let uid=0;
+const spots=n=>{if(n===1)return[[179,112]];if(n===2)return[[136,110],[222,110]];const k=Math.ceil(n/2),f=n-k,at=(i,q,l,r)=>q===1?(l+r)/2:l+(r-l)*i/(q-1),w=Math.min(1,k/4);return Array.from({length:n},(_,i)=>i%2===0?[at(i/2,k,179-46-42*w,179+46+42*w),k>2&&(i/2===0||i/2===k-1)?104:97]:[at((i-1)/2,f,179-24-44*(f/6+.3),179+24+44*(f/6+.3)),128])};
+function side(k){
+  if(k==='ki')return'<g fill="none" stroke="#a56d3a" stroke-width="3" opacity=".8"><path d="M70 128Q178 214 290 128M84 156Q178 226 276 156M112 190Q178 220 246 190"/></g>';
+  if(k==='some')return'<g fill="none" stroke="#3a69ad" stroke-width="3.4">'+[[80,140],[122,158],[236,158],[280,140],[150,206],[208,206]].map(([x,y])=>`<path d="M${x-16} ${y}q16-20 32 0M${x-8} ${y+1}q8-10 16 0"/>`).join('')+'</g>';
+  if(k==='nuri')return Array.from({length:44},(_,i)=>`<ellipse cx="${66+(i*53)%230}" cy="${120+(i*37)%98}" rx="${3+i%4}" ry="${2+i%3}" fill="${['#e0a63c','#4f8a6b','#ef6b4e','#f1e3c4'][i%4]}"/>`).join('');
+  if(k==='kin')return'<path d="M66 130L92 146L88 168L108 190M284 122L262 142L270 160L250 176L256 200" fill="none" stroke="#f0c04e" stroke-width="5" stroke-linejoin="round"/>';
+  return''
+}
+const WEAR={
+  hachi:'<path d="M60 121C76 172 282 176 298 121" fill="none" stroke="#602f20" stroke-width="20"/><path d="M60 121C76 172 282 176 298 121" fill="none" stroke="#fffaf0" stroke-width="13"/><circle cx="179" cy="158.500" r="5.500" fill="#d8402a"/><path d="M296 118l26-16 4 14-20 10 22 12-9 11-24-20z" fill="#fffaf0" stroke="#602f20" stroke-width="4"/>',
+  megane:'<g fill="rgba(255,255,255,.28)" stroke="#3a2a22" stroke-width="4.500"><circle cx="137" cy="171" r="19"/><circle cx="221" cy="171" r="19"/><path d="M156 168q23-9 46 0M118 168l-22-9M240 168l22-9" fill="none"/></g>',
+  tie:'<g stroke="#602f20" stroke-width="4" fill="#3f7ab5"><path d="M179 211L151 198V226ZM179 211L207 198V226Z"/><circle cx="179" cy="211" r="7" fill="#5c97d0"/></g>',
+  muff:'<g stroke="#602f20" stroke-width="4"><path d="M224 212l16 34h-24l-10-30z" fill="#d9584a"/><path d="M116 200q63 26 126 0l3 17q-66 28-132 0z" fill="#ef7566"/><path d="M140 209l3 17M170 214v17M200 213l-2 17" stroke="#fff3df" fill="none"/></g>',
+  hige:'<path d="M179 186c-7-9-23-7-29 3c10 5 21 5 29-1c8 6 19 6 29 1c-6-10-22-12-29-3z" fill="#4a2c1f"/>',
+  otama:'<g stroke="#602f20" stroke-width="4" stroke-linejoin="round"><path d="M318 176L336 76l8 2-17 100z" fill="#f0c04e"/><path d="M318 52q22 22 46 8q-4 26-26 24t-20-32z" fill="#f7d778"/></g>'
+};
+function maru({items,miso,bowl,wear=[],mood='',steam=true,pop=''}){
+  const b=BOWLS.find(q=>q[0]===bowl)||BOWLS[0],m=MISO.find(q=>q[0]===miso)||MISO[0],id='c'+(++uid),ln='#602f20',ey=b[10];
+  const n=Math.min(items.length,12),sc=n<3?2.1:n<5?1.8:n<7?1.55:1.3,PT=spots(n);
+  const put=items.slice(0,12).map((it,i)=>({it,p:PT[i]})).sort((p,q)=>p.p[1]-q.p[1]).map(({it,p})=>`<g transform="translate(${p[0].toFixed(1)} ${(p[1]-9*sc).toFixed(1)})"><g class="${it===pop?'new':''}"><g transform="scale(${sc})">${art(it)}</g></g><ellipse cy="${(18.5*sc).toFixed(1)}" rx="${(18*sc).toFixed(1)}" ry="${(5.5*sc).toFixed(1)}" fill="${m[3]}" opacity=".85"/></g>`).join('');
+  const eyes=mood==='sleep'?`<path d="M128 172q9 8 18 0M212 172q9 8 18 0" fill="none" stroke="${ey}" stroke-width="5"/>`:mood==='happy'?`<path d="M127 175q10-15 20 0M211 175q10-15 20 0" fill="none" stroke="${ey}" stroke-width="5.500"/>`:`<g fill="${ey}"><ellipse cx="137" cy="171" rx="7" ry="10"/><ellipse cx="221" cy="171" rx="7" ry="10"/></g><g fill="#fff"><circle cx="139.500" cy="167" r="2.600"/><circle cx="223.500" cy="167" r="2.600"/></g>`;
+  const mouth=mood==='happy'?`<path d="M165 177q14 23 28 0z" fill="#8a2f22" stroke="${ey}" stroke-width="4"/>`:mood==='wonder'?`<ellipse cx="179" cy="184" rx="6" ry="7" fill="#8a2f22" stroke="${ey}" stroke-width="3.500"/>`:mood==='sleep'?`<path d="M171 184q8 5 16 0" fill="none" stroke="${ey}" stroke-width="4.500"/>`:`<path d="M166 177q13 18 26 0" fill="none" stroke="${ey}" stroke-width="5"/>`;
+  return`<svg viewBox="0 18 360 236" aria-hidden="true"><defs><clipPath id="${id}a"><path d="M-20-80H380V110H292A113 35 0 0 1 66 110H-20Z"/></clipPath><clipPath id="${id}b"><path d="M59 104C57 255 300 255 299 104Z"/></clipPath></defs>
+  <ellipse cx="178" cy="240" rx="112" ry="11" fill="#5b3a12" opacity=".2"/>
+  <g stroke="${ln}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path fill="${b[9]}" d="M126 194h106v31q-52 19-106 0z"/><path fill="${b[4]}" d="M59 104C57 255 300 255 299 104Z"/><g clip-path="url(#${id}b)" stroke="none"><path d="M84 160Q167 230 286 152Q307 279 84 260" fill="${b[8]}" opacity=".85"/><path d="M70 132q8 38 30 58" fill="none" stroke="${b[5]}" stroke-width="9" stroke-linecap="round" opacity=".8"/>${side(b[7])}</g>
+  <ellipse cx="179" cy="104" rx="120" ry="43" fill="${b[6]}"/><ellipse cx="179" cy="110" rx="113" ry="35" fill="${m[3]}" stroke-width="3"/></g>
+  <ellipse cx="150" cy="116" rx="52" ry="13" fill="#fff" opacity=".14"/>
+  <g clip-path="url(#${id}a)">${put||'<path d="M176 116Q172 98 180 84" fill="none" stroke="#4c7136" stroke-width="5" stroke-linecap="round"/><path d="M180 86Q146 84 152 58Q178 56 180 86Q186 50 214 60Q214 84 180 86Z" fill="#9ac35b" stroke="#4c7136" stroke-width="4" stroke-linejoin="round"/>'}</g>
+  ${steam&&n?'<g class="steam" fill="none" stroke="#fffdf4" stroke-width="7" stroke-linecap="round"><path d="M112 58c-10-16 10-26 0-42"/><path d="M182 46c-10-16 10-26 0-42"/><path d="M252 58c-10-16 10-26 0-42"/></g>':''}
+  <g stroke="${ln}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M59 104C68 159 287 164 299 104" fill="none"/>${wear.includes('hachi')?WEAR.hachi:''}<path d="M71 152q-43-23-38 2 8 19 44 17M286 152q43-23 38 2-8 19-44 17" fill="${b[4]}"/>${eyes}${mouth}<g fill="#ff9872" stroke="none" opacity=".9"><ellipse cx="113" cy="186" rx="13" ry="6.500"/><ellipse cx="245" cy="186" rx="13" ry="6.500"/></g>${ACC.map(q=>q[0]).filter(q=>q!=='hachi'&&wear.includes(q)).map(q=>WEAR[q]).join('')}</g></svg>`
+}
 
+/* ===== みそまるのことば ===== */
+const TALK={
+  time:[[['おはよう。湯気で目がさめるね。','Good morning. Steam is a nice alarm clock.'],['朝は、切らなくていい具が味方だよ。','In the morning, pick things you need not chop.'],['きょうの具はなあに？','What’s going in today?']],
+    [['お昼にも、あったかいのをひとつ。','Something warm for lunch, too.'],['おにぎりと合うよ。','I go well with a rice ball.']],
+    [['おつかれさま。ほっとする時間だね。','Well done today. Time to unwind.'],['冷蔵庫に、使いきりたい野菜はある？','Any vegetable waiting to be used up?']],
+    [['こんな時間まで、おつかれさま。','Up late? Take it easy.'],['夜は、うすめがちょうどいいよ。','A lighter bowl suits the night.']]],
+  month:[['お雑煮の残りのもち、入れてみる？','Any New Year rice cakes left?'],['寒い日は、湯気もごちそう。','On cold days, even the steam is a treat.'],['わかめの新物が出るころだよ。','Fresh wakame is coming in.'],['春キャベツ、やわらかいよ。','Spring cabbage is tender now.'],['新玉ねぎは、あまいよ。','New onions are sweet.'],['雨の日は、しょうがを少し。','A little ginger for a rainy day.'],['冷たい味噌の汁もあるんだって。','Did you know miso soup can be cold?'],['汗をかいた日は、トマトもいいね。','Tomato is nice on a sweaty day.'],['なすがおいしい季節だね。','Eggplant is at its best.'],['きのこを何種類か、まぜてみて。','Try mixing a few mushrooms.'],['大根が太ってきたころだよ。','The daikon are getting fat.'],['冬至のかぼちゃ、入れた？','Have you had solstice pumpkin?']],
+  any:[['花は休んでも枯れないよ。','My flowers never wither, even if you rest.'],['となりの人の好きな具、知ってる？','Do you know your neighbour’s favourite?'],['いちばん古い味噌汁の思い出って、どんなの？','What is your oldest miso soup memory?'],['ぼくの中身は、きみしだい。','What’s inside me is up to you.'],['湯気の形、毎回ちがうね。','The steam is never the same shape twice.'],['おかわりは、具だけでもいいよ。','Seconds can be just the good bits.'],['名前のついた一杯が、どこかにかくれてるよ。','There are named bowls hiding somewhere.'],['切り方を変えると、同じ具でも別の味。','Cut it differently and it tastes different.'],['月ごとに、ちがう花が咲くんだ。','A different flower blooms each month.'],['つつかれると、くすぐったいなあ。','That tickles!'],['味噌は国によっても、家によってもちがうね。','Every home has its own miso.'],['きょうは見にきただけ？　それもうれしいな。','Just visiting? I like that too.']]
+};
+const GOT=[['いい音で入ったね。','Nice splash.'],['まってました。','I was waiting for that.'],['いいにおい。','Smells good.'],['きょうの主役かな。','Today’s star?'],['うん、合いそう。','Yes, that will work.']];
+function idle(x){
+  const h=new Date().getHours(),g=TALK.time[h<4||h>=22?3:h<11?0:h<16?1:2],gap=x.last?Math.round((kd(dk(x.now))-kd(dk(x.last.t)))/864e5):0;
+  if(!poked&&gap>3)return L('おかえり。花はそのまま待っていたよ。','Welcome back. The flowers waited for you.');
+  if(!poked&&!A().logs.length)return L('はじめまして、みそまるです。下から具を入れてみて。','Hi, I’m Misomaru. Pick something below to put in.');
+  const pool=[...g,TALK.month[x.month-1],...shuffle(TALK.any,x.day)];const q=pool[poked%pool.length];return L(q[0],q[1])
+}
+function talk(x,D){
+  if(done){const g=done._g;return g.fl!=null?L(`${FL[g.fl][0]}が咲いたよ。ごちそうさま！`,`A ${FL[g.fl][1].toLowerCase()} bloomed. Thank you!`):g.recs.length?L('名前のある一杯だ！','That bowl has a name!'):g.ing.length?L('はじめての味。うれしいな。','A new taste. How nice!'):L('ごちそうさま。またね。','That was good. See you!')}
+  if(say)return say;
+  if(D.edit)return L('この一杯を直すんだね。','Fixing this one? Sure.');
+  if(D.items.length&&!poked)return L('ほかには？　このままでもおいしいよ。','Anything else? It’s good as it is.');
+  return idle(x)
+}
+function sayItem(i,D){
+  const g=[0,1,2].map(k=>D.items.some(z=>GI(z)===k)),k=GI(i),was=[0,1,2].every(q=>D.items.filter(z=>z!==i).some(z=>GI(z)===q));
+  if(g.every(Boolean)&&!was)return L('3つのなかまがそろった！　花が咲きそう。','All three groups! I feel a flower coming.');
+  if(ING[i])return L(`${ING[i].ja}だね。${ING[i].fact[0]}`,`${ING[i].en}! ${ING[i].fact[1]}`);
+  const q=GOT[[...i].length%GOT.length];return L(`${nm(i)}！　${q[0]}`,`${nm(i)}! ${q[1]}`)
+}
+
+/* ===== 上の絵 ===== */
+const NAV=[['today','きょう','Today','M3 11h18a9 9 0 0 1-18 0zM8 20h8M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4'],['book','図鑑','Collection','M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14'],['album','写真集','Album','M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01'],['look','ふりかえり','Look back','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['setup','設定','Settings','M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4']];
+function paint(){const o=A().opt,t=SCENES.find(q=>q[0]===o.scene)||SCENES[0],r=document.documentElement,st=r.style;st.setProperty('--h1',t[4]);st.setProperty('--h2',t[5]);st.setProperty('--hi',t[6]);st.setProperty('--gr',t[7]);st.setProperty('--gi',['hoshi'].includes(t[0])?'#fff':'#3d3a1c');r.classList.toggle('big',S.opt.big||S.opt.age==='senior');r.lang=S.opt.lang}
+const g3html=g=>`<div class="g3">${GN().map((n,i)=>`<span class="${g[i]?'y':''}">${g[i]?'●':'○'} ${n}</span>`).join('')}</div>`;
+function hero(){
+  const x=ctx(),D=A().draft,s=A();
+  if(view!=='today'){const tot=ORDER.filter(i=>x.found.has(i)||!S.opt.ng.includes(i)).length,rt=REC.filter(r=>x.recs.has(r.id)||recOK(r)).length,fi=[...x.found.keys()].filter(i=>ING[i]).length;
+    const h={book:[L('図鑑','Collection'),L(`具 ${fi} / ${tot}　一杯 ${x.recs.size} / ${rt}　花 ${new Set(x.fl.map(f=>f.m)).size} / 12`,`Ingredients ${fi}/${tot}, bowls ${x.recs.size}/${rt}, flowers ${new Set(x.fl.map(f=>f.m)).size}/12`)],album:[L('わたしのおみそ汁写真集','My miso album'),L(`${s.logs.filter(l=>l.ph).length}枚`,`${s.logs.filter(l=>l.ph).length} photos`)],look:[L('ふりかえり','Look back'),L(`${s.logs.length}杯　お題のはんこ ${x.stamps}`,`${s.logs.length} bowls, ${x.stamps} challenge stamps`)],setup:[L('設定','Settings'),L('第6版','Version 6')]}[view];
+    return`<div class="subhead"><h2>${h[0]}</h2><span>${h[1]}</span></div>`}
+  const cur=done||D,g=G3(cur),next=rewards.find(r=>r[2]>x.days),prev=[...rewards].reverse().find(r=>r[2]<=x.days),from=prev?prev[2]:0,need=3-x.fl.length%3,na=ACC.find(q=>q[1]>x.lv),h=new Date().getHours();
+  const mood=done||(cur.items.length&&g.every(Boolean))?'happy':!cur.items.length?(h>=22||h<4?'sleep':poked%2?'happy':'wonder'):'';
+  const room=Math.max(8,Math.floor((Math.min(920,innerWidth-28)-16)/26)),fs=x.fl.slice(-room);
+  return`<div class="hero"><div class="hcopy"><div class="pills"><span class="pill">Lv. ${x.lv}　${L('みそまる','Misomaru')}</span><span class="pill">${L(`おみそ汁の日 ${x.days}日`,`${x.days} soup day${x.days===1?'':'s'}`)}</span><span class="pill">${L(`花 ${x.fl.length}`,`${x.fl.length} flower${x.fl.length===1?'':'s'}`)}</span></div>
+  <div class="goals"><div>${esc(na&&na[1]===x.lv+1?L(`花あと${need}つで「${na[2]}」`,`${need} flower${need>1?'s':''} to ${na[3].toLowerCase()}`):L(`花あと${need}つで Lv. ${x.lv+1}`,`${need} flower${need>1?'s':''} to Lv. ${x.lv+1}`))}<div class="meter"><i style="width:${(3-need)/3*100}%"></i></div></div><div>${next?esc(L(`あと${next[2]-x.days}日で${rname(next)}`,`${next[2]-x.days} day${next[2]-x.days>1?'s':''} to ${rname(next)}`)):L('器とけしきが全部そろいました','You have every bowl and scene')}<div class="meter"><i style="width:${next?Math.round((x.days-from)/(next[2]-from)*100):100}%"></i></div></div></div>
+  <div class="bubble" aria-live="polite">${esc(talk(x,D))}</div></div>
+  <button type="button" class="maru ${hop?'hop':''}" id="maru" data-a="poke" aria-label="${esc(L('みそまるに話しかける。','Talk to Misomaru. ')+(cur.items.length?L('中身：','Inside: ')+names(cur.items):L('まだ空です','Empty')))}">${maru({items:cur.items,miso:cur.miso,bowl:s.opt.bowl,wear:s.opt.wear,mood,pop:justIn})}</button>
+  <button type="button" class="garden" id="gdn" data-a="koyomi" aria-label="${esc(L(`花だん。花は${x.fl.length}つ。花ごよみを見る`,`Garden with ${x.fl.length} flowers. Open the flower calendar`))}">${fs.length?fs.map((f,i)=>flower1(f.m,x.fl.length-fs.length+i,done&&done._g.fl!=null&&i===fs.length-1?'fresh':'')).join(''):`<small>${L('3つのなかまがそろうと、ここに花が咲きます','Fill all three groups and a flower grows here')}</small>`}</button></div>`
+}
+
+/* ===== きょう ===== */
+const btn=(a,v,t,cls='btn',x='')=>`<button type="button" class="${cls}" id="b-${a}-${esc(v)}" data-a="${a}" data-v="${esc(v)}" ${x}>${t}</button>`;
+const pk=(a,v,t,on)=>btn(a,v,t,'btn pick',`aria-pressed="${!!on}"`);
+const scale=(a,v,pre)=>`<div class="scale" role="group">${[1,2,3,4,5].map(n=>btn(a,pre+n,n,'btn pick',`aria-pressed="${v===n}"`)).join('')}</div><div class="ends"><span>${L('1 つらい','1 rough')}</span><span>${L('5 とてもいい','5 great')}</span></div>`;
+function afterForm(l){return`<div class="row" role="group" aria-label="${L('飲んだあとのお腹','Stomach after')}">${POST.map(t=>pk('aft',l.id+'|'+t[0],L(t[1],t[2]),l.a.includes(t[0]))).join('')}</div><p class="lab">${L('全体の調子：飲んだあと','Overall, after')}</p>${scale('aftS',l.as,l.id+'|')}`}
+let keepId='';
+function pendingLog(){const n=Date.now();const ok=l=>n-l.t<36*36e5&&!A().skip.includes(l.id);const k=keepId&&A().logs.find(l=>l.id===keepId);if(k&&ok(k))return k;return[...A().logs].reverse().find(l=>ok(l)&&!l.a.length&&l.as==null)}
+function usual(st){const h=[...st.found].filter(([i])=>!S.opt.ng.includes(i)).sort((a,b)=>b[1].n-a[1].n).slice(0,12).map(q=>q[0]);return[...new Set([...h,...BASIC.filter(i=>!S.opt.ng.includes(i))])].slice(0,Math.max(12,h.length))}
+const stampOf=ls=>{const w=ls.find(l=>TH.has(l.id));return w?`<img class="stamp" src="${TH.get(w.id)}" alt="">`:mini(ls[ls.length-1].items,ls[ls.length-1].miso,A().opt.bowl,'mb stamp')};
+const byDay=()=>{const o={};A().logs.forEach(l=>(o[dk(l.t)]??=[]).push(l));return o};
+function weekHtml(x,D){
+  const td=dk(x.now),sel=D.day||td,by=byDay();if(!wk)wk=mon1(sel);const days=Array.from({length:7},(_,i)=>sh(wk,i)),wd=L([...'月火水木金土日'],['M','T','W','T','F','S','S']);
+  return`<div class="panel"><div class="headrow" style="margin-bottom:6px"><h2>${esc(kd(wk).toLocaleDateString(L('ja-JP','en-US'),{month:'long',day:'numeric'}))}${L('からの週',' week')}</h2><div class="row"><button type="button" class="ic" id="wkp" data-a="wk" data-v="-7" aria-label="${L('前の週','Previous week')}">‹</button><button type="button" class="ic" id="wkn" data-a="wk" data-v="7" aria-label="${L('次の週','Next week')}" ${wk>=mon1(td)?'disabled style="opacity:.35"':''}>›</button></div></div>
+  <div class="week">${days.map((k,i)=>{const ls=by[k];return`<button type="button" id="w-${k}" data-a="pday" data-v="${k}" aria-pressed="${k===sel}" ${k>td?'disabled':''} aria-label="${esc(fmtD(kd(k))+(ls?L(' 記録あり',' logged'):''))}">${wd[i]}<b>${+k.slice(8)}</b>${ls?stampOf(ls):`<span class="stamp">${k>td?'':'＋'}</span>`}</button>`}).join('')}</div>
+  <p class="note" style="margin-top:8px">${by[sel]?esc(L(`${sel===td?'きょう':fmtD(kd(sel))}は${by[sel].length}杯：${by[sel].map(l=>names(l.items)).join('／')}`,`${by[sel].length} logged: ${by[sel].map(l=>names(l.items)).join(' / ')}`)):L('日付をタップすると、つけ忘れた日の分も記録できます。','Tap a day to fill in one you missed.')}</p>${by[sel]?btn('seeday',sel,L('この日の記録を見る','See this day'),'link'):''}</div>`
+}
+const near=g=>{const m=GN().filter((_,i)=>!g[i]);return!m.length?L('花が咲きます','A flower will bloom'):m.length===1?L(`あと「${m[0]}」で花`,`${m[0]} for a flower`):L(`花まで、なかま ${3-m.length} / 3`,`Groups ${3-m.length} / 3`)};
+function photoHtml(D){
+  const src=dph?dph.th:D.edit&&!dphDel?TH.get(D.edit):'';
+  return`<p class="lab">${L('写真（なくても記録できます）','Photo (optional)')}</p><div class="photo">${src?`<img src="${src}" alt="${L('この一杯の写真','Photo of this bowl')}">`:''}<div><input type="file" id="photo" class="vh" accept="image/*"><label for="photo" class="btn" style="cursor:pointer">${src?L('写真を替える','Change photo'):L('写真を添える','Add a photo')}</label>${src?btn('nophoto','',L('外す','Remove'),'link'):''}</div></div><p class="note" style="margin-top:4px">${L('写真はこの端末のブラウザの中だけに保存します。どこにも送らず、AIにも見せません。撮影場所の情報は取りのぞきます。','Photos stay in this browser. They are never sent anywhere or shown to an AI, and location data is removed.')}</p>`
+}
+function vToday(){
+  const x=ctx(),D=A().draft,pd=pendingLog(),th=themeToday(x),td=dk(x.now);let h='';
+  if(!canSave)h+=`<p class="err">${L('この画面では記録を保存できません。ブラウザの設定か空き容量を確かめてください。','Records cannot be saved. Check browser settings or free space.')}</p>`;
+  if(done)return h+result();
+  const E=!!D.edit;
+  if(E)h+=`<div class="demo"><span>${esc(L(`${fmtD(kd(D.day))}の一杯を直しています`,`Editing the bowl from ${fmtD(kd(D.day))}`))}</span>${btn('ecancel','',L('やめる','Cancel'),'')}</div>`;
+  if(pd&&!E)h+=`<section class="panel" id="pend"><h2>${L('前の一杯のあと、お腹はどうでしたか？','How did you feel after your last bowl?')}</h2><p class="note">${esc(fmtD(pd.t)+' '+names(pd.items))}</p>${afterForm(pd)}<div class="row">${btn('skip',pd.id,L('今回は書かない','Skip this one'),'link')}</div></section>`;
+  if(!E){const dn=A().logs.some(l=>dk(l.t)===td&&l.th===th.id),live=!dn&&!D.day&&D.items.length&&(th.test?th.test(D.items,{...x,miso:D.miso}):D.did);
+    h+=`<div class="panel slip"><small>${L('きょうのお題（やらなくても大丈夫）','Today’s challenge (optional)')}</small><p class="disp">${esc(themeText(th,x))}</p>${dn||live?`<span class="hanko">${dn?L('できた','Done'):L('その<br>調子','Yes!')}</span>`:''}${dn?'':`<div class="row">${th.test?'':`<label><input type="checkbox" id="did" data-a="did" ${D.did?'checked':''}>${L('やってみた','I did it')}</label>`}${btn('swap','',L('ほかのお題','Another one'))}</div>`}</div>`}
+  const shun=allowed().filter(i=>ING[i].mon.includes(x.month)),custom=[...x.found.keys()].filter(i=>!ING[i]);
+  const tabs=[['',L('よく使う','Usual')],['shun',L('いま旬','In season')],...GROUPS.map(g=>[g[0],L(g[1],g[2])]),...(custom.length?[['mine',L('自分の具','My own')]]:[])];
+  if(!tabs.some(t=>t[0]===tab))tab='';
+  const list=tab===''?usual(x):tab==='shun'?shun:tab==='mine'?custom:allowed().filter(i=>ING[i].g===tab),extra=D.items.filter(i=>!list.includes(i));
+  ask=ask.filter(i=>D.items.includes(i));
+  h+=`<section id="pick"><div class="headrow"><h2>${D.day&&!E?esc(L(`${fmtD(kd(D.day))}の具を選ぶ`,`Ingredients for ${fmtD(kd(D.day))}`)):L('具を入れる','Put something in')}</h2><div class="row">${x.last&&!E?btn('again','',L('前と同じ','Same as last')):''}${btn('omakase','',L('おまかせで3つ','Surprise me'))}${D.items.length?btn('empty','',L('空にする','Clear'),'link'):''}</div></div>
+  <div class="tabs" role="group">${tabs.map(t=>pk('tab',t[0],t[1],t[0]===tab)).join('')}</div>
+  <div class="chips">${[...list,...extra].map(i=>`<button type="button" class="chip" id="i-${esc(i)}" data-a="item" data-v="${esc(i)}" aria-pressed="${D.items.includes(i)}">${icon(i)}<span>${esc(nm(i))}</span>${x.days&&!x.found.has(i)?`<span class="wag">${L('はじめて','New')}</span>`:''}</button>`).join('')}</div>
+  <div class="free"><input type="text" id="free" maxlength="60" placeholder="${L('ほかの具を書く（例：セロリ、たこ）','Type others (e.g. celery, octopus)')}" aria-label="${L('ほかの具','Other ingredients')}">${btn('free','',L('入れる','Add'))}</div>
+  ${ask.map(i=>`<div class="ask"><b>${esc(L(`「${nm(i)}」はどのなかま？`,`Which group is “${nm(i)}”?`))}</b><div class="row" style="margin-top:6px">${GN().map((n,k)=>pk('grp',i+'|'+k,n,GI(i)===k)).join('')}${pk('grp',i+'|-1',L('どれでもない','None'),GI(i)===-1)}</div></div>`).join('')}
+  <p class="lab">${L('味噌','Miso')}</p><div class="row" role="group">${MISO.map(m=>pk('miso',m[0],L(m[1],m[2]),D.miso===m[0])).join('')}</div>
+  ${photoHtml(D)}</section>
+  <section><h2 style="margin-bottom:10px">${L('飲む前のお腹','Your stomach before')}</h2><div class="row" role="group">${PRE.map(t=>pk('pre',t[0],L(t[1],t[2]),D.b.includes(t[0]))).join('')}</div>
+  <details id="det" ${E||D.memo||D.bs?'open':''}><summary>${L('くわしく書く（なくても記録できます）','Add detail (optional)')}</summary><p class="lab">${L('全体の調子：飲む前','Overall, before')}</p>${scale('bs',D.bs,'')}
+  ${E?`<p class="lab">${L('飲んだあとのお腹','Stomach after')}</p>${afterForm({...D,id:'draft'})}`:''}
+  <label class="lab" for="day">${L('日付','Date')}</label><input type="date" id="day" value="${D.day||td}" max="${td}" style="max-width:220px">
+  <label class="lab" for="memo">${L('自由メモ（質問を書くと、返事が出ます）','Memo (ask a question for a reply)')}</label><textarea id="memo" rows="2" maxlength="500" placeholder="${L('例：塩分が気になります／朝と夜どちらがいいですか','e.g. I worry about salt / Morning or night?')}">${esc(D.memo)}</textarea></details>
+  <div style="margin-top:14px">${msg?`<p class="err" role="alert" style="margin-bottom:8px">${esc(msg)}</p>`:''}${D.items.length?'':`<button type="button" class="go" id="go" data-a="go">${L('いただきます（記録する）','Itadakimasu! (save)')}</button>`}</div></section>
+  ${D.items.length?`<div class="dock">${mini(D.items,D.miso,A().opt.bowl)}<div><p>${esc(names(D.items))}</p><p class="near">${esc(near(G3(D)))}</p></div><button type="button" class="go" id="go" data-a="go">${E?L('直す','Save'):L('いただきます','Itadakimasu!')}</button></div>`:''}${E?'':weekHtml(x,D)}`;
+  return h
+}
+function result(){
+  const l=done,g=l._g,D=[],x=stats();
+  if(l._salt)D.push([L('この日、3杯目以上です','Three or more bowls that day'),L('記録はしました。塩分が重なるので、つぎは具だけ、または水やお茶にしてみませんか。日数も花も、1日1つで数えます。','Saved. The salt adds up, so try water or tea next. Days and flowers count once per day.')]);
+  if(l._reply)D.push([L('メモへの返事','Reply to your memo'),l._reply]);
+  l._adv.forEach(a=>D.push(a));
+  const miss=GN().filter((_,i)=>!G3(l)[i]);if(miss.length)D.push([L('花まであと少し','Almost a flower'),L(`「${miss.join('」と「')}」のなかまが入ると、花が咲きます。`,`Add ${miss.join(' and ').toLowerCase()} next time and a flower will bloom.`)]);
+  const pic=[g.fl!=null?`<figure>${fhead(g.fl)}<figcaption><b>${L(FL[g.fl][0],FL[g.fl][1])}</b></figcaption></figure>`:'',g.recs.length?`<figure>${mini(l.items,l.miso,A().opt.bowl)}<figcaption><b>${esc(g.recs.map(r=>L(r.ja,r.en)).join(L('・',', ')))}</b></figcaption></figure>`:'',...g.ing.map(i=>`<figure>${icon(i)}<figcaption>${esc(nm(i))}</figcaption></figure>`)].join('');
+  const use=(k,v,t)=>`<div class="row" style="margin-top:12px"><b>${esc(t)}</b>${btn('use',k+'|'+v,L('さっそく使う','Use it now'))}</div>`;
+  return`<section><h2 id="resT" tabindex="-1">${esc(g.recs.length>1?L(`名前つきの一杯を${g.recs.length}つ見つけました`,`You found ${g.recs.length} named bowls`):g.recs.length?L(`「${g.recs[0].ja}」を見つけました`,`You found “${g.recs[0].en}”`):g.fl!=null?L(`花だんに「${FL[g.fl][0]}」が咲きました`,`A ${FL[g.fl][1].toLowerCase()} bloomed in your garden`):g.ing.length?L(`図鑑に${g.ing.length}つ増えました`,`${g.ing.length} new in your collection`):L('ごちそうさまです','Enjoy your soup'))}</h2>
+  ${g.recs.map(r=>`<p style="margin-top:6px">${g.recs.length>1?`<b>${esc(L(r.ja,r.en))}</b>${L('　',': ')}`:''}${esc((r.pj?L(r.pj+'。',r.pe+'. '):'')+L(r.desc[0],r.desc[1]))}</p>`).join('')}
+  ${pic?`<div class="got">${pic}</div>`:''}${l.th?`<p style="margin-top:12px;font-weight:700">${L('お題のはんこを1つ押しました。','You earned a challenge stamp.')}</p>`:''}
+  ${g.acc.map(q=>use('wear',q[0],L(`Lv. ${q[1]}になりました。「${q[2]}」が使えます`,`Level ${q[1]}! Unlocked: ${q[3].toLowerCase()}`))).join('')}${g.rew.map(r=>use(r[0],r[1],L(`${rname(r)}が使えるようになりました`,`Unlocked ${rname(r)}`))).join('')}${g.lv&&!g.acc.length?`<p style="margin-top:12px;font-weight:700">${L(`みそまるが Lv. ${x.lv} になりました。`,`Misomaru is now level ${x.lv}.`)}</p>`:''}</section>
+  <section class="panel"><h2>${L('飲んだあとのお腹','Your stomach after')}</h2><p class="note">${L('いま書いても、あとで書いてもかまいません。次に開いたとき、もう一度聞きます。','Fill this in now or later. We will ask again next time.')}</p>${afterForm(l)}</section>
+  ${D.length?`<dl class="say">${D.map(d=>`<dt>${esc(d[0])}</dt><dd>${esc(d[1])}</dd>`).join('')}</dl>`:''}
+  <div class="row">${btn('again2','',L('もう一杯つける','Log another bowl'))}${btn('nav','book',L('図鑑を見る','Open collection'))}${btn('del',l.id,L('この記録を取り消す','Undo this record'),'link')}</div>
+  <p class="note">${L('返事とひとことは、選んだ具や書かれた言葉に合わせて用意した文を出しています（AIではありません）。医療的な診断ではありません。症状がつらいとき、続くときは、保護者の方やお医者さんに相談してください。','Replies are prepared texts matched to your entries (not AI) and not medical advice. If symptoms are severe or continue, talk to a guardian or a doctor.')}</p>`
+}
+/* ===== ひとこと ===== */
+function advise(l,st){
+  const out=[],has=t=>l.items.some(i=>tag(i,t)),grp=g=>l.items.some(i=>ING[i]?.g===g),seed=A().logs.length;
+  const cand=(t,n)=>names(shuffle(allowed().filter(i=>tag(i,t)&&!l.items.includes(i)),seed+3).slice(0,n));
+  const T=L('ひとこと','A word');
+  if(l.b.includes('pain'))out.push([T,K('腹痛がある日は、豆腐や卵、よく煮た大根のようなやわらかい具を少しだけ。油の多い具や食物繊維の多い具は、休んで大丈夫です。痛みが強いとき、続くときは受診してください。','おなかが いたい日は、とうふや たまごなど、やわらかい ものを すこしだけ。いたみが つよいときは、すぐに おとなの人に いってね。','On a day with stomach pain, keep it small and soft: tofu, egg or well-cooked daikon. Skip oily or high-fibre items. See a doctor if the pain is strong or continues.')]);
+  else if(l.b.includes('noapp'))out.push([T,K('食べられる分だけで十分です。具が重く感じたら、汁と豆腐だけでもかまいません。','たべられる ぶんだけで いいよ。むりは しないでね。','Only what you feel like is enough. Broth and tofu alone are fine.')]);
+  else if(l.b.includes('constip'))out.push([T,has('fib')?K('食物繊維の多い具が入っています。水分もいっしょにとってみてください。','おなかの そうじを てつだう「しょくもつせんい」が はいっているよ。みずも のもうね。','There is a fibre-rich ingredient in there. Drink some water too.'):K(`食物繊維の多い具が入っていません。次は ${cand('fib',3)} のどれかを足してみませんか。`,`つぎは ${cand('fib',3)} の どれかを いれてみよう。`,`No fibre-rich ingredient this time. Next, try one of: ${cand('fib',3)}.`)]);
+  else if(l.b.includes('cold'))out.push([T,K('冷えている日は、熱すぎない汁をゆっくりどうぞ。しょうがやねぎを足すと香りも立ちます。','あたたかい おつゆを ゆっくり のんでね。','Sip it slowly while it is warm. Ginger or green onion adds aroma.')]);
+  else{
+    const pr=has('prot'),vg=grp('veg')||grp('root')||grp('mush')||grp('sea');
+    out.push([T,pr&&vg?[K('たんぱく質の具と、野菜や海藻の具がそろっています。','からだを つくる具と、やさいの なかまが そろっているよ。いいね！','Protein and vegetables are both in the bowl.'),K('大豆や魚・肉と、畑や海のものがいっしょに入った一杯です。ごはんを足せば朝食になります。','ごはんと いっしょに たべたら、りっぱな あさごはん だよ。','Protein plus plants. Add rice and it is breakfast.')][seed%2]
+      :pr?K(`野菜や海藻、きのこを足すと、彩りと食物繊維が増えます。`,'やさいや わかめを いれると、いろが きれいに なるよ。','Add a vegetable, seaweed or mushroom for colour and fibre.')
+      :K('豆腐・卵・魚など、たんぱく質の具を足すと、おかずの代わりにもなります。','とうふや たまごを いれると、もっと げんきが でる おみそしるに なるよ。','Add tofu, egg or fish and it can stand in for a main dish.')])
+  }
+  let best=null;
+  REC.filter(r=>Array.isArray(r.need)&&!st.recs.has(r.id)).forEach(r=>{
+    const miss=r.need.filter(n=>![].concat(n).some(i=>l.items.includes(i)));const share=r.need.length-miss.length;
+    if(!share||miss.some(n=>[].concat(n).every(i=>S.opt.ng.includes(i))))return;
+    const m=miss.length+(r.miso&&r.miso!==l.miso?1:0);if(m&&(!best||m<best.m))best={r,m,miss}});
+  if(best){const b=best,i=b.miss.length?[].concat(b.miss[0]).find(q=>!S.opt.ng.includes(q)):null,left=b.m-1;
+    out.push([L('次の一杯のヒント','A hint for next time'),i?L(`きょうの具に「${nm(i)}」を足す`,`Add ${nm(i).toLowerCase()} to this bowl`)+(left?L(`。さらにあと${left}つそろう`,`, plus ${left} more thing${left>1?'s':''},`):'')+L('と、まだ見つけていない名前つきの一杯になります。',' and you will find a named bowl you have not met yet.'):L(`味噌を「${MISO.find(m=>m[0]===b.r.miso)[1]}」に替えると、まだ見つけていない名前つきの一杯になります。`,`Switch the miso to ${MISO.find(m=>m[0]===b.r.miso)[2].toLowerCase()} and you will find a named bowl you have not met yet.`)])}
+  return out
+}
+function reply(m,items){
+  if(!m)return'';const shell=items.some(i=>['asari','shijimi'].includes(i));
+  if(/死にたい|消えたい|自殺|kill myself|suicid|want to die/i.test(m))return L('とてもつらいことを書いてくれたのだと思います。この欄は用意された文しか返せません。ひとりで抱えず、いま近くにいる信頼できる人に話してください。\n電話なら、24時間子供SOSダイヤル 0120-0-78310、よりそいホットライン 0120-279-338 があります。','That sounds very heavy, and this box can only return prepared text. Please talk now to someone you trust, or contact a crisis line in your country. In Japan: Yorisoi Hotline 0120-279-338.');
+  if(/血便|血が|吐血|激痛|意識|息が|脱水|じんましん|蕁麻疹|blood|severe|allerg/i.test(m))return L('味噌汁で様子を見ず、早めに医療機関に相談してください。急に悪くなったとき、息苦しいとき、意識がぼんやりするときは119番へ。','Please do not wait and see. Contact a doctor soon, and call emergency services if it gets worse quickly, breathing is hard or someone is confused.');
+  if(/二日酔い|ふつかよい|飲みすぎ|hangover/i.test(m)){if(young())return L('20歳未満の飲酒は法律で禁じられています。いま気持ちが悪いなら、ひとりにならず、すぐ大人に伝えてください。吐き続ける、意識がぼんやりするときは119番です。','If you are under age and feel ill after drinking, tell an adult now. Call emergency services for repeated vomiting or confusion.');
+    return L('まず水や経口補水液を少しずつ飲んで、休んでください。味噌汁は、飲めそうなら水分と塩分の補給の足しになります。','Start with small sips of water or an oral rehydration drink, and rest. If you can manage it, miso soup adds some fluid and salt.')+(shell?L('\nきょうの貝の味噌汁は、汁だけでもかまいません。','\nJust the broth of today’s clam soup is fine.'):'')+L('\n吐き続けるとき、意識がぼんやりするときは、すぐ受診してください。','\nGet medical help for repeated vomiting or confusion.')}
+  if(/胃もたれ|吐き気|ムカムカ|むかむか|食べ過ぎ|食べすぎ|nausea|upset/i.test(m))return L('無理に食べず、薄味の温かい汁を少しずつ。具は豆腐やよく煮た大根のようなやわらかいものを。強いときや続くときは受診してください。','Do not force it. Try small sips of a light, warm broth with soft items such as tofu. See a doctor if it is strong or continues.');
+  if(/風邪|かぜ|発熱|熱が|のど|喉|fever|\bcold\b|sore throat/i.test(m))return L('水分と睡眠を先に。食べられそうなら、ねぎやしょうがを少し入れた温かいものが食べやすいと思います。熱が高いとき、続くときは受診してください。','Fluids and sleep first. If you can eat, a warm bowl with a little ginger or green onion goes down easily. See a doctor for a high or lasting fever.');
+  if(/血圧|腎臓|減塩|塩分|しょっぱい|濃い|うす味|薄味|salt|sodium|blood pressure/i.test(m))return L('みそ汁1杯の食塩は、およそ1.2〜1.5gです。1日の目標量は成人男性7.5g未満、女性6.5g未満（日本人の食事摂取基準 2025年版）。具を多く、汁を少なく、だしや香りを効かせると減らせます。血圧や腎臓のことで指示を受けている方は、主治医の指示を優先してください。','One bowl has roughly 1.2–1.5 g of salt. Japan’s daily target is under 7.5 g for men and 6.5 g for women (2025 guideline). More ingredients, less broth and good dashi all help. Follow your doctor if you have been told to limit salt.');
+  if(/ダイエット|やせ|痩せ|体重|カロリー|diet|weight|calorie/i.test(m))return L('味噌汁だけで済ませず、ごはんやおかずといっしょにどうぞ。食べることや体のことで苦しくなっているときは、保健室や医療機関に相談できます。','Have it with rice and other dishes, not in place of a meal. If food or your body is weighing on you, a school nurse or doctor can help.');
+  if(/毎日|every ?day|daily/i.test(m))return L('1日1杯なら続けやすい量です。塩分が気になるときは、具だくさんにして汁を少なめに。飲まない日があっても、記録は減りません。','One bowl a day is a comfortable habit. For less salt, more ingredients and less broth. Days off never cost you anything here.');
+  if(/いつ|朝|夜|タイミング|when|morning|night/i.test(m))return L('どちらでも、続けやすいほうで大丈夫です。朝は体が温まり、夜は薄めにするとほかのおかずと合わせやすくなります。','Either works; choose the one you can keep up. Mornings warm you up, and a lighter bowl suits dinner.');
+  if(/疲れ|つかれ|だるい|眠い|しんどい|つらい|tired|exhaust/i.test(m))return L('おつかれさまです。きょうは具を切らずに入れられる一杯で十分です（豆腐、わかめ、卵など）。しんどさが続くときは、身近な人や医療機関に話してみてください。','Take it easy. A bowl that needs no chopping is plenty: tofu, wakame or an egg. If it goes on, talk to someone close or a doctor.');
+  if(/[?？]|なぜ|どう|おすすめ|いいですか|よいですか|教えて|おしえて|\bhow\b|\bwhat\b|\bwhy\b/i.test(m))return L('この質問に合う返事は用意できていません。メモは残したので、あとで調べたり、だれかに聞いたりするときの手がかりにしてください。','There is no prepared reply for this question. Your memo is saved, so you can look it up or ask someone later.');
+  return L('メモを残しました。「ふりかえり」でいつでも読めます。','Memo saved. You can read it any time in Look back.')
+}
+
+const HIT={warm:l=>l.a.includes('warm'),clear:l=>l.a.includes('clear'),uneasy:l=>l.a.includes('uneasy'),up:l=>l.as>l.bs};
+function letter(a,y,m){
+  if(!a.length)return L('この月の記録はありません。空いている月も、そのままで大丈夫です。','Nothing this month, and that is fine.');
+  const st=stats(a),before=stats(A().logs.filter(l=>new Date(l.t)<new Date(y,m,1))),top=[...st.found].sort((p,q)=>q[1].n-p[1].n)[0],nw=[...st.found.keys()].filter(i=>!before.found.has(i)),nr=REC.filter(r=>st.recs.has(r.id)&&!before.recs.has(r.id)),mm=[...a.reduce((q,l)=>q.set(l.miso,(q.get(l.miso)||0)+1),new Map())].sort((p,q)=>q[1]-p[1])[0][0],mi=MISO.find(q=>q[0]===mm);
+  const cut=(arr,n)=>names(arr.slice(0,n))+(arr.length>n?L(` ほか${arr.length-n}つ`,` and ${arr.length-n} more`):'');
+  return[L(`${m+1}月は、おみそ汁の日が${st.days}日ありました。`,`You had miso soup on ${st.days} day${st.days>1?'s':''} this month.`),
+  L(`いちばん入れた具は「${nm(top[0])}」（${top[1].n}回）。味噌は「${mi[1]}」が中心でした。`,`Your most used ingredient was ${nm(top[0]).toLowerCase()} (${top[1].n} times), mostly with ${mi[2].toLowerCase()} miso.`),
+  nw.length?L(`はじめての具は${nw.length}つ：${cut(nw,6)}。`,`New ingredients: ${cut(nw,6)}.`):'',
+  L(`花は${st.fl.length}つ。たんぱく源${gc(a,0)}杯、野菜${gc(a,1)}杯、海藻・きのこ${gc(a,2)}杯でした。`,`Flowers: ${st.fl.length}. Protein in ${gc(a,0)} bowls, vegetables in ${gc(a,1)}, seaweed or mushrooms in ${gc(a,2)}.`),
+  nr.length?L(`見つけた名前つきの一杯：${nr.map(r=>r.ja).slice(0,5).join('、')}${nr.length>5?` ほか${nr.length-5}つ`:''}。`,`Named bowls found: ${nr.map(r=>r.en).slice(0,5).join(', ')}${nr.length>5?` and ${nr.length-5} more`:''}.`):'',
+  st.stamps?L(`お題のはんこは${st.stamps}つ。`,`Challenge stamps: ${st.stamps}.`):''].filter(Boolean).join('\n')
+}
+function compare(x){
+  const use=[...x.found].sort((a,b)=>b[1].n-a[1].n).map(q=>q[0]);if(!use.includes(cmp.i)){cmp.i=use[0];cmp.g=''}
+  const O=[['warm',L('お腹が温まった','Tummy feels warm')],['clear',L('少しすっきりした','Feels refreshed')],['uneasy',L('違和感が残る','Still uncomfortable')],['up',L('全体の調子が上がった','Overall score went up')]];
+  const base=A().logs.filter(l=>cmp.o==='up'?l.bs&&l.as:l.a.length),w=base.filter(l=>l.items.includes(cmp.i)),o=base.filter(l=>!l.items.includes(cmp.i)),h=a=>a.filter(HIT[cmp.o]).length;
+  let r='';const need=Math.max(0,3-w.length),need2=Math.max(0,3-o.length);
+  if(need||need2)r=`<p>${esc(L(`くらべるには、「飲んだあと」まで書いた記録がそれぞれ3杯ずつ必要です。${need?`${nm(cmp.i)}を入れた日があと${need}杯。`:''}${need2?`入れない日があと${need2}杯。`:''}`,`You need three finished records on each side. ${need?`With: ${need} more. `:''}${need2?`Without: ${need2} more.`:''}`))}</p>`;
+  else if(!cmp.g)r=`<p style="font-weight:700">${L('先に予想してみましょう。多いのはどちら？','Guess first. Which side has more?')}</p><div class="row">${btn('guess','w',L('入れた日','With'))}${btn('guess','o',L('入れない日','Without'))}${btn('guess','s',L('同じくらい','About the same'))}</div>`;
+  else{const a=h(w)/w.length,b=h(o)/o.length,ans=Math.abs(a-b)<.1?'s':a>b?'w':'o';
+    r=`<div class="bars"><div><span>${L('入れた日','With')}</span><u><i style="width:${a*100}%"></i></u><b>${h(w)} / ${w.length}${L('杯','')}</b></div><div><span>${L('入れない日','Without')}</span><u><i style="width:${b*100}%"></i></u><b>${h(o)} / ${o.length}${L('杯','')}</b></div></div><p style="font-weight:700">${ans===cmp.g?L('予想どおりでした。','Just as you guessed.'):L('予想とちがいました。','Not what you guessed.')}</p><p class="note">${L('数が少ないうちは、たまたまの差もあります。寝不足や気温、ほかの食事も関わります。決めつけず、次に試すことを選ぶ材料にしてください。','With few records, a gap may be chance. Sleep, weather and other meals matter too. Use it to choose what to try next, not as proof.')}</p>`}
+  return`<div class="panel"><div class="sel2"><label>${L('具','Ingredient')}<select id="cmpI" data-a="cmpI">${use.map(i=>`<option value="${esc(i)}" ${i===cmp.i?'selected':''}>${esc(nm(i))}</option>`).join('')}</select></label><label>${L('見たいこと','Outcome')}<select id="cmpO" data-a="cmpO">${O.map(q=>`<option value="${q[0]}" ${q[0]===cmp.o?'selected':''}>${q[1]}</option>`).join('')}</select></label></div>${r}</div>`
+}
+
+/* ===== 図鑑 ===== */
+function vBook(){
+  const x=ctx(),o=A().opt;const T=`<div class="row" role="group">${pk('seg','ing',L('具','Ingredients'),seg==='ing')}${pk('seg','rec',L('名前つきの一杯','Named bowls'),seg==='rec')}${pk('seg','fl',L('花ごよみ','Flower calendar'),seg==='fl')}${pk('seg','ware',L('みそまるの着せ替え','Dress up'),seg==='ware')}</div>`;
+  if(seg==='ing'){const mine=[...x.found.keys()].filter(i=>!ING[i]);
+    return T+GROUPS.map(g=>{const a=ORDER.filter(i=>ING[i].g===g[0]&&(x.found.has(i)||!S.opt.ng.includes(i)));return!a.length?'':`<section><div class="headrow"><h2>${L(g[1],g[2])}</h2><span class="note">${a.filter(i=>x.found.has(i)).length} / ${a.length}</span></div><div class="chips">${a.map(i=>`<button type="button" class="chip ${x.found.has(i)?'':'sil'}" id="k-${i}" data-a="info" data-v="${i}">${icon(i)}<span>${esc(nm(i))}</span></button>`).join('')}</div></section>`}).join('')+(mine.length?`<section><h2 style="margin-bottom:10px">${L('自分の具','My own')}</h2><div class="chips">${mine.map(i=>`<button type="button" class="chip" id="k-${esc(i)}" data-a="info" data-v="${esc(i)}">${icon(i)}<span>${esc(nm(i))}</span></button>`).join('')}</div></section>`:'')}
+  if(seg==='rec')return T+`<section><p class="note" style="margin-bottom:12px">${L('決まった組み合わせで記録すると、名前がひらきます。各地の味噌汁もまざっています。作り方は地域や家庭で違います。','Log the right combination to reveal its name. Regional soups are hidden among them; recipes vary by area and family.')}</p><ul class="recs">${REC.filter(r=>x.recs.has(r.id)||recOK(r)).map(r=>{const f=x.recs.get(r.id),smp=Array.isArray(r.need)?r.need.map(n=>[].concat(n)[0]):A().logs.find(l=>isRec(r,l.items,l.miso))?.items||[];
+    return`<li>${f?mini(smp,r.miso||'awase',o.bowl):`<svg viewBox="-170 -170 340 340" aria-hidden="true"><circle r="156" fill="none" stroke="var(--line)" stroke-width="10" stroke-dasharray="26 18"/><text y="44" text-anchor="middle" font-size="130" font-weight="700" fill="var(--sub)">？</text></svg>`}<div>${f?`<h3>${esc(L(r.ja,r.en))}<small>${esc(L(r.pj,r.pe))}</small></h3><p>${esc(L(r.desc[0],r.desc[1]))}</p>`:`<h3 class="q">${L('まだ見つけていません','Not found yet')}</h3><p class="q">${esc(L(r.hint[0],r.hint[1]))}</p>`}</div></li>`}).join('')}</ul></section>`;
+  if(seg==='fl'){const n=Array(12).fill(0);x.fl.forEach(f=>n[f.m]++);
+    return T+`<section><p class="note" style="margin-bottom:12px">${L('たんぱく源・野菜・海藻やきのこ、3つのなかまがそろった日に、その月の花が1つ咲きます。咲いた花は枯れません。逃した月も、来年また咲きます。具の種類を楽しむ目安で、栄養の量をはかるものではありません。','On a day with protein, a vegetable, and seaweed or mushrooms together, that month’s flower blooms. Flowers never wither, and a missed month comes round again next year. This is about variety, not nutrition targets.')}</p><div class="koyomi">${FL.map((f,m)=>`<div class="${n[m]?'':'sil'}">${flower1(m,2)}<br>${esc(L(`${m+1}月`,new Date(2026,m,1).toLocaleDateString('en-US',{month:'short'})))} ${n[m]||m===x.month-1?`<b>${L(f[0],f[1])}</b>`:'？'}<br>${n[m]?L(`${n[m]}つ`,`× ${n[m]}`):m===x.month-1?L('いま咲く花','This month'):'—'}</div>`).join('')}</div></section>`}
+  const st=(on,ok,t)=>ok?(on?L('使用中','In use'):L('使う','Use')):t;
+  const bw=BOWLS.map(b=>{const on=o.bowl===b[0],ok=x.days>=b[1];return`<button type="button" class="ware" id="w-b-${b[0]}" data-a="use" data-v="bowl|${b[0]}" aria-pressed="${on}" ${ok?'':'disabled'}>${maru({items:[],miso:'awase',bowl:b[0],steam:false})}<b>${esc(L(b[2],b[3]))}</b><br>${st(on,ok,L(`${b[1]}日で開く`,`Opens at ${b[1]} days`))}</button>`}).join('');
+  const sc=SCENES.map(b=>{const on=o.scene===b[0],ok=x.days>=b[1];return`<button type="button" class="ware" id="w-s-${b[0]}" data-a="use" data-v="scene|${b[0]}" aria-pressed="${on}" ${ok?'':'disabled'}><div class="swatch" style="background:linear-gradient(160deg,${b[4]},${b[5]});border-color:${b[7]}"></div><b>${esc(L(b[2],b[3]))}</b><br>${st(on,ok,L(`${b[1]}日で開く`,`Opens at ${b[1]} days`))}</button>`}).join('');
+  const ac=ACC.map(q=>{const on=o.wear.includes(q[0]),ok=x.lv>=q[1];return`<button type="button" class="ware" id="w-a-${q[0]}" data-a="wear" data-v="${q[0]}" aria-pressed="${on}" ${ok?'':'disabled'}>${maru({items:[],miso:'awase',bowl:o.bowl,wear:[q[0]],steam:false})}<b>${esc(L(q[2],q[3]))}</b><br>${ok?(on?L('はずす','Take off'):L('つける','Wear')):L(`Lv. ${q[1]}で開く`,`Opens at Lv. ${q[1]}`)}</button>`}).join('');
+  return T+`<section><h2 style="margin-bottom:10px">${L('身につけるもの（花3つで1レベル）','Accessories (3 flowers per level)')}</h2><div class="wares">${ac}</div></section><section><h2 style="margin-bottom:10px">${L('お椀（通算日数で増えます）','Bowls (by total days)')}</h2><div class="wares">${bw}</div></section><section><h2 style="margin-bottom:10px">${L('けしき（通算日数で増えます）','Scenery (by total days)')}</h2><div class="wares">${sc}</div></section>`
+}
+
+/* ===== 写真集 ===== */
+let framed=true;try{framed=window.self!==window.top}catch(e){}
+function vAlbum(){
+  const ls=[...A().logs].reverse().filter(l=>l.ph&&TH.has(l.id));
+  if(!ls.length)return`<section><h2>${L('まだ写真がありません','No photos yet')}</h2><p style="margin:8px 0 16px">${demo?L('見本には写真が入っていません。','The sample has no photos.'):L('記録に写真を添えると、ここに日付順で並びます。あとから添えることもできます。','Add a photo to a record and it appears here by date. You can add one later too.')}</p>${btn('nav','today',L('きょうの一杯をつける','Log today’s bowl'))}</section>`;
+  return`<section class="pr">${framed?`<p class="note" style="margin-bottom:12px">${L('印刷は、HTMLファイルをブラウザで直接開いたときに使えます。','Printing works when the HTML file is opened directly in a browser.')}</p>`:`<div class="row noprint" style="margin-bottom:12px">${btn('print','',L('印刷・PDFで保存','Print / save as PDF'))}</div>`}<div class="album">${ls.map(l=>`<button type="button" id="p-${esc(l.id)}" data-a="photoV" data-v="${esc(l.id)}"><img src="${TH.get(l.id)}" alt="${esc(names(l.items))}"><span class="note">${esc(fmtD(l.t,{year:'numeric',month:'long',day:'numeric'}))}</span><br>${esc(names(l.items))}</button>`).join('')}</div></section>`
+}
+
+/* ===== ふりかえり ===== */
+function vLook(){
+  const x=ctx(),logs=A().logs,now=new Date();
+  if(!logs.length)return`<section><h2>${L('まだ記録がありません','No records yet')}</h2><p style="margin:8px 0 16px">${L('一杯つけると、ここにカレンダーと、具とお腹の比べ方が出ます。','Log one bowl and your calendar and comparisons appear here.')}</p>${btn('nav','today',L('きょうの一杯をつける','Log today’s bowl'))} ${btn('demo','',L('見本を見る','See a sample'),'link')}</section>`;
+  if(!cal)cal=[now.getFullYear(),now.getMonth()];
+  const[y,m]=cal,first=new Date(y,m,1),nd=new Date(y,m+1,0).getDate(),by=byDay(),fl=new Map(x.fl.map(f=>[f.k,f.m]));
+  let cells=L([...'日月火水木金土'],['S','M','T','W','T','F','S']).map(d=>`<span>${d}</span>`).join('')+'<span></span>'.repeat(first.getDay());
+  for(let d=1;d<=nd;d++){const k=dk(new Date(y,m,d,12)),a=by[k],nw=k===dk(now)?'now':'';cells+=a?`<button type="button" id="d-${k}" data-a="day" data-v="${k}" aria-pressed="${calDay===k}" aria-label="${esc(fmtD(kd(k))+' '+a.map(l=>names(l.items)).join(' / ')+(fl.has(k)?L(' 花あり',' flower'):''))}"><b class="${nw}">${d}${fl.has(k)?`<svg viewBox="-16 -16 32 32" style="width:14px;height:14px;vertical-align:-2px" aria-hidden="true">${FL[fl.get(k)][2]}</svg>`:''}</b>${stampOf(a)}</button>`:`<i><span class="${nw}">${d}</span></i>`}
+  const inM=logs.filter(l=>{const t=new Date(l.t);return t.getFullYear()===y&&t.getMonth()===m}),shown=calDay&&by[calDay]?[...by[calDay]].reverse():[...logs].reverse().slice(0,more),isNow=y===now.getFullYear()&&m===now.getMonth();
+  return`<div class="two"><section class="panel"><div class="headrow"><h2>${esc(first.toLocaleDateString(L('ja-JP','en-US'),{year:'numeric',month:'long'}))}</h2><div class="row"><button type="button" class="ic" id="mp" data-a="mon" data-v="-1" aria-label="${L('前の月','Previous month')}">‹</button><button type="button" class="ic" id="mn" data-a="mon" data-v="1" aria-label="${L('次の月','Next month')}" ${isNow?'disabled style="opacity:.35"':''}>›</button></div></div><div class="cal">${cells}</div></section>
+  <section class="panel"><div class="headrow"><h2>${L(`${m+1}月のたより`,'Letter of the month')}</h2>${inM.length?btn('copyL','',L('コピー','Copy')):''}</div><p class="letter" id="letter">${esc(letter(inM,y,m))}</p></section></div>
+  <section><h2 style="margin-bottom:8px">${L('入れた日と、入れない日をくらべる','Compare days with and without')}</h2>${compare(x)}</section>
+  <section id="logs"><div class="headrow"><h2>${calDay&&by[calDay]?esc(fmtD(kd(calDay)))+L('の記録',''):L('これまでの記録','All records')}</h2>${calDay&&by[calDay]?btn('day',calDay,L('すべて見る','Show all'),'link'):''}</div>${shown.map(logRow).join('')}${!calDay&&logs.length>more?btn('more','',L('もっと見る','Show more')):''}</section>`
+}
+function logRow(l){const f=(a,t)=>a.map(k=>{const q=t.find(r=>r[0]===k);return L(q[1],q[2])}).join(L('、',', '));
+  const pre=[f(l.b,PRE),l.bs?l.bs+'/5':''].filter(Boolean).join(' '),post=[f(l.a,POST),l.as?l.as+'/5':''].filter(Boolean).join(' '),mi=MISO.find(q=>q[0]===l.miso);
+  return`<article class="log"><div><time>${esc(fmtD(l.t))}${l.th?L('　お題のはんこ',' (challenge stamp)'):''}</time><b>${esc(names(l.items))}<span style="font-weight:400">${L('（'+mi[1]+'味噌）',' ('+mi[2].toLowerCase()+' miso)')}</span></b>${g3html(G3(l))}${pre?`<p>${L('前：','Before: ')}${esc(pre)}</p>`:''}<p>${L('あと：','After: ')}${post?esc(post):L('まだ書いていません','not filled in')}</p>${l.memo?`<p>${L('メモ：','Memo: ')}${esc(l.memo)}</p><details><summary>${L('メモへの返事','Reply')}</summary><p style="white-space:pre-line">${esc(reply(l.memo,l.items))}</p></details>`:''}<div class="row">${btn('edit',l.id,L('直す・写真を添える','Edit / add photo'),'link')}${btn('del',l.id,L('削除','Delete'),'link')}</div></div>${l.ph&&TH.has(l.id)?`<button type="button" data-a="photoV" data-v="${esc(l.id)}" style="background:none;border:0;padding:0;align-self:start"><img src="${TH.get(l.id)}" alt="${L('写真を大きく見る','View photo')}"></button>`:''}</article>`}
+
+/* ===== 設定 ===== */
+function vSetup(){const o=S.opt;return`
+  <section><h2>${L('年代','Age group')}</h2><p class="note" style="margin:4px 0 10px">${L('文の書き方と文字の大きさが変わります。','Changes wording and text size.')}</p><div class="row" role="group">${[['',L('答えない','Not set')],['kid',L('12歳以下','12 or under')],['teen',L('13〜19歳','13–19')],['adult',L('20〜59歳','20–59')],['senior',L('60歳以上','60 or over')]].map(a=>pk('age',a[0],a[1],o.age===a[0])).join('')}</div><p class="lab">${L('文字の大きさ','Text size')}</p><div class="row">${pk('big','0',L('ふつう','Normal'),!o.big&&o.age!=='senior')}${pk('big','1',L('大きく','Large'),o.big||o.age==='senior')}</div></section>
+  <section class="set"><h2>${L('食べない具（アレルギー・苦手）','Ingredients to leave out (allergies, dislikes)')}</h2><p class="note" style="margin:4px 0 10px">${L('選んだ具は、具の一覧・おまかせ・ヒントに出なくなります。加工品の原材料までは判別できません。表示を確かめてください。','These disappear from the list, surprises and hints. This app cannot check processed foods, so read the label.')}</p><details id="ngD" ${o.ng.length?'open':''}><summary>${o.ng.length?esc(L(`選択中：${names(o.ng)}`,`Left out: ${names(o.ng)}`)):L('具を選ぶ','Choose')}</summary><div class="row" style="padding-top:6px">${ORDER.map(i=>pk('ng',i,esc(nm(i)),o.ng.includes(i))).join('')}</div></details></section>
+  <section class="set"><h2>${L('記録の控え','Backup')}</h2><p class="note" style="margin:4px 0 10px">${L('記録と写真は、このブラウザの中だけに保存されます。ほかの人には送られません。機種を替える前や、ブラウザの履歴を消す前に、控えを取ってください。第5版の控えも戻せます。','Records and photos stay in this browser only. Make a backup before changing devices or clearing browser data. Version 5 backups work too.')}</p><div class="row">${!framed||DL?btn('bfile','',L('ファイルに保存（写真も）','Save to a file (with photos)')):''}${btn('backup','',L('文字だけコピー','Copy without photos'))}${btn('restore','',L('控えから戻す','Restore'))}</div><div class="row" style="margin-top:8px">${btn('demo','',demo?L('見本を終わる','Close sample'):L('見本を見る','See a sample'))}${btn('wipe','',L('記録をすべて削除','Delete all records'),'link')}</div></section>
+  <p class="note set">${L('第6版。郷土の味噌汁の情報は、農林水産省「うちの郷土料理」などを参考にしています。旬と花の時期は地域によって違います。このアプリは食事の記録を楽しむためのもので、診断や治療には使えません。','Version 6. Regional soups draw on the Ministry of Agriculture’s “Our Regional Cuisines” and other sources. Seasons vary by region. This is for enjoying a food diary, not for diagnosis.')}</p>`}
+
+/* ===== 描画 ===== */
+function draw(focus){
+  const keep=focus||document.activeElement?.id,open=[...document.querySelectorAll('#view details[id]')].reduce((a,d)=>(a[d.id]=d.open,a),{}),free=$('free')?.value||'',sx=document.querySelector('.tabs')?.scrollLeft||0;
+  paint();document.title=L('おみそ汁日和','Miso soup days');$('ttl').textContent=L('おみそ汁日和','Miso soup days');$('lang').textContent=L('English','日本語');
+  $('nav').innerHTML=NAV.map(n=>`<button type="button" id="n-${n[0]}" data-a="nav" data-v="${n[0]}" ${n[0]===view?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n[3]}"/></svg>${L(n[1],n[2])}</button>`).join('');
+  $('heroIn').innerHTML=hero();
+  $('view').innerHTML=(demo?`<div class="demo noprint"><span>${L('見本を表示しています。あなたの記録はそのまま残っています。','Showing a sample. Your own records are untouched.')}</span><button type="button" data-a="demo" id="demoX">${L('終わる','Close')}</button></div>`:'')+({today:vToday,book:vBook,album:vAlbum,look:vLook,setup:vSetup}[view])();
+  document.querySelectorAll('#view details[id]').forEach(d=>{if(open[d.id])d.open=true});
+  if($('free'))$('free').value=free;const tb=document.querySelector('.tabs');if(tb)tb.scrollLeft=sx;
+  if(keep&&$(keep))$(keep).focus({preventScroll:true});justIn='';hop=false
+}
+let tt;function toast(t,undo){const e=$('toast');e.textContent=t;if(undo){const b=document.createElement('button');b.type='button';b.textContent=L('元に戻す','Undo');b.onclick=()=>{undo();e.style.display='none'};e.append(b)}e.style.display='flex';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',undo?8000:3600)}
+function dlg(html){$('dlg').innerHTML=html;$('dlg').showModal();$('dlg').scrollTop=0}
+const close=()=>$('dlg').close();
+async function copy(t,okMsg){try{await navigator.clipboard.writeText(t);toast(okMsg)}catch(e){dlg(`<h2 id="dlgT">${L('この文を選んでコピーしてください','Select and copy this')}</h2><textarea id="cpy" rows="6" readonly>${esc(t)}</textarea><div class="row">${btn('x','',L('閉じる','Close'))}</div>`);$('cpy').select()}}
+function leaveEdit(){if(A().draft.edit){A().draft=held||emptyDraft();held=null;dph=null;dphDel=false}}
+function go(v,top=true){if(v!=='today')leaveEdit();view=v;done=null;msg='';keepId='';if(location.hash.slice(1)!==v)try{history.replaceState(null,'','#'+v)}catch(e){}draw();if(top)scrollTo(0,0)}
+const toggle=(a,v)=>a.includes(v)?a.filter(q=>q!==v):[...a,v];
+function putPhoto(l){if(dph){const q=dph;l.ph=true;TH.set(l.id,q.th);if(!demo)putP(l.id,q).catch(()=>{l.ph=false;TH.delete(l.id);save();draw();toast(L('写真を保存できませんでした。空き容量を確かめてください','The photo could not be saved. Check free space'))})}else if(dphDel){l.ph=false;if(!demo)delP(l.id)}dph=null;dphDel=false}
+function record(){
+  const s0=A(),D=s0.draft;if(!D.items.length){msg=L('具をひとつ以上選んでください。','Pick at least one ingredient.');draw('go');return}
+  const now=Date.now(),td=dk(now);
+  if(D.edit){const l=s0.logs.find(q=>q.id===D.edit),k=D.day||td;if([...l.items].sort().join()!==[...D.items].sort().join())delete l.grp;
+    if(dk(l.t)!==k)l.t=k===td?now:+kd(k)+s0.logs.length;Object.assign(l,{items:[...D.items],miso:D.miso,b:[...D.b],bs:D.bs,a:[...D.a],as:D.as,memo:D.memo.trim()});
+    putPhoto(l);s0.logs.sort((a,b)=>a.t-b.t);s0.draft=held||emptyDraft();held=null;save();cal=[kd(k).getFullYear(),kd(k).getMonth()];calDay=k;go('look',false);$('logs')?.scrollIntoView({block:'start'});toast(L('直しました','Saved'));return}
+  const x=ctx(),th=themeToday(x),before=stats(),today=!D.day||D.day===td,t=today?now:+kd(D.day)+s0.logs.length,key=dk(t);
+  const ok=today&&!s0.logs.some(l=>dk(l.t)===td&&l.th)&&(th.test?th.test(D.items,{...x,miso:D.miso}):D.did);
+  const l={id:now+'-'+Math.random().toString(36).slice(2,7),t,items:[...D.items],miso:D.miso,b:[...D.b],bs:D.bs,a:[],as:null,memo:D.memo.trim(),th:ok?th.id:null,ph:false};
+  putPhoto(l);s0.logs.push(l);s0.logs.sort((a,b)=>a.t-b.t);const af=stats(),P=(k,v)=>Object.defineProperty(l,k,{value:v,configurable:true});
+  P('_g',{ing:l.items.filter(i=>!before.found.has(i)),recs:REC.filter(r=>af.recs.has(r.id)&&!before.recs.has(r.id)),rew:rewards.filter(r=>r[2]>before.days&&r[2]<=af.days),fl:af.fl.length>before.fl.length?+key.slice(5,7)-1:null,lv:af.lv>before.lv,acc:ACC.filter(q=>q[1]>before.lv&&q[1]<=af.lv)});
+  P('_adv',advise(l,af));P('_reply',reply(l.memo,l.items));P('_salt',s0.logs.filter(q=>dk(q.t)===key).length>2);
+  done=l;s0.draft={...emptyDraft(),miso:D.miso};msg='';say='';poked=0;hop=true;ask=[];keepId='';wk='';save();draw();
+  scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('resT')?.focus({preventScroll:true})
+}
+function remove(id){const a=A().logs,i=a.findIndex(l=>l.id===id);if(i<0)return;const[l]=a.splice(i,1);if(done===l)done=null;save();draw();toast(L('記録を1件削除しました','Record deleted'),()=>{a.push(l);a.sort((p,q)=>p.t-q.t);save();draw()})}
+function makeDemo(){
+  const d=fresh(),r=rnd(20),now=Date.now();d.opt={...S.opt,bowl:'some',scene:'waka',wear:['hachi','muff']};const pool=allowed();
+  const W=[['wakame','tofu','negi'],['daikon','aburaage','wakame'],['nameko','tofu','negi'],['buta','gobo','ninjin','daikon','konnyaku','negi'],['jaga','tamanegi'],['tamanegi','tamago','wakame'],['shijimi','negi'],['sake','cabbage','tofu','tamanegi'],['nasu','goma'],['corn','butter','jaga'],['kabocha','udon','negi'],['asari','cabbage','shimeji'],['tomato','tamago','aosa']].map(a=>a.filter(i=>pool.includes(i))).filter(a=>a.length);
+  for(let k=230;k>=1;k--){if(r()<.62)continue;const it=r()<.6&&W.length?W[Math.floor(r()*W.length)]:shuffle(pool,k*31).slice(0,2+Math.floor(r()*3)),wa=r()<(it.includes('negi')?.8:.45),bs=2+Math.floor(r()*2),u=r();
+    d.logs.push({id:'demo'+k,t:now-k*864e5-Math.floor(r()*36e5),items:[...new Set(it)],miso:MISO[Math.floor(r()*r()*5)][0],b:r()<.4?[PRE[Math.floor(r()*3)][0]]:['ok'],bs,a:wa?['warm']:u<.5?['clear']:['same'],as:Math.min(5,bs+(u<.6?1:0)),memo:'',th:r()<.4?'sea':null,ph:false})}
+  return d
+}
+
+/* ===== 控え ===== */
+let DL=null;
+async function backupText(ph){const o={app:KEY,ver:6,logs:S.logs,opt:S.opt,cust:S.cust};if(ph&&PDB){const full=await ptx('readonly',t=>t.objectStore('full').getAll()).catch(()=>[]);const ids=new Set(S.logs.map(l=>l.id));o.photos=full.filter(p=>ids.has(p.id))}return JSON.stringify(o)}
+async function restoreText(txt){
+  let o=null;try{o=JSON.parse(txt)}catch(e){}
+  if(!o||!Array.isArray(o.logs)){$('rstE').textContent=L('控えとして読めませんでした。このアプリで保存したファイルか、最初の { から最後の } までの文字を使ってください。','That is not a backup. Use a file saved by this app, or paste everything from the first { to the last }.');return}
+  demo=null;const c0=cleanState(o),n=addLogs(c0.logs);S.opt=c0.opt;Object.assign(S.cust,c0.cust);
+  for(const q of arr(o.photos)){const l=S.logs.find(z=>z.id===String(q?.id));if(l&&okImg(q.d)&&!TH.has(l.id)){try{await putP(l.id,await fromUrl(q.d));l.ph=true}catch(e){}}}
+  S.logs.forEach(l=>{if(l.ph&&!TH.has(l.id))l.ph=false});save();close();draw();toast(L(`${n}件の記録を戻しました`,`${n} records restored`))
+}
+
+/* ===== 操作 ===== */
+const find=id=>id==='draft'?A().draft:A().logs.find(q=>q.id===id);
+const ACT={
+  nav:v=>go(v),lang:()=>{S.opt.lang=S.opt.lang==='ja'?'en':'ja';say='';save();draw()},
+  poke:()=>{say='';if(!done)poked++;hop=true;draw('maru')},koyomi:()=>{seg='fl';go('book')},
+  tab:v=>{tab=v;draw()},seg:v=>{seg=v;draw()},
+  item:v=>{const D=A().draft,on=D.items.includes(v);if(!on&&D.items.length>=12){toast(L('みそまるがいっぱいです（12種類まで）','Misomaru is full (12 max)'));return}D.items=toggle(D.items,v);if(!on){justIn=v;say=sayItem(v,D);hop=true}else say='';msg='';save();draw()},
+  free:()=>{const e=$('free'),a=parse(e.value).filter(i=>!S.opt.ng.includes(i)),D=A().draft;if(!e.value.trim()){e.focus();return}e.value='';D.items=[...new Set([...D.items,...a])].slice(0,12);const z=a[a.length-1];if(z){justIn=z;say=sayItem(z,D);hop=true}a.filter(i=>!ING[i]&&!Object.hasOwn(S.cust,i.slice(2))).forEach(i=>{S.cust[i.slice(2)]=guessG(i.slice(2));ask.push(i)});msg='';save();draw('free')},
+  grp:v=>{const k=v.lastIndexOf('|');S.cust[v.slice(2,k)]=+v.slice(k+1);save();draw()},
+  miso:v=>{A().draft.miso=v;save();draw()},
+  pre:v=>{const D=A().draft;D.b=v==='ok'?(D.b.includes('ok')?[]:['ok']):toggle(D.b.filter(q=>q!=='ok'),v);save();draw()},
+  bs:v=>{const D=A().draft;D.bs=D.bs===+v?null:+v;save();draw()},
+  wk:v=>{wk=sh(wk,+v);draw()},pday:v=>{A().draft.day=v===dk(Date.now())?'':v;save();draw();$('pick')?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},
+  seeday:v=>{cal=[kd(v).getFullYear(),kd(v).getMonth()];calDay=v;go('look',false);$('logs')?.scrollIntoView({block:'start'})},
+  nophoto:()=>{if(dph)dph=null;else dphDel=true;draw('photo')},
+  again:()=>{const l=stats().last,D=A().draft;D.items=l.items.filter(i=>!S.opt.ng.includes(i)).slice(0,12);D.miso=l.miso;say=L('この前と同じだね。何か足してみる？','Same as last time. Add something?');msg='';hop=true;save();draw()},
+  omakase:()=>{const x=ctx(),ok=allowed(),r=n=>Math.floor(Math.random()*n),pickG=[0,1,2].map(k=>{const a=ok.filter(i=>GI(i)===k),n=a.filter(i=>!x.found.has(i));const p=n.length&&Math.random()<.55?n:a;return p.length?p[r(p.length)]:null}).filter(Boolean);A().draft.items=pickG;say=L(`${names(pickG)}。どうかな？`,`${names(pickG)}. How about it?`);msg='';hop=true;save();draw()},
+  empty:()=>{A().draft.items=[];say='';save();draw()},did:(v,e)=>{A().draft.did=e.checked;save();draw()},
+  swap:()=>{const x=ctx(),d=dk(x.now),h=demo?dTheme:S.swap,t0=themeToday(x).id;let n=(h&&h.d===d?h.n:0)+1;while(pickTheme(ctx(),n).id===t0)n++;const v={d,n,id:'',mid:''};if(demo)dTheme=v;else S.swap=v;A().draft.did=false;save();draw()},
+  go:record,again2:()=>{done=null;say='';draw();scrollTo(0,0)},
+  aft:v=>{const[id,k]=v.split('|'),l=find(id);l.a=toggle(l.a,k);if(id!=='draft'&&!done)keepId=id;save();draw()},
+  aftS:v=>{const[id,k]=v.split('|'),l=find(id);l.as=l.as===+k?null:+k;if(id!=='draft'&&!done)keepId=id;save();draw()},
+  skip:v=>{A().skip.push(v);keepId='';save();draw()},del:v=>{if($('dlg').open)close();remove(v)},x:()=>close(),
+  edit:v=>{const l=find(v);if($('dlg').open)close();const s0=A();if(!s0.draft.edit)held=s0.draft;done=null;dph=null;dphDel=false;say='';ask=[];s0.draft={...emptyDraft(),items:[...l.items],miso:l.miso,b:[...l.b],bs:l.bs,a:[...l.a],as:l.as,memo:l.memo,day:dk(l.t),edit:l.id};view='today';try{history.replaceState(null,'','#today')}catch(e){}draw();scrollTo(0,0)},
+  ecancel:()=>{leaveEdit();go('look')},
+  photoV:async v=>{const l=find(v),src=demo?TH.get(v):await getP(v)||TH.get(v);dlg(`<img src="${okImg(src)?src:''}" alt="${esc(names(l.items))}"><h2 id="dlgT">${esc(names(l.items))}</h2><p class="note">${esc(fmtD(l.t,{year:'numeric',month:'long',day:'numeric',weekday:'short'}))}</p>${l.memo?`<p>${esc(l.memo)}</p>`:''}<div class="row">${btn('edit',l.id,L('直す','Edit'))}${btn('x','',L('閉じる','Close'),'link')}</div>`)},
+  print:()=>window.print(),
+  info:v=>{const f=stats().found.get(v),g=ING[v];dlg(`<div class="pic">${icon(v)}</div><h2 id="dlgT" style="text-align:center">${esc(nm(v))}</h2>${g?`<p>${esc(L(g.fact[0],g.fact[1]))}</p>`:''}<p class="note">${L('なかま：','Group: ')}${GI(v)<0?L('どれでもない','None'):GN()[GI(v)]}${g&&g.mon.length?L('　旬の目安：','. In season: ')+g.mon.map(m=>L(m+'月',new Date(2026,m-1,1).toLocaleDateString('en-US',{month:'short'}))).join(L('・',', ')):''}</p>${g?'':`<div class="row">${GN().map((n,k)=>pk('grpD',v+'|'+k,n,GI(v)===k)).join('')}${pk('grpD',v+'|-1',L('どれでもない','None'),GI(v)<0)}</div>`}<p class="note">${f?esc(L(`これまで${f.n}回。はじめては${fmtD(f.t,{year:'numeric',month:'long',day:'numeric'})}。`,`Used ${f.n} time${f.n>1?'s':''}, first on ${fmtD(f.t,{year:'numeric',month:'long',day:'numeric'})}.`)):L('まだ入れたことがありません。','You have not used this yet.')}</p><div class="row">${btn('put',v,L('みそまるに入れる','Put it in'))}${btn('x','',L('閉じる','Close'),'link')}</div>`)},
+  grpD:v=>{ACT.grp(v);close();ACT.info(v.slice(0,v.lastIndexOf('|')))},
+  put:v=>{close();go('today');if(!A().draft.items.includes(v))ACT.item(v)},
+  use:v=>{const[k,id]=v.split('|');if(k==='wear')A().opt.wear=[...new Set([...A().opt.wear,id])];else A().opt[k]=id;hop=true;save();draw()},wear:v=>{A().opt.wear=toggle(A().opt.wear,v);save();draw()},
+  mon:v=>{const d=new Date(cal[0],cal[1]+ +v,1);cal=[d.getFullYear(),d.getMonth()];calDay='';draw()},day:v=>{calDay=calDay===v?'':v;draw()},more:()=>{more+=20;draw()},
+  copyL:()=>copy($('letter').textContent,L('たよりをコピーしました','Letter copied')),guess:v=>{cmp.g=v;draw('cmpI')},
+  age:v=>{S.opt.age=v;save();draw()},big:v=>{S.opt.big=v==='1';if(v==='0'&&S.opt.age==='senior')S.opt.age='';save();draw()},
+  ng:v=>{S.opt.ng=toggle(S.opt.ng,v);S.draft.items=S.draft.items.filter(i=>!S.opt.ng.includes(i));if(!S.logs.some(l=>l.th&&dk(l.t)===dk(Date.now())))S.swap.id='';save();draw()},
+  backup:async()=>copy(await backupText(false),L('控えをコピーしました。メモ帳などに貼って保存してください','Backup copied. Paste it somewhere safe')),
+  bfile:async()=>{const name='misobiyori-'+dk(Date.now())+'.json',t=await backupText(true);if(DL){try{await DL.save({filename:name,data:t});toast(L('控えを保存しました','Backup saved'))}catch(e){if(e?.code!=='declined')toast(L('ここでは保存できませんでした。「文字だけコピー」を使ってください','Could not save here. Use the copy button instead'))}}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}},
+  restore:()=>dlg(`<h2 id="dlgT">${L('控えから戻す','Restore a backup')}</h2><p class="note">${L('いまの記録に足します。同じ記録は重なりません。','It is added to your records without duplicates.')}</p><label class="lab" for="rstF">${L('保存したファイルを選ぶ','Choose a saved file')}</label><input type="file" id="rstF" accept=".json,application/json"><label class="lab" for="rst">${L('または、コピーした文字を貼る','Or paste copied text')}</label><textarea id="rst" rows="4"></textarea><p class="err" id="rstE"></p><div class="row">${btn('rst2','',L('戻す','Restore'))}${btn('x','',L('やめる','Cancel'),'link')}</div>`),
+  rst2:async()=>{const f=$('rstF').files[0];restoreText(f?await f.text():$('rst').value)},
+  wipe:()=>dlg(`<h2 id="dlgT">${L('記録をすべて削除しますか？','Delete all records?')}</h2><p>${esc(L(`${S.logs.length}件の記録と写真、花、図鑑、器が消えます。元に戻せません。`,`${S.logs.length} records, photos, flowers and your collection will be gone. This cannot be undone.`))}</p><div class="row">${btn('wipe2','',L('すべて削除する','Delete all'))}${btn('x','',L('やめる','Cancel'),'link')}</div>`),
+  wipe2:async()=>{const o=S.opt;S=fresh();S.opt={...o,bowl:'shu',scene:'asa',wear:[]};S.imp=true;demo=null;done=null;held=null;await ptx('readwrite',t=>{t.objectStore('full').clear();t.objectStore('th').clear()}).catch(()=>{});TH.clear();save();close();draw()},
+  demo:()=>{leaveEdit();demo=demo?null:makeDemo();dTheme=null;done=null;cal=null;calDay='';wk='';say='';poked=0;cmp={i:'',o:'warm',g:''};go(demo?'today':view)},
+  cmpI:(v,e)=>{cmp.i=e.value;cmp.g='';draw()},cmpO:(v,e)=>{cmp.o=e.value;cmp.g='';draw()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT'||b.type==='checkbox')return;ACT[b.dataset.a]?.(b.dataset.v,b)});
+document.addEventListener('change',async e=>{const b=e.target;
+  if(b.id==='photo'&&b.files[0]){try{let im;try{im=await createImageBitmap(b.files[0],{imageOrientation:'from-image'})}catch(x){im=await createImageBitmap(b.files[0])}dph=both(im);dphDel=false;draw('photo')}catch(x){b.value='';toast(L('この写真は読み込めませんでした。JPEGかPNGで試してください','Could not read this photo. Try a JPEG or PNG'))}return}
+  if(b.id==='day'){const k=b.value,td=dk(Date.now());if(isDay(k)&&k<=td){const D=A().draft;D.day=D.edit||k!==td?k:'';if(!D.edit)wk=mon1(k);save()}draw('day');return}
+  if(b.dataset.a&&(b.tagName==='SELECT'||b.type==='checkbox'))ACT[b.dataset.a]?.(b.dataset.v,b)});
+document.addEventListener('input',e=>{if(e.target.id==='memo'){A().draft.memo=e.target.value;save()}});
+document.addEventListener('keydown',e=>{if(e.target.id==='free'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();ACT.free()}});
+$('lang').onclick=ACT.lang;
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(NAV.some(n=>n[0]===h)&&h!==view)go(h)});
+let dayOpen=dk(Date.now()),rw=innerWidth;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dk(Date.now())!==dayOpen){dayOpen=dk(Date.now());done=null;wk='';poked=0;say='';draw()}});
+addEventListener('resize',()=>{if(Math.abs(innerWidth-rw)>40){rw=innerWidth;draw()}});
+const start=async d=>{
+  load(d);if(d&&NAV.some(n=>n[0]===d.view))view=d.view;const h=location.hash.slice(1);if(NAV.some(n=>n[0]===h))view=h;draw();
+  window.claude?.hot?.snapshot?.(()=>({S,view}));
+  PDB=await openP();
+  if(PDB){const a=await ptx('readonly',t=>t.objectStore('th').getAll()).catch(()=>[]);const ids=new Set(S.logs.map(l=>l.id));for(const q of a){if(ids.has(q.id)&&okImg(q.d))TH.set(q.id,q.d);else if(loaded&&S.logs.length&&!ids.has(q.id))delP(q.id)}if(a.length)draw()}
+  await importOld();
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+if(window.claude?.use)window.claude.use('downloads').then(n=>{DL=n;if(n&&view==='setup')draw()}).catch(()=>{});
+
+}
+</script>
+</body>
+</html>
