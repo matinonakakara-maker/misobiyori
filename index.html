@@ -1,39 +1,534 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>おみそ汁日和</title>
- <style>
-   * { box-sizing: border-box; }
-   body {
-     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
-     background-color: #faf6f0;
-     color: #3e2723;
-     margin: 0;
-     padding: 20px;
-     line-height: 1.6;
-   }
-   .container { max-width: 600px; margin: 0 auto; }
-   .top-bar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
-   .lang-btn {
-     padding: 7px 14px; font-size: 0.85rem; background-color: #6d4c41;
-     color: #fff; border: none; border-radius: 20px; cursor: pointer;
-   }
-   h1 { text-align: center; font-size: 1.5rem; margin: 4px 0 6px; }
-   .subtitle { text-align: center; font-size: 0.85rem; color: #795548; margin-bottom: 20px; }
-   .card {
-     background: #ffffff; border-radius: 14px; padding: 20px;
-     box-shadow: 0 2px 8px rgba(62, 39, 35, 0.08); margin-bottom: 18px;
-   }
-   label { display: block; font-weight: bold; margin-top: 16px; margin-bottom: 6px; font-size: 0.92rem; }
-   label:first-child { margin-top: 0; }
-   .row { display: flex; gap: 12px; }
-   .row > div { flex: 1; }
-   input[type="text"], input[type="number"], select, textarea {
-     width: 100%; padding: 10px 12px; border: 1px solid #d7ccc8;
-     border-radius: 8px; font-size: 0.95rem; background: #fff;
-   }
-   .tag-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-   .tag-btn {
-     padding: 7px 12px; font-size: 0.84rem; background-color: #efebe9;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>おみそ汁日和</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+      background-color: #faf6f0;
+      color: #3e2723;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .container { max-width: 600px; margin: 0 auto; }
+    .top-bar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+    .lang-btn {
+      padding: 7px 14px; font-size: 0.85rem; background-color: #6d4c41;
+      color: #fff; border: none; border-radius: 20px; cursor: pointer;
+    }
+    h1 { text-align: center; font-size: 1.5rem; margin: 4px 0 6px; }
+    .subtitle { text-align: center; font-size: 0.85rem; color: #795548; margin-bottom: 20px; }
+    .card {
+      background: #ffffff; border-radius: 14px; padding: 20px;
+      box-shadow: 0 2px 8px rgba(62, 39, 35, 0.08); margin-bottom: 18px;
+    }
+    label { display: block; font-weight: bold; margin-top: 16px; margin-bottom: 6px; font-size: 0.92rem; }
+    label:first-child { margin-top: 0; }
+    .row { display: flex; gap: 12px; }
+    .row > div { flex: 1; }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #d7ccc8;
+      border-radius: 8px; font-size: 0.95rem; background: #fff;
+    }
+    .tag-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .tag-btn {
+      padding: 7px 12px; font-size: 0.84rem; background-color: #efebe9;
+      color: #4e342e; border: 1px solid #d7ccc8; border-radius: 20px; cursor: pointer;
+    }
+    .tag-btn.active {
+      background-color: #ef6c00; color: #fff; border-color: #e65100; font-weight: bold;
+    }
+    .tag-btn.after-active {
+      background-color: #2e7d32; color: #fff; border-color: #1b5e20; font-weight: bold;
+    }
+    .range-wrap { display: flex; align-items: center; gap: 10px; }
+    input[type="range"] { flex: 1; }
+    .range-val { font-weight: bold; min-width: 24px; text-align: center; color: #bf360c; }
+    .main-btn {
+      width: 100%; margin-top: 18px; padding: 12px;
+      background-color: #d84315; color: #fff; border: none;
+      border-radius: 10px; font-size: 1rem; font-weight: bold; cursor: pointer;
+    }
+    .btn-sub {
+      width: 100%; background-color: #8d6e63; color: #fff; border: none;
+      border-radius: 8px; margin-top: 8px; padding: 8px; font-size: 0.85rem; cursor: pointer;
+    }
+    .result-box {
+      display: none; background-color: #fff3e0; border-left: 5px solid #ef6c00;
+      padding: 14px 16px; border-radius: 8px; margin-top: 16px; white-space: pre-wrap;
+    }
+    .result-box h3 { margin: 0 0 8px; font-size: 1rem; color: #e65100; }
+    .reply-box {
+      display: none; background-color: #e8f5e9; border-left: 5px solid #2e7d32;
+      padding: 12px 14px; border-radius: 8px; margin-bottom: 12px; white-space: pre-wrap;
+    }
+    .reply-box h4 { margin: 0 0 6px; font-size: 0.92rem; color: #1b5e20; }
+    .note { font-size: 0.78rem; color: #757575; margin-top: 10px; white-space: normal; }
+    .history-item { border-bottom: 1px solid #efebe9; padding: 10px 0; font-size: 0.88rem; }
+    .history-item:last-child { border-bottom: none; }
+    .history-date { font-size: 0.75rem; color: #8d6e63; }
+  </style>
+<style>
+body{background:#fbf8ef;color:#492f24;padding:0 16px;font-size:15px}main,header{max-width:820px;margin:auto}header,.flex,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:22px 0}strong{font-size:21px;letter-spacing:.05em}button,summary{cursor:pointer;color:inherit;background:none;border:0;font:inherit;font-weight:600;padding:6px}button:hover{filter:brightness(.94);background-color:#f4ebd9}button:disabled{opacity:.35;cursor:default}.hero{position:relative;background:linear-gradient(115deg,#ffefd2,#ffdeae);border-radius:28px;overflow:hidden;padding:34px 6%;isolation:isolate}.hero svg{position:absolute;right:0;top:0;height:100%;width:49%;z-index:-1}.copy{width:49%}h2{font-size:20px;margin:0}h3{margin:8px 0;font-size:25px}.pill{background:#fff9e8;padding:5px 12px;border-radius:30px;color:#964121;font-size:13px;font-weight:bold}.cta,.main-btn{background:#bd4629;color:white;border-radius:32px;padding:12px 20px;font-weight:bold}.cta:hover,.main-btn:hover{background:#b43c20}progress{width:100%;height:10px;border:0;appearance:none;background:#fff9ed;border-radius:20px;overflow:hidden;display:block;margin:10px 0}progress::-webkit-progress-bar{background:#fff9ed}progress::-webkit-progress-value{background:#819345;border-radius:20px}small,.muted{color:#806656;font-size:13px}.hero .cta{margin-top:20px;width:100%}nav{justify-content:start;gap:24px;border-bottom:1px solid #e3dacb;margin:18px 0}nav button{padding:12px 6px;border-bottom:3px solid transparent;color:#886f5e}nav .on{border-color:#bd4629;color:#ae3a21}.panel,dialog{background:#fffefa;border:1px solid #ede3d4;border-radius:22px;padding:24px;color:inherit}.week{display:grid;grid-template-columns:repeat(7,1fr);margin-top:16px;gap:4px}.week button{border-radius:18px;font-size:13px;padding:8px 0}.week b{display:block;font-size:18px}.today,.week .today:hover{background:#be492b;color:white}.stamp{width:42px;height:42px;border-radius:50%;margin:6px auto;display:grid;place-items:center;background:#f7f3e9;color:#bba786;font-size:20px;object-fit:cover}.today .stamp{background:#ffffff30;color:white}.arrows button,.close{border:1px solid #eadfcf;border-radius:50%;width:36px;height:36px;padding:0;font-size:21px}.arrows{display:flex;gap:6px}.entry{width:100%;text-align:left;border-top:1px solid #eee4d7;padding:14px 0;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid img,#preview{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}.grid button{overflow-wrap:anywhere}dialog{width:min(540px,96vw);max-height:92dvh}dialog::backdrop{background:#35251666}dialog .card{padding:0;box-shadow:none;background:none}summary{margin-top:14px}input{max-width:100%;accent-color:#829140}input[type=date]{padding:9px;border:1px solid #dbcab7;border-radius:10px;font:inherit}footer{text-align:center;padding:24px 0 46px}#preview{max-width:160px;display:block}#preview:not([src]){display:none}
+@media(max-width:600px){body{padding:0 12px;font-size:14px}.hero{padding:22px 16px}.copy{width:55%}.hero svg{width:47%;right:-2%}h3{font-size:19px}.hero .cta{padding:11px 3px;margin-top:12px}.panel,dialog{padding:16px 12px}.stamp{width:32px;height:32px}.week{gap:1px}.grid{grid-template-columns:repeat(2,1fr)}nav{gap:10px}h2,strong{font-size:17px}small{font-size:12px}}
+</style></head><body>
+<header><strong><svg width="35" height="33" viewBox="0 0 40 40" style="vertical-align:middle"><path d="M12 13q-5-4 1-10m8 10q-6-5 0-12m8 12q-5-4 0-9" fill="none" stroke="#ad7048" stroke-width="2.5" stroke-linecap="round"/><path fill="#bd4629" d="M1 17H39Q37 31 27 34v4H13v-4Q3 31 1 17"/></svg> おみそ汁日和</strong><button id="langBtn"></button></header>
+<main><section class="hero"><div class="copy" id="growth"></div>
+<svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="178" cy="232" rx="116" ry="13" fill="#dd9852" opacity=".32"/>
+<g fill="#fff9e9"><path d="M80 54Q48 6 98 12Q73 28 80 54M249 55Q230 32 260 15Q245 36 249 55"/><path id="star" d="M47 66q2 17 15 18-13 2-15 18-2-16-15-18 13-1 15-18"/><use href="#star" x="231" y="98"/><use href="#star" x="253" y="-22"/></g>
+<g stroke="#602f20" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#913221" d="M126 194h106v31q-52 19-106 0z"/>
+<path fill="#d95737" d="M59 104C57 255 300 255 299 104Z"/>
+<path d="M84 160Q167 230 286 152Q207 279 84 160" fill="#ba4028" stroke="none"/>
+<ellipse cx="179" cy="104" rx="120" ry="43" fill="#893620"/>
+<ellipse cx="179" cy="110" rx="113" ry="35" fill="#f8bc65" stroke-width="3"/>
+<path d="M100 116q-46-16-6-31-8-33 26-16l22 40" fill="#597c40"/>
+<path d="M211 94l34-29 34 20-9 30-42 2z" fill="#fff7d6"/>
+<path d="M246 110l3-14 29-10m-29 10-30-8" fill="none" stroke-width="3"/>
+<path d="M109 115L115 66Q118 48 137 47L195 38Q214 37 218 54L232 112Q170 139 109 115" fill="#fff9db"/>
+<path d="M116 61l77 5 21-17m-21 17 5 54" fill="none" stroke="#edd8a8" stroke-width="4"/>
+<path d="M81 120q18-34 53 5M209 127q14-31 47-8" fill="#f18a38" stroke-width="4"/>
+<g fill="#9ac35b" stroke="#4c7136" stroke-width="4"><ellipse cx="154" cy="119" rx="14" ry="7"/><ellipse cx="186" cy="127" rx="12" ry="6"/><path d="M161 52Q120 49 129 20Q156 14 161 52Q164 10 202 14Q200 44 161 52Z"/></g>
+<path d="M59 104C68 159 287 164 299 104" fill="none"/>
+<path d="M71 152q-43-23-38 2 8 19 44 17M286 152q43-23 38 2-8 19-44 17" fill="#d95737"/>
+<g fill="#44271e" stroke="none"><ellipse cx="137" cy="171" rx="7" ry="10"/><ellipse cx="221" cy="171" rx="7" ry="10"/></g>
+<path d="M166 177q13 18 26 0" fill="none"/>
+<g fill="#ff9872" stroke="none"><ellipse cx="115" cy="181" rx="14" ry="7"/><ellipse cx="242" cy="181" rx="14" ry="7"/></g>
+<g id="bloom"></g></g></svg></section>
+<nav id="tabs"></nav><section id="view" class="panel"></section><footer id="foot"></footer></main>
+<dialog id="editor"><div class="flex"><h2 id="heading"></h2><button class="close" onclick="editor.close()">×</button></div>
+<div hidden><span id="t_title"></span><span id="t_subtitle"></span></div>
+<label id="dateLabel" for="day"></label><input type="date" id="day">
+<label id="photoLabel" for="photo"></label><input type="file" id="photo" accept="image/*" onchange="pick(this)"><img id="preview"><button id="removePhoto" onclick="resetPhoto()"></button>
+      <label for="ingredients" id="t_ingredients">今日飲んだおみそ汁の具材</label>
+      <input type="text" id="ingredients" placeholder="例: あさり、エビ、豆腐">
+
+<div id="groups"></div><details id="health"><summary id="optional"></summary><div class="row">
+        <div>
+          <label for="gender" id="t_gender">性別（任意）</label>
+          <select id="gender">
+            <option value="回答しない" id="t_g_none">回答しない</option>
+            <option value="女性" id="t_g_f">女性</option>
+            <option value="男性" id="t_g_m">男性</option>
+            <option value="その他" id="t_g_o">その他</option>
+          </select>
+        </div>
+        <div>
+          <label for="age" id="t_age">年齢（任意）</label>
+          <input type="number" id="age" min="1" max="120" placeholder="例: 8, 16, 60">
+        </div>
+      </div>
+
+      <label id="t_before_tags">1. 飲む前のお腹の調子（タップで選択）</label>
+      <div class="tag-group" id="beforeTags"></div>
+
+      <label id="t_after_tags">2. 飲んだ後のお腹の調子（食後の変化）</label>
+      <div class="tag-group" id="afterTags"></div>
+
+      <label for="before" id="t_before">全体の調子：飲む前（1 〜 5）</label>
+      <div class="range-wrap">
+        <input type="range" id="before" min="1" max="5" value="3">
+        <span class="range-val" id="beforeVal">3</span>
+      </div>
+
+      <label for="after" id="t_after">全体の調子：飲んだ後（1 〜 5）</label>
+      <div class="range-wrap">
+        <input type="range" id="after" min="1" max="5" value="3">
+        <span class="range-val" id="afterVal">3</span>
+      </div>
+
+</details><label for="memo" id="t_memo">自由メモ（質問を書くと、まずその質問に答えます）</label>
+      <textarea id="memo" rows="2" placeholder="例: 二日酔いですどうすればいいですか / 塩分が気になります"></textarea>
+
+      <button type="button" class="main-btn" id="submitBtn">AIに相談・記録する</button>
+
+      <div class="result-box" id="resultBox">
+        <div class="reply-box" id="memoReplyBox">
+          <h4 id="t_reply_title">💬 メモへの回答</h4>
+          <div id="memoReplyText"></div>
+        </div>
+        <h3 id="t_res_title">AIの分析とアドバイス</h3>
+        <div id="resultText"></div>
+        <div class="note" id="t_note">※この結果は一般的な食生活の目安であり、医療的な診断ではありません。症状がつらいときや続くときは、保護者の方やお医者さんに相談してください。</div>
+      </div>
+    </div>
+
+</dialog><div hidden>
+      <h2 style="font-size: 1.05rem; margin-top: 0;" id="t_hist_title">📝 これまでの記録</h2>
+      <div id="historyList">まだ記録がありません。</div>
+      <button type="button" class="btn-sub" id="clearBtn">履歴をすべて削除</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "misoshiru_logs_v4";
+    let currentLang = "ja";
+    let selectedBefore = [];
+    let selectedAfter = [];
+
+    const beforeTagsData = [
+      { id: "constip", ja: "便秘気味・張っている", en: "Constipated / Bloated" },
+      { id: "cold", ja: "冷えてゴロゴロする", en: "Cold / Rumbling" },
+      { id: "noapp", ja: "食欲がない", en: "Low appetite" },
+      { id: "pain", ja: "少し腹痛がある", en: "Slight stomachache" },
+      { id: "ok", ja: "特に問題なし", en: "Feeling fine" }
+    ];
+
+    const afterTagsData = [
+      { id: "warm", ja: "お腹が温まった", en: "Tummy feels warm" },
+      { id: "clear", ja: "少しすっきりした", en: "Feels refreshed" },
+      { id: "same", ja: "あまり変化がない", en: "Not much change" },
+      { id: "uneasy", ja: "違和感が残る", en: "Still uncomfortable" }
+    ];
+
+    const i18n = {
+      ja: {
+        langBtn: "🌐 English",
+        title: "🥣 おみそ汁チェック",
+        subtitle: "具材とお腹の調子を記録して、AIの分析とアドバイスを確認",
+        gender: "性別（任意）", g_none: "回答しない", g_f: "女性", g_m: "男性", g_o: "その他",
+        age: "年齢（任意）",
+        beforeTags: "1. 飲む前のお腹の調子（タップで選択）",
+        ingredients: "今日飲んだおみそ汁の具材",
+        ingPlaceholder: "例: あさり、エビ、豆腐",
+        afterTags: "2. 飲んだ後のお腹の調子（食後の変化）",
+        before: "全体の調子：飲む前（1 〜 5）",
+        after: "全体の調子：飲んだ後（1 〜 5）",
+        memo: "自由メモ（質問を書くと、まずその質問に答えます）",
+        memoPlaceholder: "例: 二日酔いですどうすればいいですか / 塩分が気になります",
+        submit: "AIに相談・記録する",
+        resTitle: "AIの分析とアドバイス",
+        replyTitle: "💬 メモへの回答",
+        note: "※この結果は一般的な食生活の目安であり、医療的な診断ではありません。症状がつらいときや続くときは、保護者の方やお医者さんに相談してください。",
+        histTitle: "📝 これまでの記録",
+        clear: "履歴をすべて削除",
+        noHist: "まだ記録がありません。",
+        alertIng: "おみそ汁の具材を入力してください。",
+        confirmClear: "記録をすべて削除しますか？"
+      },
+      en: {
+        langBtn: "🌐 日本語",
+        title: "🥣 Miso Soup Check",
+        subtitle: "Log ingredients and stomach condition for AI analysis & tips",
+        gender: "Gender (optional)", g_none: "Prefer not to say", g_f: "Female", g_m: "Male", g_o: "Other",
+        age: "Age (optional)",
+        beforeTags: "1. Condition before drinking (tap to select)",
+        ingredients: "Miso soup ingredients",
+        ingPlaceholder: "e.g., clams, shrimp, tofu",
+        afterTags: "2. Condition after drinking",
+        before: "Overall before (1 - 5)",
+        after: "Overall after (1 - 5)",
+        memo: "Memo (ask a question and AI will answer it first)",
+        memoPlaceholder: "e.g., I have a hangover, what should I do?",
+        submit: "Analyze & Save",
+        resTitle: "AI Analysis & Advice",
+        replyTitle: "💬 Reply to your memo",
+        note: "*These tips are general dietary guidance, not medical advice. Consult a doctor or guardian if symptoms continue.",
+        histTitle: "📝 History",
+        clear: "Clear all history",
+        noHist: "No records yet.",
+        alertIng: "Please enter the miso soup ingredients.",
+        confirmClear: "Delete all records?"
+      }
+    };
+
+    function safeGetLogs() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch (e) { return []; }
+    }
+    function safeSaveLogs(logs) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(logs)); }
+      catch (e) {}
+    }
+
+    function applyLang() {
+      const t = i18n[currentLang];
+      document.getElementById("langBtn").textContent = t.langBtn;
+      document.getElementById("t_title").textContent = t.title;
+      document.getElementById("t_subtitle").textContent = t.subtitle;
+      document.getElementById("t_gender").textContent = t.gender;
+      document.getElementById("t_g_none").textContent = t.g_none;
+      document.getElementById("t_g_f").textContent = t.g_f;
+      document.getElementById("t_g_m").textContent = t.g_m;
+      document.getElementById("t_g_o").textContent = t.g_o;
+      document.getElementById("t_age").textContent = t.age;
+      document.getElementById("t_before_tags").textContent = t.beforeTags;
+      document.getElementById("t_ingredients").textContent = t.ingredients;
+      document.getElementById("ingredients").placeholder = t.ingPlaceholder;
+      document.getElementById("t_after_tags").textContent = t.afterTags;
+      document.getElementById("t_before").textContent = t.before;
+      document.getElementById("t_after").textContent = t.after;
+      document.getElementById("t_memo").textContent = t.memo;
+      document.getElementById("memo").placeholder = t.memoPlaceholder;
+      document.getElementById("submitBtn").textContent = t.submit;
+      document.getElementById("t_res_title").textContent = t.resTitle;
+      document.getElementById("t_reply_title").textContent = t.replyTitle;
+      document.getElementById("t_note").textContent = t.note;
+      document.getElementById("t_hist_title").textContent = t.histTitle;
+      document.getElementById("clearBtn").textContent = t.clear;
+      renderTags();
+      renderHistory();
+    }
+
+    function renderTags() {
+      const bWrap = document.getElementById("beforeTags");
+      bWrap.innerHTML = "";
+      beforeTagsData.forEach(s => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tag-btn" + (selectedBefore.includes(s.id) ? " active" : "");
+        btn.textContent = s[currentLang];
+        btn.addEventListener("click", () => {
+          if (s.id === "ok") {
+            selectedBefore = selectedBefore.includes("ok") ? [] : ["ok"];
+          } else {
+            selectedBefore = selectedBefore.filter(x => x !== "ok");
+            selectedBefore = selectedBefore.includes(s.id)
+              ? selectedBefore.filter(x => x !== s.id)
+              : [...selectedBefore, s.id];
+          }
+          renderTags();
+        });
+        bWrap.appendChild(btn);
+      });
+
+      const aWrap = document.getElementById("afterTags");
+      aWrap.innerHTML = "";
+      afterTagsData.forEach(s => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tag-btn" + (selectedAfter.includes(s.id) ? " after-active" : "");
+        btn.textContent = s[currentLang];
+        btn.addEventListener("click", () => {
+          selectedAfter = selectedAfter.includes(s.id)
+            ? selectedAfter.filter(x => x !== s.id)
+            : [...selectedAfter, s.id];
+          renderTags();
+        });
+        aWrap.appendChild(btn);
+      });
+    }
+
+    // 改善1：自由メモの質問に対して、まずダイレクトに答える関数
+    function replyToMemo(memo, ingredients) {
+      if (!memo) return "";
+
+      if (currentLang === "en") {
+        if (/hangover/i.test(memo)) {
+          return "For a hangover, first rehydrate slowly with water or an oral rehydration drink and rest. Miso soup (especially with clams or tofu) helps replace lost fluids and minerals, so drink it warm in small sips.";
+        }
+        if (/when|morning|night/i.test(memo)) return "Morning is great to gently warm up your stomach, and a light cup at dinner helps you relax.";
+        if (/salt|sodium/i.test(memo)) return "Use rich dashi and aromatic toppings (green onion, sesame) so you can use less miso while keeping great flavor.";
+        if (/[?]|how|what|why/i.test(memo)) return "Thanks for your question! Check the ingredient balance below, and ask a trusted adult or doctor if you feel unwell.";
+        return "Thanks for your note! Keep recording to spot what works best for your stomach.";
+      }
+
+      if (/二日酔い|ふつかよい/.test(memo)) {
+        const hasShell = /あさり|しじみ|貝|エビ|えび|海老/.test(ingredients);
+        return "二日酔いのときは、まず**常温の水や経口補水液でゆっくり水分補給**をして、無理をせず休むのが一番です。"
+          + (hasShell ? "\n今回の「あさり・エビ」などの魚介類のお味噌汁は、失われやすい水分やミネラル・アミノ酸を補うのにぴったりなので、温かいうちに少しずつ飲むのがおすすめです。" : "\nしじみやあさり、豆腐など消化に優しい温かいお味噌汁を少しずつ飲むと、水分や塩分の補給に役立ちます。")
+          + "\n※強い吐き気や頭痛が続く場合は、無理せずお医者さんに相談してください。";
+      }
+      if (/胃もたれ|吐き気|ムカムカ|食べ過ぎ/.test(memo)) {
+        return "胃腸が疲れているときは、無理に具を全部食べず、薄味で温かい汁や豆腐など消化に優しいものから少しずつ摂ってください。症状が強いときは休んで、つらければお医者さんに相談しましょう。";
+      }
+      if (/風邪|かぜ|熱|のど|喉/.test(memo)) {
+        return "体調が優れないときは、まず水分補給と睡眠を優先してください。お味噌汁なら生姜やねぎを少し加えた温かいものが食べやすいです。";
+      }
+      if (/疲れ|つかれ|だるい|眠い/.test(memo)) {
+        return "お疲れのようですね。魚介類（あさり・エビ等）や豆腐・豚肉などたんぱく質・ミネラルを含む具材の温かいお味噌汁は、ほっと一息つくのに向いています。";
+      }
+      if (/いつ|朝|夜|タイミング/.test(memo)) {
+        return "朝に飲むと体が温まって目覚めやすく、夜に飲むなら少し薄味にすると胃腸にやさしくておすすめです。";
+      }
+      if (/塩分|しょっぱい|濃い|うす味|薄味/.test(memo)) {
+        return "だしをしっかり取るか、ごま・ねぎ・生姜などの香りを足すと、味噌が少なめでも満足感のある味になります。";
+      }
+      if (/毎日/.test(memo)) {
+        return "毎日1杯でもOKです。塩分が気になるときは、具だくさんにして汁の量を少し控えめにするのがコツです。";
+      }
+      if (/[?？]|なぜ|どう|おすすめ|いいですか|よいですか|教えて|おしえて/.test(memo)) {
+        return "ご質問ありがとうございます！今回の入力内容にあわせた詳しいアドバイスを下に記載していますので、ぜひ参考にしてみてください。";
+      }
+      return "メモを記録しました！続けて記録すると、自分の体調に合う具材やパターンが見えやすくなります。";
+    }
+
+    // 改善2：「魚介類」「豆類」カテゴリーを追加し、具材にぴったり合った分析を行う
+    function createAdvice(data) {
+      const ageNum = data.age ? Number(data.age) : null;
+      const isKid = ageNum !== null && ageNum <= 12;
+      const isSenior = ageNum !== null && ageNum >= 60;
+      const text = data.ingredients;
+
+      const hasSeafood = /あさり|しじみ|エビ|えび|海老|イカ|いか|タコ|たこ|鮭|さけ|サバ|さば|ツナ|魚|ほたて|ホタテ|わかめ|こんぶ|昆布|clams?|shrimp|fish|salmon|tuna/i.test(text);
+      const hasBeans = /豆腐|とうふ|油揚げ|厚揚げ|高野豆腐|納豆|ひきわり納豆|豆乳|大豆|枝豆|tofu|natto|soy/i.test(text);
+      const hasSolubleFiber = /なめこ|オクラ|とろろ|長芋|長いも|やまいも|山芋|わかめ|めかぶ|もずく|こんぶ|昆布|海藻|ごぼう|大麦|もち麦|okra|nameko|wakame|seaweed|yam|tororo/i.test(text);
+      const hasFermented2 = /納豆|ひきわり納豆|キムチ|ヨーグルト|チーズ|酒粕|甘酒|塩麹|natto|kimchi|cheese/i.test(text);
+      const hasSesame = /ごま|ゴマ|胡麻|sesame/i.test(text);
+
+      const isConstip = data.beforeTags.includes("constip");
+      const isColdOrPain = data.beforeTags.includes("cold") || data.beforeTags.includes("pain");
+      const isGoodAfter = data.afterTags.includes("warm") || data.afterTags.includes("clear") || data.after >= 4;
+
+      if (currentLang === "en") {
+        let out = [];
+        if (hasSeafood && hasBeans) {
+          out.push("AI Analysis: Great combo of seafood (minerals, amino acids, umami) and soy/tofu (gentle protein)!");
+        } else if (hasSeafood) {
+          out.push("AI Analysis: Seafood adds rich minerals and umami flavor.");
+        } else if (hasBeans) {
+          out.push("AI Analysis: Soy/bean ingredients provide gentle, easy-to-digest protein.");
+        }
+
+        if (isConstip && !hasSolubleFiber) {
+          out.push("AI Advice: Since you feel constipated, try adding soluble fiber like nameko mushrooms, okra, or grated yam tomorrow.");
+        } else if (isColdOrPain) {
+          out.push("AI Advice: Warm dashi with tofu and grated yam (tororo) is gentle on a sensitive stomach.");
+        } else if (hasFermented2 && isGoodAfter) {
+          out.push("AI Advice: Your double-fermented combo works great! Add sesame seeds for extra minerals.");
+        } else if (!hasSolubleFiber) {
+          out.push("AI Advice: Next time, adding a bit of seaweed (wakame) or green onion can make the balance even better.");
+        } else {
+          out.push("AI Advice: Well balanced! Turn off the heat before dissolving miso to keep its aroma.");
+        }
+        return out.join("\n");
+      }
+
+      // 日本語
+      let analysis = [];
+      let advice = [];
+
+      // 1. まず入力された具材のカテゴリーを正しくほめる・評価する
+      if (hasSeafood && hasBeans) {
+        analysis.push(isKid
+          ? "さかなや かい の 仲間と、おとうふ（まめ）の 組み合わせで、えいよう が たっぷり とれる いい おみそしる だよ！"
+          : "「魚介類（ミネラル・アミノ酸・旨味）」と「豆類（消化に優しい植物性たんぱく質）」が合わさった、とても優れた組み合わせです！");
+      } else if (hasSeafood) {
+        analysis.push("魚介類が入っていて、ミネラルやアミノ酸・旨味がしっかり摂れる良いお味噌汁です！");
+      } else if (hasBeans) {
+        analysis.push("豆類（豆腐・納豆など）が入っていて、消化に優しいたんぱく質が摂れる良い組み合わせです！");
+      }
+
+      // 2. 体調や不足要素に応じたアドバイス
+      if (isConstip && !hasSolubleFiber) {
+        analysis.push("ただ、便秘気味のときに役立つ「水溶性食物繊維」は少し不足気味です。");
+        advice.push(isKid
+          ? "あしたは なめこ や オクラ、とろろを いれた レシピ③を ためしてみよう！"
+          : "明日はなめこやオクラ、とろろを加えた③のレシピなどを試してみましょう！");
+      } else if (isColdOrPain) {
+        analysis.push("冷えや腹痛があるときは、胃腸の粘膜を優しく守る具材が効果的です。");
+        advice.push("温かいお出汁に豆腐と長芋のとろろを合わせた、消化に優しい味噌汁がおすすめです。");
+      } else if (hasFermented2 && isGoodAfter) {
+        analysis.push("味噌と納豆などのW発酵パワーがバッチリ機能しています！");
+        advice.push(hasSesame ? "このまま良いバランスを続けましょう！" : "この調子を維持するために、ごま（④のレシピ）などのミネラルも合わせて摂りましょう。");
+      } else if (hasSeafood && hasBeans) {
+        advice.push(hasSolubleFiber
+          ? "仕上げにごまやねぎを添えると、風味とミネラルがさらにアップします。"
+          : "もしお好みで足すなら、わかめやねぎを少し添えると、野菜の彩りと食物繊維もプラスできて完璧です！");
+      } else {
+        if (analysis.length === 0) analysis.push("今日の具材は「" + text + "」ですね。");
+        advice.push("味噌は火を止めてから溶かすと、風味や栄養が飛びにくく美味しく仕上がります。");
+      }
+
+      if (isSenior) {
+        return "【AIの分析】" + analysis[0] + "\n【AIのアドバイス】" + advice[0];
+      }
+      return "【AIの分析】" + analysis.join("") + "\n【AIのアドバイス】" + advice.join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      currentLang = currentLang === "ja" ? "en" : "ja";
+      applyLang();
+    });
+    document.getElementById("before").addEventListener("input", e => {
+      document.getElementById("beforeVal").textContent = e.target.value;
+    });
+    document.getElementById("after").addEventListener("input", e => {
+      document.getElementById("afterVal").textContent = e.target.value;
+    });
+const $=id=>document.getElementById(id), T=(a,b)=>currentLang==='ja'?a:b, esc=escapeHtml
+const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'), today=()=>key(new Date()), dateOf=k=>new Date(k+'T12:00:00'), shift=(k,n)=>{let d=dateOf(k);d.setDate(d.getDate()+n);return key(d)}, monday=k=>shift(k,-((dateOf(k).getDay()+6)%7)), md=k=>+k.slice(5,7)+'/'+ +k.slice(8)
+let logs=[],db,week=monday(today()),tab=0,editing=null,picture='',busy=false,revision=0
+const tests=[/豆腐|とうふ|豆ふ|揚げ|あげ|納豆|たまご|卵|玉子|肉|豚|鶏|鮭|さけ|魚|あさり|しじみ|えび|エビ|大豆|tofu|egg|pork|salmon|chicken|clam|shrimp|beef/i,/ねぎ|ネギ|葱|菜|大根|だいこん|にんじん|人参|ごぼう|なす|茄子|かぼちゃ|キャベツ|もやし|白菜|玉ねぎ|トマト|にら|ニラ|れんこん|onion|carrot|radish|spinach|cabbage|leek|daikon|pumpkin/i,/わかめ|ワカメ|若布|海苔|のり|昆布|もずく|あおさ|ひじき|茸|きのこ|キノコ|しめじ|えのき|しいたけ|なめこ|まいたけ|舞茸|エリンギ|wakame|seaweed|kelp|mushroom|shiitake|enoki/i]
+const detect=s=>tests.map(r=>r.test(s)),score=l=>(l.groups||detect(l.ingredients)).filter(Boolean).length, names=()=>T(['たんぱく源','野菜','海藻・きのこ'],['Protein','Vegetables','Seaweed / fungi'])
+function choices(values){$('groups').innerHTML='<small>'+T('具材から自動選択します。違う場合は修正できます。','Check the suggested groups and adjust as needed.')+'</small><div class="flex">'+names().map((n,i)=>'<label><input type="checkbox" '+(values[i]?'checked':'')+'>'+n+'</label>').join('')+'</div>'}
+$('ingredients').oninput=e=>choices(detect(e.target.value))
+function resetPhoto(){revision++;picture='';('preview').removeAttribute('src');('photo').value='';('removePhoto').hidden=true;('submitBtn').disabled=false}
+async function pick(el){let file=el.files[0];if(!file)return;let rev=++revision;$('submitBtn').disabled=true
+try{let im=await createImageBitmap(file);if(rev!==revision)return;let c=document.createElement('canvas'),f=Math.min(1,1200/Math.max(im.width,im.height));c.width=im.width*f;c.height=im.height*f;c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close();('preview').src=picture=c.toDataURL('image/jpeg',.83);('removePhoto').hidden=false}catch{alert(T('写真を読み込めません。JPEGかPNGをお試しください。','Try a JPEG or PNG.'))}finally{if(rev===revision)$('submitBtn').disabled=false}}
+function openLog(k=today(),i=-1){
+editing=logs[i]||null;let l=editing||{};resetPhoto()
+$('heading').textContent=editing?T('記録を編集','Edit entry'):T('一杯を記録','New entry')
+('day').max=today();('day').value=k
+for(let id of ['ingredients','memo','gender','age','before','after'])$(id).value=l[id]??({gender:'回答しない',before:3,after:3}[id]??'')
+for(let id of ['before','after'])(id+'Val').textContent=(id).value
+selectedBefore=[...l.beforeTags||[]];selectedAfter=[...l.afterTags||[]];renderTags();choices(l.groups||detect(l.ingredients||''));$('health').open=false
+if(l.photo){('preview').src=picture=l.photo;('removePhoto').hidden=false}
+('resultBox').style.display='none';('del').hidden=!editing;('editor').showModal();('editor').scrollTop=0
+}
+function write(data,remove=false){return new Promise((ok,no)=>{let tx=db.transaction('entries','readwrite'),s=tx.objectStore('entries');for(let l of data)remove?s.delete(l.id):s.put(l);tx.oncomplete=ok;tx.onabort=no})}
+async function save(remove=false){
+if(busy)return
+let k=('day').value,ingredients=('ingredients').value.trim()
+if(!remove&&(!k||k>today()||!ingredients))return alert(T('今日までの日付と具材を入力してください。','Enter ingredients and a date up to today.'))
+if(remove&&!confirm(T('この一杯を削除しますか？','Delete this entry?')))return
+busy=true
+try{
+let l={id:editing?.id||Date.now(),day:k,ingredients,groups:[...document.querySelectorAll('#groups input')].map(e=>e.checked),photo:picture,beforeTags:[...selectedBefore],afterTags:[...selectedAfter]}
+for(let id of ['gender','age','memo','before','after'])l[id]=$(id).value
+l.before=+l.before;l.after=+l.after
+await write([l],remove);logs=logs.filter(x=>x!==editing)
+if(!remove){logs.unshift(l);week=monday(k);tab=0}
+$('editor').close();renderHistory()
+if(!remove){('feedback').textContent=T('記録しました。','Saved.')+(score(l)===3?T('３グループそろって、みそまるに花が１つ！','Allthreegroups!Oneflowerearned.'):T('次は「'+names().filter((,i)=>!l.groups[i]).join('・')+'」も試してみよう。','Tryadding'+names().filter((,i)=>!l.groups[i]).join(',')));('feedback').scrollIntoView({block:'nearest'})}
+}catch{alert(T('保存できません。空き容量とブラウザ設定をご確認ください。','Storage unavailable. Check browser settings or space.'))}finally{busy=false}}
+$('submitBtn').onclick=()=>save()
+$('submitBtn').insertAdjacentHTML('afterend','<button id="del" onclick="save(true)"></button>')
+function switchTab(t){tab=t;renderHistory()}
+function move(n){week=n?shift(week,n):monday(today());renderHistory()}
+function entry(l){let i=logs.indexOf(l);return '<div class="entry"><div class="flex"><div><small>'+l.day+'　'+score(l)+'/3</small><br><b>'+esc(l.ingredients)+'</b><br>'+esc(l.memo||'')+'</div><button style="flex:none" onclick="openLog(\''+l.day+'\','+i+')">'+T('編集','Edit')+' ›</button></div><details><summary>'+T('体調とアドバイス','Condition & tips')+'</summary>'+l.before+' → '+l.after+'<p>'+esc(l.memo?replyToMemo(l.memo,l.ingredients).replaceAll('**',''):'')+'</p>'+esc(createAdvice(l).replaceAll('AIの',''))+'<p class="muted">'+esc(i18n[currentLang].note)+'</p></details></div>'}
+function renderHistory(){
+logs.sort((a,b)=>b.day.localeCompare(a.day)||b.id-a.id)
+let flowers=logs.filter(l=>score(l)===3).length,level=1+Math.floor(flowers/3)
+$('growth').innerHTML='<span class="pill">Lv. '+level+'　'+T('みそまる','Misomaru')+'</span><h3>'+T(flowers?'今日も、いいおだし！':'今日の具はなあに？',flowers?'Smells delicious!':'What’s in your bowl?')+'</h3><progress max="3" value="'+flowers%3+'"></progress><small>'+T('次のレベルまで あと'+(3-flowers%3)+'杯','Next level in '+(3-flowers%3)+' balanced bowls')+'</small><button class="cta" onclick="openLog()">＋　'+T('一杯を記録する','Log a bowl')+'</button>'
+$('bloom').innerHTML=Array.from({length:Math.min(5,flowers)},(_,i)=>'<g transform="translate('+[164,122,207,94,235][i]+' '+[24,32,26,47,45][i]+')" stroke="none" fill="'+(level>2?'#eb784b':'#ff9291')+'">'+[0,72,144,216,288].map(a=>'<circle transform="rotate('+a+')" cy="-9" r="7"/>').join('')+'<circle r="6" fill="#ffe995"/></g>').join('')
+$('tabs').innerHTML=T(['週間ログ','写真集','すべての記録'],['Week','Album','History']).map((n,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="switchTab('+i+')">'+n+'</button>').join('')
+let days=Array.from({length:7},(_,i)=>shift(week,i)),ls=logs.filter(l=>days.includes(l.day)),pics=logs.filter(l=>l.photo)
+let html='<div id="feedback" style="color:#627232;font-weight:bold"></div>'
+if(tab===0){
+html+='<div class="flex"><h2>'+week.slice(0,4)+T('年 ',' · ')+md(week)+' 〜 '+md(days[6])+'</h2><div class="arrows"><button aria-label="前週" onclick="move(-7)">‹</button><button '+(week===monday(today())?'disabled':'')+' aria-label="翌週" onclick="move(7)">›</button></div></div><div class="week">'+days.map((k,i)=>{let list=ls.filter(l=>l.day===k),p=list.find(l=>l.photo);return '<button '+(k>today()?'disabled':'')+' class="'+(k===today()?'today':'')+'" onclick="openLog(\''+k+'\')">'+T('月火水木金土日',['Mo','Tu','We','Th','Fr','Sa','Su'])[i]+'<b>'+ +k.slice(8)+'</b>'+(p?'<img class="stamp" src="'+p.photo+'">':'<span class="stamp">'+(list.length?'✓':k>today()?'·':'+')+'</span>')+'</button>'}).join('')+'</div><p class="flex"><b>'+T('この週は '+ls.length+'杯　花 '+ls.filter(l=>score(l)===3).length+'個',ls.length+' bowls · '+ls.filter(l=>score(l)===3).length+' flowers')+'</b><button onclick="move(0)">'+T('今週へ','This week')+'</button></p>'
+if(ls.length)html+='<p class="muted">'+names().map((n,i)=>n+' '+ls.filter(l=>(l.groups||detect(l.ingredients))[i]).length+T('杯','')).join('　')+'</p>'
+html+=ls.map(entry).join('')||T('日付を選んで、最初の一杯を記録しましょう。','Pick a date to log a bowl.')
+}else if(tab===1){
+html+='<div class="flex"><h2>'+T('わたしのおみそ汁写真集','My miso album')+'</h2><button onclick="print()" '+(!pics.length?'disabled':'')+'>'+T('印刷・PDF保存','Print / PDF')+'</button></div><p>'+(!pics.length?T('記録に写真を添えると、ここに日付順で並びます。','Add photos to entries to fill your album.'):'')+'</p><div class="grid">'+pics.map(l=>'<button onclick="openLog(\''+l.day+'\','+logs.indexOf(l)+')"><img src="'+l.photo+'"><br><small>'+l.day+'</small><br>'+esc(l.ingredients)+'</button>').join('')+'</div>'
+}else html+=logs.map(entry).join('')||i18n[currentLang].noHist
+$('view').innerHTML=html
+$('foot').innerHTML='<small>'+T('たんぱく源・野菜・海藻やきのこの３組で花１つ。花３つでレベルアップ！<br>具材の種類を楽しむ目安です。栄養量は判定しません。','Include protein, vegetables and seaweed or fungi for a flower. Three flowers per level. This measures variety only.')+'<br>'+T('記録と写真はこのブラウザ内に保存されます。','Data stays in this browser.')+'</small>'
+for(let [id,a,b] of [['dateLabel','日付','Date'],['photoLabel','写真（任意）','Photo (optional)'],['removePhoto','写真を外す','Remove photo'],['optional','体調・プロフィール（任意）','Condition & profile (optional)'],['del','この記録を削除','Delete entry'],['submitBtn','保存する','Save'],['t_ingredients','おみそ汁の具材','Ingredients']])$(id).textContent=T(a,b)
+}
+async function start(){
+applyLang()
+try{
+let req=indexedDB.open('misobiyori',1)
+req.onupgradeneeded=()=>req.result.createObjectStore('entries',{keyPath:'id'})
+const read=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=no})
+db=await read(req)
+if(!localStorage.misoImported){
+let old=safeGetLogs().map((l,i)=>({...l,id:-i-1,day:key(new Date(l.date))})).filter(l=>/^\d{4}-\d\d-\d\d$/.test(l.day))
+await write(old);localStorage.misoImported='1'}
+logs=await read(db.transaction('entries').objectStore('entries').getAll());renderHistory()
+}catch{alert(T('保存領域を開けません。通常のブラウザで開いてください。','Storage unavailable.'))}}
+start()
+</script><style>@media print{header,.hero,nav,footer,#view>.flex button{display:none}.grid{display:block}.grid button{width:32%;display:inline-block;break-inside:avoid;vertical-align:top}.panel{border:none}}</style></body></html>
+
+
+
